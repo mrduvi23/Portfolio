@@ -7,16 +7,16 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const nav = [
-  { label: "WORK", href: "/" },
-  { label: "ABOUT ME", href: "/about" },
+  { label: "Work", href: "/" },
+  { label: "About me", href: "/about" },
 ] as const;
 
 const talk = {
-  label: "LET'S TALK",
+  label: "Let's talk",
   href: "mailto:davidarrebacorral@gmail.com",
 } as const;
 
-const LOGO_TEXT = "D.ARREBA";
+const LOGO_TEXT = "DAVID.A";
 
 const NAV_LINK_MOTION =
   "transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)]";
@@ -49,7 +49,7 @@ function NavLogoLink() {
   return (
     <TransitionLink
       href="/"
-      className="type-label-caps group inline-flex items-center outline-offset-4"
+      className="type-label-caps site-header__logo group inline-flex items-center outline-offset-4"
       aria-label={LOGO_TEXT}
     >
       {chars.map((char, index) => (
@@ -73,7 +73,7 @@ function NavAnimatedLink({ href, label, active = false }: NavItemProps) {
   return (
     <TransitionLink
       href={href}
-      className="type-body uppercase group relative h-[24px] overflow-hidden outline-offset-4"
+      className="type-body site-header__nav-link group relative h-[24px] overflow-hidden outline-offset-4"
     >
       <span
         className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} ${
@@ -110,7 +110,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className="site-header border-b border-[var(--color-border)] bg-[var(--color-bg)]"
+      className="site-header border-b border-[var(--color-border)]"
       data-scroll-state={scrollVisible ? "visible" : "hidden"}
     >
       <div className="site-header__bar page-shell flex shrink-0 items-center justify-between">
@@ -149,7 +149,7 @@ export function SiteHeader() {
           className="border-t border-[var(--color-border)] bg-[var(--color-bg)] min-[764px]:hidden"
         >
           <div className="page-shell py-4">
-            <div className="type-body flex flex-col gap-4 uppercase text-[var(--color-body)]">
+            <div className="type-body site-header__nav-link flex flex-col gap-4 text-[var(--color-body)]">
               {nav.map((item) => (
                 <TransitionLink
                   key={item.label}
