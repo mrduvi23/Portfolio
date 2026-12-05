@@ -79,7 +79,7 @@ function NavAnimatedLink({
   return (
     <TransitionLink
       href={href}
-      className={`type-body site-header__nav-link group relative h-[24px] overflow-hidden outline-offset-4 ${className}`}
+      className={`type-caption site-header__nav-link group relative h-[24px] overflow-hidden outline-offset-4 ${className}`}
     >
       <span
         className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} ${
@@ -123,7 +123,7 @@ export function SiteHeader() {
         <NavLogoLink />
 
         <nav
-          className="site-header__links hidden min-[764px]:flex items-center gap-6 text-[var(--color-body)]"
+          className="site-header__links hidden min-[764px]:flex items-center gap-4 text-[var(--color-body)]"
           aria-label="Main"
         >
           {nav.map((item) => (
