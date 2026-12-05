@@ -123,7 +123,7 @@ export function SiteHeader() {
         <NavLogoLink />
 
         <nav
-          className="site-header__links hidden min-[764px]:flex items-center gap-6 text-[var(--color-body)]"
+          className="site-header__links hidden min-[764px]:flex items-center gap-4 text-[var(--color-body)]"
           aria-label="Main"
         >
           {nav.map((item) => (
