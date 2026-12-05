@@ -207,7 +207,7 @@ html[data-route-transition] .page-transition-content {
   width: 100%;
   background-color: color-mix(
     in oklch,
-    var(--color-primitives-white) 84%,
+    var(--color-primitives-white) 76%,
     transparent
   );
   -webkit-backdrop-filter: blur(16px);
@@ -243,9 +243,20 @@ html[data-route-transition] .page-transition-content {
 }
 
 .site-header__bar {
+  position: relative;
   height: var(--site-header-height);
   min-height: var(--site-header-height);
   max-height: var(--site-header-height);
+}
+
+/* Center Work / About me on the full bar, independent of logo and CTA width. */
+@media (min-width: 764px) {
+  .site-header__links {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
 }
 
 /* Clears the fixed bar. The page gap below the bar is separate. */

@@ -67,13 +67,19 @@ type NavItemProps = {
   href: string;
   label: string;
   active?: boolean;
+  className?: string;
 };
 
-function NavAnimatedLink({ href, label, active = false }: NavItemProps) {
+function NavAnimatedLink({
+  href,
+  label,
+  active = false,
+  className = "",
+}: NavItemProps) {
   return (
     <TransitionLink
       href={href}
-      className="type-body site-header__nav-link group relative h-[24px] overflow-hidden outline-offset-4"
+      className={`type-body site-header__nav-link group relative h-[24px] overflow-hidden outline-offset-4 ${className}`}
     >
       <span
         className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} ${
@@ -117,7 +123,7 @@ export function SiteHeader() {
         <NavLogoLink />
 
         <nav
-          className="hidden min-[764px]:flex items-center gap-6 text-[var(--color-body)]"
+          className="site-header__links hidden min-[764px]:flex items-center gap-6 text-[var(--color-body)]"
           aria-label="Main"
         >
           {nav.map((item) => (
@@ -128,8 +134,13 @@ export function SiteHeader() {
               active={isActive(item.href)}
             />
           ))}
-          <NavAnimatedLink href={talk.href} label={talk.label} />
         </nav>
+
+        <NavAnimatedLink
+          href={talk.href}
+          label={talk.label}
+          className="max-[763px]:hidden"
+        />
 
         <button
           type="button"
