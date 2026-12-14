@@ -79,6 +79,12 @@
    * breakpoint: the 64px bar plus 32px of air under it.
    */
   --site-header-scroll-offset: 96px;
+
+  /**
+   * Regular text test weight. Set back to 400 to restore Satoshi Regular.
+   * Case-study artboards do not use this token; they stay at 400.
+   */
+  --font-weight-regular: 450;
 }
 
 @theme {
@@ -121,6 +127,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-heading);
   font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
 }
 
 /* Custom cursor (see CustomCursor.tsx) — desktop fine pointer only */
@@ -402,7 +409,7 @@ html[data-route-transition] .page-transition-content {
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 0;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   color: var(--color-body);
 }
 
@@ -431,8 +438,30 @@ html[data-route-transition] .page-transition-content {
   font-size: 14px;
   line-height: 24px;
   letter-spacing: 0;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   color: var(--color-body);
+}
+
+/*
+ * Square case-study artboards keep Satoshi Regular (400).
+ * Body and the regular type classes inherit --font-weight-regular;
+ * these frames pin that back so labels inside them do not follow the test.
+ * Explicit 500 / 700 / 900 on descendants still win.
+ */
+.case-study-placeholder-frame,
+.case-study-placeholder,
+.mds-ecosystem-frame,
+.white-label-frame,
+.base-ds-frame,
+.compo-only-frame,
+.final-decision-combo,
+.ds-brands-audit-media,
+.uci-ia-board,
+.uci-kickoff-board,
+.uci-users-board,
+.uci-benchmarking-grid,
+.uci-benchmarking-logos {
+  font-weight: 400;
 }
 
 /* Mobile type scale — one step down. Labels, body, caption unchanged. */
