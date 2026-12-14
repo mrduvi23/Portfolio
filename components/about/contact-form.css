@@ -5,6 +5,7 @@
   background-color: var(--color-primitives-white);
   padding: 8px;
   color: var(--color-body);
+  font-weight: var(--font-weight-regular);
   outline: none;
   transition:
     background-color 0.2s ease,

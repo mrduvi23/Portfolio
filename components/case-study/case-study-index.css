@@ -137,7 +137,7 @@
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.2;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   letter-spacing: 0;
   white-space: nowrap;
   color: var(--color-primitives-grey-90);
