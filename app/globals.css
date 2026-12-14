@@ -527,8 +527,7 @@ html[data-route-transition] .page-transition-content {
   isolation: isolate;
 }
 
-.surface-raised,
-.surface-field {
+.surface-raised {
   background-color: var(--color-primitives-grey-10);
   background-image: linear-gradient(
     to bottom,
@@ -546,12 +545,18 @@ html[data-route-transition] .page-transition-content {
 }
 
 .surface-field {
-  box-shadow: var(--shadow-soft-tight);
+  background-color: var(--color-primitives-grey-10);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-primitives-grey-20),
+    var(--color-primitives-grey-10)
+  );
+  box-shadow: inset 0 1px 2px
+    color-mix(in oklch, var(--color-primitives-black-deep) 12%, transparent);
 }
 
 .surface-raised::before,
-.surface-media::before,
-.surface-field::before {
+.surface-media::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -575,22 +580,42 @@ html[data-route-transition] .page-transition-content {
   mask-composite: exclude;
 }
 
+.surface-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  box-sizing: border-box;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--color-primitives-grey-50),
+    var(--color-primitives-grey-40)
+  );
+  -webkit-mask:
+    linear-gradient(var(--color-primitives-black) 0 0) content-box,
+    linear-gradient(var(--color-primitives-black) 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(var(--color-primitives-black) 0 0) content-box,
+    linear-gradient(var(--color-primitives-black) 0 0);
+  mask-composite: exclude;
+}
+
 .surface-field:hover {
   background-color: var(--color-primitives-grey-20);
   background-image: linear-gradient(
     to bottom,
-    var(--color-primitives-grey-10),
+    var(--color-primitives-grey-30),
     var(--color-primitives-grey-20)
   );
 }
 
 .surface-field:focus-within {
-  background-color: var(--color-primitives-grey-30);
-  background-image: linear-gradient(
-    to bottom,
-    var(--color-primitives-grey-20),
-    var(--color-primitives-grey-30)
-  );
+  outline: 2px solid var(--color-primitives-grey-80);
+  outline-offset: 2px;
 }
 
 .surface-field--invalid::before {
