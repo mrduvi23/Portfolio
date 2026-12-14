@@ -212,6 +212,17 @@ html[data-route-transition] .page-transition-content {
   right: 0;
   z-index: 40;
   width: 100%;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+  will-change: transform;
+}
+
+/*
+ * One translucent sheet for the bar and the open mobile menu.
+ * Lives on the header (the transformed element) so the blur samples the page.
+ * A second fill on the menu would stack on this and hide the blur.
+ */
+.site-header__surface {
   background-color: color-mix(
     in oklch,
     var(--color-primitives-white) 76%,
@@ -219,9 +230,10 @@ html[data-route-transition] .page-transition-content {
   );
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.4s cubic-bezier(0.44, 0, 0.56, 1);
-  will-change: transform;
+}
+
+.site-header__menu {
+  background-color: transparent;
 }
 
 /* Wordmark stays the authored "DAVID.A" — no uppercase transform. */
