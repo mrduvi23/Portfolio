@@ -412,21 +412,26 @@ html[data-route-transition] .page-transition-content {
 /*
  * Matte fill plus a 1px gradient stroke. The fill is on the host so
  * the stroke can stay on ::before. The mask uses an opaque token as a
- * coverage map; it is not a painted color. No shadow, no scale.
+ * coverage map; it is not a painted color. The outer shadow is the
+ * stacked drop from the Kobra button, built with black-deep. No scale.
  *
  * Fill: --color-primitives-black (top) to --color-primitives-black-deep (bottom)
  * Stroke: --color-primitives-grey-90 at the top and bottom,
  * --color-primitives-black-deep at 50%.
  * Text: --color-primitives-white
  * Hover fill: solid --color-primitives-black, stroke kept
- * Press fill: solid --color-primitives-black-deep, stroke kept
+ * Press fill: solid --color-primitives-black-deep, stroke kept,
+ * shadow tightened to the two contact layers
+ * Hover keeps the resting shadow
  * Focus ring: --color-primitives-grey-80
  */
 .button-dark {
   position: relative;
   isolation: isolate;
   color: var(--color-primitives-white);
-  transition: background-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .button-dark:not(.contact-submit--success):not(.contact-submit--error) {
@@ -436,6 +441,13 @@ html[data-route-transition] .page-transition-content {
     var(--color-primitives-black),
     var(--color-primitives-black-deep)
   );
+  box-shadow:
+    0 0.5px 0.5px color-mix(in oklch, var(--color-primitives-black-deep) 8%, transparent),
+    0 2px 2px -1px color-mix(in oklch, var(--color-primitives-black-deep) 8%, transparent),
+    0 3px 3px -1.5px color-mix(in oklch, var(--color-primitives-black-deep) 8%, transparent),
+    0 5px 5px -2.5px color-mix(in oklch, var(--color-primitives-black-deep) 7%, transparent),
+    0 8px 8px -3px color-mix(in oklch, var(--color-primitives-black-deep) 6%, transparent),
+    0 12px 12px -6px color-mix(in oklch, var(--color-primitives-black-deep) 5%, transparent);
 }
 
 .button-dark::before {
@@ -471,6 +483,9 @@ html[data-route-transition] .page-transition-content {
 .button-dark:active:not(:disabled):not(.contact-submit--success):not(.contact-submit--error) {
   background-color: var(--color-primitives-black-deep);
   background-image: none;
+  box-shadow:
+    0 0.5px 0.5px color-mix(in oklch, var(--color-primitives-black-deep) 8%, transparent),
+    0 2px 2px -1px color-mix(in oklch, var(--color-primitives-black-deep) 8%, transparent);
 }
 
 .button-dark:focus {
