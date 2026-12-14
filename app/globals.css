@@ -601,6 +601,116 @@ html[data-route-transition] .page-transition-content {
   );
 }
 
+/*
+ * Case-study frames, the intro loader, the media loader, and video
+ * controls. Edge and shadow only. A white → grey-10 fill is added
+ * later, and only on frames whose own background is the empty grey.
+ */
+html .case-study-placeholder-frame,
+html .case-study-placeholder,
+html .case-study-strategy-media,
+html .case-study-uci-sketch,
+html .case-study-uci-starting-point,
+html .uci-timeline-media,
+html .uci-users-board,
+html .case-study-zone-video,
+html .ds-brands-audit-media,
+html .case-study-uci-architecture,
+html .case-study-uci-article-patterns,
+html .uci-benchmarking-logos,
+html .uci-benchmarking-grid,
+html .uci-content-tipology-media,
+html .uci-ia-board,
+html .uci-kickoff-board,
+html .case-study-uci-metrics,
+html .case-study-hero-video,
+html .media-loader,
+html .session-loader__stage {
+  position: relative;
+  isolation: isolate;
+  box-shadow: var(--shadow-soft);
+  border-color: transparent;
+}
+
+html .case-study-placeholder-frame::before,
+html .case-study-placeholder::before,
+html .case-study-strategy-media::before,
+html .case-study-uci-sketch::before,
+html .case-study-uci-starting-point::before,
+html .uci-timeline-media::before,
+html .uci-users-board::before,
+html .case-study-zone-video::before,
+html .ds-brands-audit-media::before,
+html .case-study-uci-architecture::before,
+html .case-study-uci-article-patterns::before,
+html .uci-benchmarking-logos::before,
+html .uci-benchmarking-grid::before,
+html .uci-content-tipology-media::before,
+html .uci-ia-board::before,
+html .uci-kickoff-board::before,
+html .case-study-uci-metrics::before,
+html .case-study-hero-video::before,
+html .media-loader::before,
+html .session-loader__stage::before,
+html .case-study-hero-video__control::before,
+html .case-study-zone-video__control::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  box-sizing: border-box;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--color-primitives-white),
+    var(--color-primitives-grey-40)
+  );
+  -webkit-mask:
+    linear-gradient(var(--color-primitives-black) 0 0) content-box,
+    linear-gradient(var(--color-primitives-black) 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(var(--color-primitives-black) 0 0) content-box,
+    linear-gradient(var(--color-primitives-black) 0 0);
+  mask-composite: exclude;
+}
+
+html .case-study-hero-video__control,
+html .case-study-zone-video__control {
+  position: relative;
+  isolation: isolate;
+  box-shadow: var(--shadow-soft-tight);
+}
+
+/* Empty grey frames only. More specific artboard fills still win. */
+html .case-study-placeholder-frame,
+html .case-study-placeholder,
+html .case-study-uci-sketch,
+html .case-study-uci-starting-point,
+html .uci-timeline-media,
+html .uci-users-board,
+html .case-study-zone-video,
+html .ds-brands-audit-media,
+html .case-study-uci-architecture,
+html .case-study-uci-article-patterns,
+html .uci-benchmarking-logos,
+html .uci-benchmarking-grid,
+html .uci-content-tipology-media,
+html .uci-ia-board,
+html .uci-kickoff-board,
+html .case-study-uci-metrics,
+html .media-loader,
+html .surface-frame-fill {
+  background-color: var(--color-primitives-grey-10);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-primitives-white),
+    var(--color-primitives-grey-10)
+  );
+}
+
 .type-label-caps {
   font-size: 16px;
   line-height: 24px;

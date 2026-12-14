@@ -286,7 +286,7 @@ function CaseStudyMedia({ block }: { block: Extract<CaseStudyBlock, { type: "med
       <CaseStudyParallaxImage
         src={block.src}
         alt={block.alt}
-        frameClass={`relative w-full ${STRATEGY_MEDIA_BORDER} bg-[var(--color-primitives-grey-10)] h-[400px]`}
+        frameClass={`surface-media surface-frame-fill relative w-full ${STRATEGY_MEDIA_BORDER} h-[400px]`}
       />
     );
   }
@@ -294,7 +294,7 @@ function CaseStudyMedia({ block }: { block: Extract<CaseStudyBlock, { type: "med
   if (block.variant === "image" && block.src) {
     return (
       <div
-        className={`relative h-[400px] w-full ${STRATEGY_MEDIA_BORDER}`}
+        className={`surface-media relative h-[400px] w-full ${STRATEGY_MEDIA_BORDER}`}
       >
         <Image
           src={block.src}
