@@ -17,7 +17,7 @@ export function AboutView() {
       <div className="flex flex-col gap-page max-[763px]:gap-chapter">
         <PageGrid className="gap-y-tight min-[764px]:items-center min-[764px]:gap-y-0">
         <div className="col-span-2 w-full min-[764px]:col-span-5 min-[764px]:col-start-1">
-          <div className="relative aspect-[341/433] w-full min-[764px]:aspect-[571/723]">
+          <div className="seq-window relative aspect-[341/433] w-full overflow-hidden min-[764px]:aspect-[571/723]">
             <Image
               src={assets.aboutPortrait}
               alt="David Arreba"

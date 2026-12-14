@@ -3,8 +3,10 @@
   width: 100%;
   aspect-ratio: 922 / 498;
   overflow: hidden;
-  border: 1px solid var(--color-card-inset-border);
-  background: var(--color-primitives-grey-10);
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-frame-shadow);
 }
 
 .case-study-uci-sketch__parallax-layer {

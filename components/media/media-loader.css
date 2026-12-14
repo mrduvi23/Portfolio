@@ -6,7 +6,9 @@
   justify-content: center;
   overflow: hidden;
   pointer-events: none;
-  background: var(--color-primitives-grey-10);
+  border-radius: var(--radius-window);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-window-shadow);
   opacity: 0;
   visibility: hidden;
   transition: opacity 200ms ease;

@@ -11,7 +11,10 @@
 .case-study-zone-video {
   position: relative;
   overflow: hidden;
-  background: var(--color-primitives-grey-10);
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-frame-shadow);
 }
 
 .case-study-zone-video__media-wrap {

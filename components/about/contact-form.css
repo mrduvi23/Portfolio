@@ -73,14 +73,29 @@
   height: 40px;
   padding: 8px 16px;
   border: 0;
-  background-color: oklch(0.252 0 0);
+  border-radius: var(--radius-btn);
+  background-color: var(--color-primitives-black-deep);
   color: var(--color-primitives-white);
+  box-shadow: var(--seq-btn-shadow);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition:
+    background-color 150ms ease-out,
+    transform 150ms ease-out,
+    border-radius 150ms ease-out;
 }
 
 .contact-submit:hover:not(:disabled) {
-  background-color: var(--color-primitives-grey-90);
+  background-color: var(--color-primitives-black);
+}
+
+.contact-submit:active:not(:disabled) {
+  transform: scale(0.98);
+  border-radius: var(--radius-btn-active);
+}
+
+.contact-submit:focus-visible {
+  outline: 2px solid var(--color-primitives-grey-70);
+  outline-offset: 3px;
 }
 
 .contact-submit:disabled {

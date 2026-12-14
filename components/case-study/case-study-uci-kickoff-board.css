@@ -8,8 +8,10 @@
   width: 100%;
   aspect-ratio: 922 / 610;
   overflow: hidden;
-  border: 1px solid var(--color-card-inset-border);
-  background: var(--color-primitives-grey-10);
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-frame-shadow);
   padding: 2.603cqw; /* 24 / 922 */
   box-sizing: border-box;
 }

@@ -1,18 +1,24 @@
 /** Shared dark background for strategy graphics (not empty placeholders). */
-.case-study-strategy-media {
+.case-study-strategy-media,
+.seq-frame.case-study-strategy-media {
+  border: 0;
+  border-radius: var(--radius-frame);
   background: var(--color-primitives-black-deep);
+  box-shadow: var(--seq-frame-shadow);
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
   contain: layout style paint;
 }
 
-/* Empty UCI / case study placeholders — grey-10, 5% black border, proportional height */
+/* Empty UCI / case study placeholders — Sequence frame (r12, hairline, soft shadow). */
 .case-study-placeholder-frame {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 1px solid var(--color-card-inset-border);
-  background: var(--color-primitives-grey-10);
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-frame-shadow);
   box-sizing: border-box;
   aspect-ratio: 923 / 378;
 }
@@ -69,7 +75,10 @@
   padding-block: 32px 24px;
   padding-inline: 16px;
   box-sizing: border-box;
-  background: var(--color-primitives-grey-10);
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-frame-shadow);
 }
 
 .case-study-placeholder:has(.case-study-ds-axis) {

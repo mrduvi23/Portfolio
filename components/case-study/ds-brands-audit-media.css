@@ -4,8 +4,10 @@
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
-  background: var(--color-primitives-grey-10);
-  border: 1px solid var(--color-card-inset-border);
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-frame-shadow);
 }
 
 .ds-brands-audit-media__layer {

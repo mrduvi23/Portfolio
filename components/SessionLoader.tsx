@@ -406,7 +406,7 @@ export function SessionLoader() {
 
       <div className="relative z-0 min-h-0 flex-1">
         <div
-          className="absolute overflow-hidden shadow-[inset_0_0_0_1px_var(--color-card-inset-border)]"
+          className="session-loader__stage absolute overflow-hidden"
           style={{
             inset: videoInsetValue,
             transition: `inset ${VIDEO_SHRINK_MS}ms ${BEZIER}`,

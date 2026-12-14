@@ -51,8 +51,7 @@ import type {
   CaseStudySection,
 } from "@/lib/case-studies/types";
 
-const STRATEGY_MEDIA_BORDER =
-  "overflow-hidden border border-[var(--color-card-inset-border)]";
+const STRATEGY_MEDIA_BORDER = "seq-frame overflow-hidden";
 
 const GRAPHIC_FRAME_CLASS: Record<CaseStudyGraphicId, string> = {
   "mds-ecosystem": `mds-ecosystem-frame case-study-strategy-media ${STRATEGY_MEDIA_BORDER}`,
@@ -286,7 +285,7 @@ function CaseStudyMedia({ block }: { block: Extract<CaseStudyBlock, { type: "med
       <CaseStudyParallaxImage
         src={block.src}
         alt={block.alt}
-        frameClass={`relative w-full ${STRATEGY_MEDIA_BORDER} bg-[var(--color-primitives-grey-10)] h-[400px]`}
+        frameClass={`relative w-full seq-window seq-window--fill overflow-hidden h-[400px]`}
       />
     );
   }
@@ -294,7 +293,7 @@ function CaseStudyMedia({ block }: { block: Extract<CaseStudyBlock, { type: "med
   if (block.variant === "image" && block.src) {
     return (
       <div
-        className={`relative h-[400px] w-full ${STRATEGY_MEDIA_BORDER}`}
+        className="relative h-[400px] w-full seq-window overflow-hidden"
       >
         <Image
           src={block.src}
