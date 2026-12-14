@@ -410,26 +410,27 @@ html[data-route-transition] .page-transition-content {
 }
 
 /*
- * Raised dark CTA. Sizing, radius, and type stay on the host
- * (.contact-submit + .type-label). Paint lives on ::before so the
- * host box (height, padding, radius) does not change.
+ * Dark CTA with a 1px gradient stroke. The host box (height, padding,
+ * radius) stays on .contact-submit. The stroke is a masked ::before so
+ * it does not change the border box. The mask uses an opaque token as
+ * a coverage map; it is not a painted color.
  *
  * Fill: --color-primitives-black-deep
+ * Stroke: --color-primitives-grey-100 (top) to --color-primitives-black-deep (bottom)
  * Text: --color-primitives-white
- * Top lip / sheen: --color-primitives-white at 14%, 12%, 10%, 6%
- * Hairline: --color-primitives-black-deep (no darker primitive exists)
- * Contact shadow: --color-primitives-black-deep at 8%, 8%, 8%, 7%, 6%, 5%
- * Hover fill: black-deep 88% mixed with --color-primitives-black
+ * Hover fill: --color-primitives-black
+ * Press fill: --color-primitives-black-deep
  * Focus ring: --color-primitives-grey-80
  */
 .button-dark {
   position: relative;
   isolation: isolate;
   color: var(--color-primitives-white);
+  transition: background-color 0.2s ease;
 }
 
 .button-dark:not(.contact-submit--success):not(.contact-submit--error) {
-  background-color: transparent;
+  background-color: var(--color-primitives-black-deep);
 }
 
 .button-dark::before {
@@ -437,38 +438,31 @@ html[data-route-transition] .page-transition-content {
   position: absolute;
   inset: 0;
   z-index: -1;
+  box-sizing: border-box;
+  padding: 1px;
   border-radius: inherit;
   pointer-events: none;
-  background-color: var(--color-primitives-black-deep);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklch, var(--color-primitives-white) 14%, transparent),
-    inset 0 1px 2px -0.5px color-mix(in oklch, var(--color-primitives-white) 12%, transparent),
-    inset 0 8px 24px -4px color-mix(in oklch, var(--color-primitives-white) 10%, transparent),
-    inset 0 -4px 12px -4px color-mix(in oklch, var(--color-primitives-white) 6%, transparent),
-    0 0 0 1px var(--color-primitives-black-deep),
-    0 0.5px 0.5px color-mix(in oklch, var(--color-primitives-black-deep) 8%, transparent),
-    0 2px 2px -1px color-mix(in oklch, var(--color-primitives-black-deep) 8%, transparent),
-    0 3px 3px -1.5px color-mix(in oklch, var(--color-primitives-black-deep) 8%, transparent),
-    0 5px 5px -2.5px color-mix(in oklch, var(--color-primitives-black-deep) 7%, transparent),
-    0 8px 8px -3px color-mix(in oklch, var(--color-primitives-black-deep) 6%, transparent),
-    0 12px 12px -6px color-mix(in oklch, var(--color-primitives-black-deep) 5%, transparent);
-  transition:
-    background-color 0.2s cubic-bezier(0.6, 0.6, 0, 1),
-    scale 0.2s cubic-bezier(0.6, 0.6, 0, 1),
-    box-shadow 0.2s cubic-bezier(0.6, 0.6, 0, 1);
-}
-
-.button-dark:hover:not(:disabled):not(.contact-submit--success):not(.contact-submit--error)::before {
-  background-color: color-mix(
-    in oklch,
-    var(--color-primitives-black-deep) 88%,
-    var(--color-primitives-black)
+  background: linear-gradient(
+    to bottom,
+    var(--color-primitives-grey-100),
+    var(--color-primitives-black-deep)
   );
+  -webkit-mask:
+    linear-gradient(var(--color-primitives-black) 0 0) content-box,
+    linear-gradient(var(--color-primitives-black) 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(var(--color-primitives-black) 0 0) content-box,
+    linear-gradient(var(--color-primitives-black) 0 0);
+  mask-composite: exclude;
 }
 
-.button-dark:active:not(:disabled):not(.contact-submit--success):not(.contact-submit--error)::before {
+.button-dark:hover:not(:disabled):not(.contact-submit--success):not(.contact-submit--error) {
+  background-color: var(--color-primitives-black);
+}
+
+.button-dark:active:not(:disabled):not(.contact-submit--success):not(.contact-submit--error) {
   background-color: var(--color-primitives-black-deep);
-  scale: 0.997 0.985;
 }
 
 .button-dark:focus {
@@ -481,12 +475,8 @@ html[data-route-transition] .page-transition-content {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button-dark::before {
+  .button-dark {
     transition: none;
-  }
-
-  .button-dark:active::before {
-    scale: none;
   }
 }
 
