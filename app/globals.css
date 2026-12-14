@@ -415,9 +415,8 @@ html[data-route-transition] .page-transition-content {
  * coverage map; it is not a painted color. No shadow, no scale.
  *
  * Fill: --color-primitives-black (top) to --color-primitives-black-deep (bottom)
- * Stroke: --color-primitives-grey-90 (top) to --color-primitives-black-deep (bottom)
- * grey-100 sat too close to the black top of the fill, so the hairline
- * uses the next lighter grey.
+ * Stroke: --color-primitives-grey-90 at the top and bottom,
+ * --color-primitives-black-deep at 50%.
  * Text: --color-primitives-white
  * Hover fill: solid --color-primitives-black, stroke kept
  * Press fill: solid --color-primitives-black-deep, stroke kept
@@ -451,7 +450,8 @@ html[data-route-transition] .page-transition-content {
   background: linear-gradient(
     to bottom,
     var(--color-primitives-grey-90),
-    var(--color-primitives-black-deep)
+    var(--color-primitives-black-deep) 50%,
+    var(--color-primitives-grey-90)
   );
   -webkit-mask:
     linear-gradient(var(--color-primitives-black) 0 0) content-box,
