@@ -10,8 +10,10 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 1px solid var(--color-card-inset-border);
-  background: var(--color-primitives-grey-10);
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-frame-shadow);
   height: min(
     var(--uci-metrics-frame-h),
     calc(var(--uci-metrics-frame-h) * 100cqw / var(--uci-metrics-ref-w))

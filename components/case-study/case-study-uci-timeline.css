@@ -25,8 +25,10 @@
   );
   /* clip (not hidden) so iOS can native-scroll the inner overflow-x scroller */
   overflow: clip;
-  border: 1px solid var(--color-card-inset-border);
-  background: var(--color-primitives-grey-10);
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-frame-shadow);
   box-sizing: border-box;
   padding: var(--uci-timeline-inset-top) 0 var(--uci-timeline-inset-bottom);
 }

@@ -7,10 +7,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--uci-users-gap);
+  position: relative;
   width: 100%;
   padding: var(--uci-users-pad);
-  border: 1px solid var(--color-card-inset-border);
-  background: var(--color-primitives-grey-10);
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-frame-shadow);
   box-sizing: border-box;
 }
 

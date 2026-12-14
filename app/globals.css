@@ -59,8 +59,50 @@
     transparent
   );
   --color-border: var(--color-primitives-grey-20);
-  /** Inset 1px stroke on project card images: #000 at 5% opacity */
-  --color-card-inset-border: color-mix(in srgb, #000000 5%, transparent);
+  /**
+   * Sequence hairline. 0.5px ring of grey-100 at 20%.
+   * Screenshot windows use --seq-ring-strong (25%).
+   */
+  --seq-ring: color-mix(
+    in oklch,
+    var(--color-primitives-grey-100) 20%,
+    transparent
+  );
+  --seq-ring-strong: color-mix(
+    in oklch,
+    var(--color-primitives-grey-100) 25%,
+    transparent
+  );
+  --seq-highlight: color-mix(
+    in oklch,
+    var(--color-primitives-white) 80%,
+    transparent
+  );
+  --seq-shadow-float:
+    0 20px 25px -5px
+      color-mix(in oklch, var(--color-primitives-black-deep) 5%, transparent),
+    0 8px 10px -6px
+      color-mix(in oklch, var(--color-primitives-black-deep) 5%, transparent);
+  --seq-frame-shadow: 0 0 0 0.5px var(--seq-ring), var(--seq-shadow-float);
+  --seq-window-shadow: 0 0 0 0.5px var(--seq-ring-strong), var(--seq-shadow-float);
+  --seq-btn-shadow:
+    0 10px 15px -3px
+      color-mix(in oklch, var(--color-primitives-black-deep) 7%, transparent),
+    0 4px 6px -4px
+      color-mix(in oklch, var(--color-primitives-black-deep) 7%, transparent);
+  --seq-frame-fill: linear-gradient(
+    135deg,
+    var(--color-primitives-grey-10) 0%,
+    var(--color-primitives-grey-20) 65%,
+    var(--color-primitives-grey-10) 100%
+  );
+  --radius-banner: 16px;
+  --radius-frame: 12px;
+  --radius-window: 8px;
+  --radius-btn: 16px;
+  --radius-btn-active: 14px;
+  /** Outer hairline reused by frames that still read this token. */
+  --color-card-inset-border: var(--seq-ring);
   /** Case study media screenshots — Figma drop shadow (X 2, Y 4, blur 16, #000 4%) */
   --shadow-case-study-media: drop-shadow(2px 4px 16px rgba(0, 0, 0, 0.04));
 
@@ -511,4 +553,148 @@ html[data-route-transition] .page-transition-content {
  */
 @utility mt-section-break {
   margin-top: calc(var(--spacing-section) - var(--spacing-tight));
+}
+
+/**
+ * Sequence surfaces.
+ * Frames/panels r12, screenshot windows r8, banners r16.
+ * The ring is a 0.5px box-shadow so it does not change layout size.
+ * ::after is the inner white highlight only — it does not catch clicks.
+ */
+.seq-frame,
+.case-study-placeholder-frame,
+.case-study-placeholder,
+.case-study-uci-sketch,
+.case-study-uci-starting-point,
+.uci-timeline-media,
+.uci-users-board,
+.ds-brands-audit-media,
+.case-study-uci-architecture,
+.case-study-uci-article-patterns,
+.uci-benchmarking-logos,
+.uci-benchmarking-grid,
+.uci-content-tipology-media,
+.uci-ia-board,
+.uci-kickoff-board,
+.case-study-uci-metrics {
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-frame-shadow);
+}
+
+/* Dark strategy artboards keep their ink fill. Radius, ring, shadow, highlight only. */
+.case-study-strategy-media {
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: var(--color-primitives-black-deep);
+  box-shadow: var(--seq-frame-shadow);
+}
+
+.seq-window,
+.case-study-hero-video,
+.inspiration-gallery-card {
+  border: 0;
+  border-radius: var(--radius-window);
+  box-shadow: var(--seq-window-shadow);
+}
+
+.seq-window--fill {
+  background: var(--seq-frame-fill);
+}
+
+/* Intro video window. Radius and shadow only — inset size and timing stay in SessionLoader. */
+.session-loader__stage {
+  border-radius: var(--radius-banner);
+  background: var(--seq-frame-fill);
+  box-shadow: var(--seq-window-shadow);
+}
+
+.seq-frame::after,
+.seq-window::after,
+.case-study-placeholder-frame::after,
+.case-study-placeholder::after,
+.case-study-strategy-media::after,
+.case-study-uci-sketch::after,
+.case-study-uci-starting-point::after,
+.uci-timeline-media::after,
+.uci-users-board::after,
+.ds-brands-audit-media::after,
+.case-study-uci-architecture::after,
+.case-study-uci-article-patterns::after,
+.uci-benchmarking-logos::after,
+.uci-benchmarking-grid::after,
+.uci-content-tipology-media::after,
+.uci-ia-board::after,
+.uci-kickoff-board::after,
+.case-study-uci-metrics::after,
+.case-study-hero-video::after,
+.inspiration-gallery-card::after,
+.session-loader__stage::after,
+.media-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  box-shadow: inset 0 0 0 0.5px var(--seq-highlight);
+}
+
+/* Boards that were not positioned still need a containing block for the highlight. */
+.uci-users-board,
+.uci-benchmarking-logos,
+.uci-benchmarking-grid {
+  position: relative;
+}
+
+/**
+ * Flat Sequence buttons. Fill + ring + soft shadow.
+ * Primary hover uses --color-primitives-black (closest token lighter than black-deep).
+ */
+.seq-btn {
+  border: 0;
+  border-radius: var(--radius-btn);
+  box-shadow: var(--seq-btn-shadow);
+  transition:
+    background-color 150ms ease-out,
+    transform 150ms ease-out,
+    border-radius 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.seq-btn:active:not(:disabled) {
+  border-radius: var(--radius-btn-active);
+}
+
+.seq-btn--primary {
+  background-color: var(--color-primitives-black-deep);
+  color: var(--color-primitives-white);
+}
+
+.seq-btn--primary:hover:not(:disabled) {
+  background-color: var(--color-primitives-black);
+}
+
+.seq-btn--primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.seq-btn--secondary {
+  background-color: var(--color-primitives-white);
+  color: var(--color-body);
+  box-shadow:
+    0 0 0 0.5px var(--seq-ring),
+    var(--seq-btn-shadow);
+}
+
+.seq-btn--secondary:hover:not(:disabled) {
+  box-shadow:
+    0 0 0 0.5px var(--seq-ring-strong),
+    var(--seq-btn-shadow);
+}
+
+.seq-btn--secondary:active:not(:disabled) {
+  transform: scale(0.985);
+  background-color: var(--color-primitives-grey-10);
 }
