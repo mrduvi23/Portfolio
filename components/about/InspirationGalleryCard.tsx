@@ -101,7 +101,7 @@ export function InspirationGalleryCard({
       rel="noopener noreferrer"
       aria-label={label}
       className={[
-        "inspiration-gallery-card",
+        "inspiration-gallery-card surface-media",
         "aspect-[341/222] min-[764px]:aspect-[400/384]",
         isRevealed ? "inspiration-gallery-card--revealed" : "",
         className,

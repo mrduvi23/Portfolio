@@ -1,16 +1,13 @@
 .contact-field__input {
   width: 100%;
   border: 0;
-  border-bottom: 1px solid var(--color-primitives-grey-90);
-  background-color: var(--color-primitives-white);
+  border-bottom: 1px solid transparent;
+  background-color: transparent;
   padding: 8px;
   color: var(--color-body);
   font-weight: var(--font-weight-regular);
   outline: none;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .contact-field__input::placeholder {
@@ -18,8 +15,7 @@
 }
 
 .contact-field__input:hover {
-  background-color: var(--color-primitives-grey-10);
-  border-bottom-color: var(--color-primitives-black);
+  background-color: transparent;
 }
 
 .contact-field__input:hover::placeholder {
@@ -27,8 +23,7 @@
 }
 
 .contact-field__input:focus {
-  background-color: var(--color-primitives-grey-20);
-  border-bottom-color: var(--color-primitives-black);
+  background-color: transparent;
 }
 
 .contact-field__input:focus::placeholder {
@@ -36,16 +31,7 @@
 }
 
 .contact-field__input:not(:placeholder-shown):not(:focus) {
-  background-color: var(--color-primitives-white);
-  border-bottom-color: var(--color-primitives-black);
-}
-
-.contact-field__input[data-invalid="true"] {
-  border-bottom-color: var(--color-warning-90);
-}
-
-.contact-field__input[data-invalid="true"]:focus {
-  border-bottom-color: var(--color-warning-90);
+  background-color: transparent;
 }
 
 .contact-field__input--textarea {

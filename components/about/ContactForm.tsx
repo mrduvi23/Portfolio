@@ -128,6 +128,11 @@ function ContactField({
         <label htmlFor={id} className="type-label text-[var(--color-heading)]">
           {label}
         </label>
+        <div
+          className={
+            error ? "surface-field surface-field--invalid" : "surface-field"
+          }
+        >
         {multiline ? (
           <textarea
             id={id}
@@ -153,6 +158,7 @@ function ContactField({
             onChange={(event) => onChange(event.target.value)}
           />
         )}
+        </div>
       </div>
       {error ? (
         <p className="contact-field__error type-body" role="alert">

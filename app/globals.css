@@ -64,6 +64,18 @@
   /** Case study media screenshots — Figma drop shadow (X 2, Y 4, blur 16, #000 4%) */
   --shadow-case-study-media: drop-shadow(2px 4px 16px rgba(0, 0, 0, 0.04));
 
+  /**
+   * Soft contact shadows. Large surfaces use the lighter stack so a
+   * square corner does not pick up a grey halo. Tight is for fields.
+   */
+  --shadow-soft:
+    0 0.5px 0.5px color-mix(in oklch, var(--color-primitives-black-deep) 5%, transparent),
+    0 2px 2px -1px color-mix(in oklch, var(--color-primitives-black-deep) 4%, transparent),
+    0 6px 10px -6px color-mix(in oklch, var(--color-primitives-black-deep) 3%, transparent);
+  --shadow-soft-tight:
+    0 0.5px 0.5px color-mix(in oklch, var(--color-primitives-black-deep) 4%, transparent),
+    0 1.5px 2px -1px color-mix(in oklch, var(--color-primitives-black-deep) 3%, transparent);
+
   --cursor-dot: #bfbfbf;
   --cursor-ring-stroke: #191919;
   --cursor-ring-fill: color-mix(in srgb, #fdfdfd 5%, transparent);
@@ -501,6 +513,92 @@ html[data-route-transition] .page-transition-content {
   .button-dark {
     transition: none;
   }
+}
+
+/*
+ * Light raised surface. Gradient, 1px top-lit stroke, and a soft shadow.
+ * The stroke is a masked ::before so it does not change the box.
+ * The mask token is coverage only, not a painted color.
+ */
+.surface-raised,
+.surface-media,
+.surface-field {
+  position: relative;
+  isolation: isolate;
+}
+
+.surface-raised,
+.surface-field {
+  background-color: var(--color-primitives-grey-10);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-primitives-white),
+    var(--color-primitives-grey-10)
+  );
+}
+
+.surface-raised {
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-media {
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-field {
+  box-shadow: var(--shadow-soft-tight);
+}
+
+.surface-raised::before,
+.surface-media::before,
+.surface-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  box-sizing: border-box;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--color-primitives-white),
+    var(--color-primitives-grey-40)
+  );
+  -webkit-mask:
+    linear-gradient(var(--color-primitives-black) 0 0) content-box,
+    linear-gradient(var(--color-primitives-black) 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(var(--color-primitives-black) 0 0) content-box,
+    linear-gradient(var(--color-primitives-black) 0 0);
+  mask-composite: exclude;
+}
+
+.surface-field:hover {
+  background-color: var(--color-primitives-grey-20);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-primitives-grey-10),
+    var(--color-primitives-grey-20)
+  );
+}
+
+.surface-field:focus-within {
+  background-color: var(--color-primitives-grey-30);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-primitives-grey-20),
+    var(--color-primitives-grey-30)
+  );
+}
+
+.surface-field--invalid::before {
+  background: linear-gradient(
+    to bottom,
+    var(--color-warning-40),
+    var(--color-warning-90)
+  );
 }
 
 .type-label-caps {

@@ -5,10 +5,6 @@ import { subscribeParallaxFrame } from "@/lib/parallax-ticker";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
-/** Inset 1px stroke on top of media — #000 at 5% (see --color-card-inset-border in globals). */
-export const projectCardInsetStrokeClass =
-  "pointer-events-none absolute inset-0 z-[3] shadow-[inset_0_0_0_1px_var(--color-card-inset-border)]";
-
 /** Zoom in slow on hover/focus (ease-out); zoom out fast (300ms) when leaving. */
 export const projectCardImageMotionClass =
   "object-cover transition-transform duration-300 ease-out group-hover:duration-[1.5s] group-hover:scale-[1.1] group-focus-visible:duration-[1.5s] group-focus-visible:scale-[1.1]";
@@ -143,7 +139,7 @@ export function ProjectCardParallaxFrame({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden transition-opacity duration-200 group-hover:opacity-90 ${isolate ? "isolate " : ""}${frameClass}`}
+      className={`surface-media relative w-full overflow-hidden transition-opacity duration-200 group-hover:opacity-90 ${isolate ? "isolate " : ""}${frameClass}`}
     >
       <div
         ref={imageLayerRef}
@@ -156,7 +152,6 @@ export function ProjectCardParallaxFrame({
         <div className="absolute inset-0">{photo}</div>
       </div>
       {overlay ?? null}
-      <div className={projectCardInsetStrokeClass} aria-hidden />
     </div>
   );
 }
