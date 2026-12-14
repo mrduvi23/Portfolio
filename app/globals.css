@@ -76,6 +76,10 @@
     0 0.5px 0.5px color-mix(in oklch, var(--color-primitives-black-deep) 4%, transparent),
     0 1.5px 2px -1px color-mix(in oklch, var(--color-primitives-black-deep) 3%, transparent);
 
+  /** Comparison radii. Cards and frames use 8px; fields and the dark button use 6px. */
+  --radius-soft: 8px;
+  --radius-soft-control: 6px;
+
   --cursor-dot: #bfbfbf;
   --cursor-ring-stroke: #191919;
   --cursor-ring-fill: color-mix(in srgb, #fdfdfd 5%, transparent);
@@ -734,6 +738,41 @@ html .surface-frame-fill {
     var(--color-primitives-white),
     var(--color-primitives-grey-10)
   );
+}
+
+/*
+ * Radius comparison. The hairline uses border-radius: inherit, so it
+ * follows the box. Video controls stay circles. The navbar stays square.
+ */
+html .surface-media,
+html .surface-raised,
+html .case-study-placeholder-frame,
+html .case-study-placeholder,
+html .case-study-strategy-media,
+html .case-study-uci-sketch,
+html .case-study-uci-starting-point,
+html .uci-timeline-media,
+html .uci-users-board,
+html .case-study-zone-video,
+html .ds-brands-audit-media,
+html .case-study-uci-architecture,
+html .case-study-uci-article-patterns,
+html .uci-benchmarking-logos,
+html .uci-benchmarking-grid,
+html .uci-content-tipology-media,
+html .uci-ia-board,
+html .uci-kickoff-board,
+html .case-study-uci-metrics,
+html .case-study-hero-video,
+html .media-loader,
+html .session-loader__stage {
+  border-radius: var(--radius-soft);
+}
+
+html .button-dark,
+html .surface-field {
+  border-radius: var(--radius-soft-control);
+  overflow: hidden;
 }
 
 .type-label-caps {
