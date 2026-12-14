@@ -239,7 +239,7 @@ export function ContactForm() {
         type="submit"
         disabled={status === "sending"}
         className={[
-          "contact-submit type-label",
+          "contact-submit button-dark type-label",
           status === "sent" ? "contact-submit--success" : "",
           status === "error" ? "contact-submit--error" : "",
         ]
