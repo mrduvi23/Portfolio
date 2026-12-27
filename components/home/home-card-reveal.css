@@ -1,0 +1,27 @@
+.home-card-reveal[data-rise="pending"] {
+  opacity: 0;
+  transform: translateY(44px);
+}
+
+.home-card-reveal[data-rise="in"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 1s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 0ms),
+    opacity 1s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 0ms);
+}
+
+.home-card-reveal[data-rise="settled"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card-reveal[data-rise="pending"],
+  .home-card-reveal[data-rise="in"],
+  .home-card-reveal[data-rise="settled"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
