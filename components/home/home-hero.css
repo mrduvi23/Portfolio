@@ -51,7 +51,16 @@
   top: 0;
   bottom: 0;
   z-index: 1;
-  width: 20px;
+  width: 32px;
+}
+
+/* Same frost radius as the navbar; mask feathers it out on the inner edge. */
+.home-brand-marquee__fade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 .home-brand-marquee__fade--left {
@@ -63,6 +72,11 @@
   );
 }
 
+.home-brand-marquee__fade--left::before {
+  -webkit-mask-image: linear-gradient(to right, black, transparent);
+  mask-image: linear-gradient(to right, black, transparent);
+}
+
 .home-brand-marquee__fade--right {
   right: 0;
   background: linear-gradient(
@@ -70,6 +84,11 @@
     var(--color-primitives-white),
     transparent
   );
+}
+
+.home-brand-marquee__fade--right::before {
+  -webkit-mask-image: linear-gradient(to left, black, transparent);
+  mask-image: linear-gradient(to left, black, transparent);
 }
 
 .home-brand-marquee__track {
