@@ -45,9 +45,10 @@ function BlobLayer({
 }: {
   className: string;
   d: string;
-  feather?: boolean;
+  feather?: boolean | "rim";
 }) {
   const gradientId = useId().replace(/:/g, "");
+  const rim = feather === "rim";
 
   return (
     <svg
@@ -58,10 +59,20 @@ function BlobLayer({
     >
       {feather ? (
         <defs>
-          <radialGradient id={gradientId} cx="50%" cy="50%" r="54%">
-            <stop offset="42%" stopColor="currentColor" stopOpacity="1" />
-            <stop offset="72%" stopColor="currentColor" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+          <radialGradient id={gradientId} cx="50%" cy="50%" r={rim ? "62%" : "54%"}>
+            {rim ? (
+              <>
+                <stop offset="68%" stopColor="currentColor" stopOpacity="1" />
+                <stop offset="86%" stopColor="currentColor" stopOpacity="0.42" />
+                <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+              </>
+            ) : (
+              <>
+                <stop offset="42%" stopColor="currentColor" stopOpacity="1" />
+                <stop offset="72%" stopColor="currentColor" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+              </>
+            )}
           </radialGradient>
         </defs>
       ) : null}
@@ -179,7 +190,11 @@ export function CtaHoverAnchor({
           d={CTA_BLOB_PEACH}
           feather
         />
-        <BlobLayer className="cta-hover-fill__blob--solid" d={CTA_BLOB_SOLID} />
+        <BlobLayer
+          className="cta-hover-fill__blob--solid"
+          d={CTA_BLOB_SOLID}
+          feather="rim"
+        />
       </span>
       <span className="cta-hover-fill__label">{children}</span>
     </a>
