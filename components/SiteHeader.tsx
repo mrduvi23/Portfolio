@@ -1,6 +1,7 @@
 "use client";
 
 import { useNavbarScrollVisibility } from "@/hooks/useNavbarScrollVisibility";
+import { ArrowDiagonalIcon } from "@/components/icons/ArrowDiagonalIcon";
 import { MenuToggleIcon } from "@/components/icons/MenuToggleIcon";
 import { TransitionLink } from "@/components/TransitionLink";
 import { usePathname } from "next/navigation";
@@ -68,14 +69,47 @@ type NavItemProps = {
   label: string;
   active?: boolean;
   className?: string;
+  showArrow?: boolean;
 };
+
+function NavLinkLabel({
+  label,
+  showArrow,
+  colorClassName,
+  underlineClassName,
+}: {
+  label: string;
+  showArrow: boolean;
+  colorClassName: string;
+  underlineClassName: string;
+}) {
+  if (!showArrow) {
+    return (
+      <span className={`${colorClassName} ${underlineClassName}`}>{label}</span>
+    );
+  }
+
+  return (
+    <span
+      className={`inline-flex h-[24px] items-center gap-1 ${colorClassName}`}
+    >
+      <span className={underlineClassName}>{label}</span>
+      <ArrowDiagonalIcon className="shrink-0" />
+    </span>
+  );
+}
 
 function NavAnimatedLink({
   href,
   label,
   active = false,
   className = "",
+  showArrow = false,
 }: NavItemProps) {
+  const restUnderline = active
+    ? "underline decoration-1 underline-offset-4"
+    : "group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 group-focus-visible:underline group-focus-visible:decoration-1 group-focus-visible:underline-offset-4";
+
   return (
     <TransitionLink
       href={href}
@@ -88,18 +122,18 @@ function NavAnimatedLink({
             : "group-hover:-translate-y-[34px] group-focus-visible:-translate-y-[34px]"
         }`}
       >
-        <span
-          className={`text-[var(--color-body)] ${
-            active
-              ? "underline decoration-1 underline-offset-4"
-              : "group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 group-focus-visible:underline group-focus-visible:decoration-1 group-focus-visible:underline-offset-4"
-          }`}
-        >
-          {label}
-        </span>
-        <span className="text-[var(--color-heading)] underline decoration-1 underline-offset-4">
-          {label}
-        </span>
+        <NavLinkLabel
+          label={label}
+          showArrow={showArrow}
+          colorClassName="text-[var(--color-body)]"
+          underlineClassName={restUnderline}
+        />
+        <NavLinkLabel
+          label={label}
+          showArrow={showArrow}
+          colorClassName="text-[var(--color-heading)]"
+          underlineClassName="underline decoration-1 underline-offset-4"
+        />
       </span>
     </TransitionLink>
   );
@@ -140,6 +174,7 @@ export function SiteHeader() {
           href={talk.href}
           label={talk.label}
           className="max-[763px]:hidden"
+          showArrow
         />
 
         <button
@@ -175,8 +210,13 @@ export function SiteHeader() {
                   {item.label}
                 </TransitionLink>
               ))}
-              <a href={talk.href} onClick={() => setOpen(false)}>
+              <a
+                href={talk.href}
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center gap-1"
+              >
                 {talk.label}
+                <ArrowDiagonalIcon className="shrink-0" />
               </a>
             </div>
           </div>

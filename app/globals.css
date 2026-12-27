@@ -238,8 +238,8 @@ html[data-route-transition] .page-transition-content {
 
 /* Wordmark stays the authored "DAVID.A" — no uppercase transform. */
 .site-header .site-header__logo {
-  letter-spacing: -0.014em;
-  font-weight: 500;
+  letter-spacing: -0.04em;
+  font-weight: 650;
   text-transform: none;
 }
 
