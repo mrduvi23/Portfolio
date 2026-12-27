@@ -29,6 +29,8 @@
   --color-primitives-grey-90: oklch(0.606 0 0);
   --color-primitives-grey-100: oklch(0.503 0 0);
   --color-primitives-black: oklch(0.375 0 0);
+  /** Darker neutral black — #242424, 0 chroma. Distinct from black-deep, which carries blue chroma. */
+  --color-primitives-black-dark: oklch(0.26 0 0);
   /** Deeper than black — MDS ecosystem graphic background (same hue family as accent) */
   --color-primitives-black-deep: oklch(0.24 0.012 274);
   /** ITX brand blue — shared across case study graphics */
