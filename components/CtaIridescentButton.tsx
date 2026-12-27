@@ -80,9 +80,10 @@ export function CtaIridescentButton({
       {...props}
     >
       <span className="cta-iridescent-button__fills" aria-hidden>
-        <span className="cta-iridescent-button__wave cta-iridescent-button__wave--blue" />
-        <span className="cta-iridescent-button__wave cta-iridescent-button__wave--lavender" />
-        <span className="cta-iridescent-button__wave cta-iridescent-button__wave--rose" />
+        <span className="cta-iridescent-button__wave cta-iridescent-button__wave--cyan" />
+        <span className="cta-iridescent-button__wave cta-iridescent-button__wave--periwinkle" />
+        <span className="cta-iridescent-button__wave cta-iridescent-button__wave--orchid" />
+        <span className="cta-iridescent-button__wave cta-iridescent-button__wave--peach" />
         <span className="cta-iridescent-button__solid" />
       </span>
       <span className="cta-iridescent-button__label">{children}</span>

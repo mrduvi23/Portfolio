@@ -32,13 +32,12 @@
   /** Darker neutral black — #242424, 0 chroma. Distinct from black-deep, which carries blue chroma. */
   --color-primitives-black-dark: oklch(0.26 0 0);
   /**
-   * Iridescent CTA hover waves. Hues sampled from /loader/header-poster.webp
-   * (blue ~252, lavender ~308, rose-peach ~348); chroma lifted so the ripple
-   * reads cleanly on both the dark “Let’s talk” and white “Download cv” fills.
+   * Iridescent CTA hover waves — David’s four original Blender loader colors.
    */
-  --color-iridescent-blue: oklch(0.7 0.15 252);
-  --color-iridescent-lavender: oklch(0.72 0.14 308);
-  --color-iridescent-rose: oklch(0.74 0.13 348);
+  --color-iridescent-peach: #FEDCBF;
+  --color-iridescent-orchid: #F5C3FB;
+  --color-iridescent-cyan: #AFECFD;
+  --color-iridescent-periwinkle: #C1C9FB;
   /** Deeper than black — MDS ecosystem graphic background (same hue family as accent) */
   --color-primitives-black-deep: oklch(0.24 0.012 274);
   /** ITX brand blue — shared across case study graphics */
