@@ -27,13 +27,9 @@
   width: 100%;
 }
 
-.home-hero-talk:hover,
-.home-hero-talk:focus-visible {
-  background-color: color-mix(
-    in oklch,
-    var(--color-primitives-black-dark) 86%,
-    var(--color-primitives-white)
-  );
+.home-hero-actions .cta-iridescent-button__label {
+  width: 100%;
+  justify-content: center;
 }
 
 .home-brand-marquee {

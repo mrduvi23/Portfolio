@@ -1,3 +1,4 @@
+import { CtaIridescentButton } from "@/components/CtaIridescentButton";
 import { DownloadIcon } from "@/components/icons/DownloadIcon";
 import { about } from "@/lib/about";
 import "./download-cv-button.css";
@@ -7,13 +8,14 @@ export const CTA_BUTTON_TYPE =
 
 export function DownloadCvButton() {
   return (
-    <a
+    <CtaIridescentButton
+      variant="secondary"
       href={about.cvHref}
       download="David Arreba - CV.pdf"
       className={`download-cv-button w-fit ${CTA_BUTTON_TYPE}`}
     >
       Download cv
       <DownloadIcon className="shrink-0" />
-    </a>
+    </CtaIridescentButton>
   );
 }

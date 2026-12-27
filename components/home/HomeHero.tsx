@@ -1,3 +1,4 @@
+import { CtaIridescentButton } from "@/components/CtaIridescentButton";
 import { ArrowDiagonalIcon } from "@/components/icons/ArrowDiagonalIcon";
 import { CTA_BUTTON_TYPE, DownloadCvButton } from "@/components/DownloadCvButton";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
@@ -21,10 +22,14 @@ export function HomeHero() {
         </div>
 
         <div className="home-hero-actions">
-          <a href={TALK_HREF} className={`home-hero-talk ${CTA_BUTTON_TYPE}`}>
+          <CtaIridescentButton
+            variant="primary"
+            href={TALK_HREF}
+            className={`home-hero-talk ${CTA_BUTTON_TYPE}`}
+          >
             Let&apos;s talk
             <ArrowDiagonalIcon className="shrink-0" />
-          </a>
+          </CtaIridescentButton>
           <DownloadCvButton />
         </div>
       </div>
