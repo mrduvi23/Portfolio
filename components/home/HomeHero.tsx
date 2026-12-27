@@ -31,8 +31,8 @@ export function HomeHero() {
 
       <div className="col-span-2 flex w-full min-w-0 flex-col gap-4 min-[764px]:col-start-8 min-[764px]:col-span-5 min-[764px]:flex-row min-[764px]:flex-nowrap min-[764px]:items-end">
         <p className="type-section-label shrink-0 text-[var(--color-body)]">
-          Top brands
-          <br />
+          Top brands{" "}
+          <br className="hidden min-[764px]:inline" />
           I’ve designed for
         </p>
         <BrandMarquee />
