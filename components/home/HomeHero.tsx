@@ -1,4 +1,5 @@
 import { ArrowDiagonalIcon } from "@/components/icons/ArrowDiagonalIcon";
+import { CtaHoverAnchor } from "@/components/CtaHoverFill";
 import { CTA_BUTTON_TYPE, DownloadCvButton } from "@/components/DownloadCvButton";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
 import { PageGrid } from "@/components/PageLayout";
@@ -21,10 +22,14 @@ export function HomeHero() {
         </div>
 
         <div className="home-hero-actions">
-          <a href={TALK_HREF} className={`home-hero-talk ${CTA_BUTTON_TYPE}`}>
+          <CtaHoverAnchor
+            href={TALK_HREF}
+            variant="primary"
+            className={`home-hero-talk ${CTA_BUTTON_TYPE}`}
+          >
             Let&apos;s talk
             <ArrowDiagonalIcon className="shrink-0" />
-          </a>
+          </CtaHoverAnchor>
           <DownloadCvButton />
         </div>
       </div>

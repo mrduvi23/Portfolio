@@ -36,6 +36,10 @@
   );
 }
 
+.home-hero-talk[data-cta-fill="ready"]:hover {
+  background-color: var(--color-primitives-black-dark);
+}
+
 .home-brand-marquee {
   position: relative;
   height: 32px;
