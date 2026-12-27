@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import {
   AccionaLogo,
   AenaLogo,
@@ -5,6 +8,8 @@ import {
   GrupoHlaLogo,
   InditexLogo,
 } from "@/components/home/BrandLogoMarks";
+import { useHomeHeroEntranceReady } from "@/components/home/HomeHeroEntrance";
+import { prefersReducedMotion } from "@/lib/hero-entrance";
 import "./home-hero.css";
 
 const BRANDS = [
@@ -61,9 +66,36 @@ function BrandGroup({ decorative = false }: { decorative?: boolean }) {
 }
 
 export function BrandMarquee() {
+  const entranceReady = useHomeHeroEntranceReady();
+  const [phase, setPhase] = useState<"ssr" | "pending" | "in" | "settled">(
+    "ssr",
+  );
+
+  useEffect(() => {
+    if (prefersReducedMotion()) {
+      setPhase("settled");
+      return;
+    }
+    setPhase("pending");
+  }, []);
+
+  useEffect(() => {
+    if (entranceReady !== true || phase !== "pending" || prefersReducedMotion())
+      return;
+    setPhase("in");
+  }, [entranceReady, phase]);
+
+  useEffect(() => {
+    if (phase !== "in") return;
+    const timeoutId = window.setTimeout(() => setPhase("settled"), 480 + 800 + 40);
+    return () => window.clearTimeout(timeoutId);
+  }, [phase]);
+
   return (
     <div
-      className="home-brand-marquee text-[var(--color-primitives-grey-80)]"
+      className="home-brand-marquee hero-rise text-[var(--color-primitives-grey-80)]"
+      data-rise={phase === "ssr" ? undefined : phase}
+      style={{ ["--hero-rise-delay" as string]: "480ms" }}
       aria-label="Top brands I’ve designed for: Inditex, CBRE, Acciona, Aena, Grupo HLA"
     >
       <div className="home-brand-marquee__blur home-brand-marquee__blur--soft home-brand-marquee__blur--left" />

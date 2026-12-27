@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useHomeHeroEntranceReady } from "@/components/home/HomeHeroEntrance";
+import {
+  prefersReducedMotion,
+  waitForHeroEntrance,
+} from "@/lib/hero-entrance";
 import "./iridescent-text-reveal.css";
 
 const LINE_DURATION_MS = 1100;
 const LINE_STAGGER_MS = 120;
 const BAND_RATIO = 0.35;
-const VIEWPORT_THRESHOLD = 0.4;
 const LINE_TOP_TOLERANCE_PX = 2;
 
 type RevealPhase = "ssr" | "pending" | "revealing" | "plain";
@@ -14,72 +18,8 @@ type RevealPhase = "ssr" | "pending" | "revealing" | "plain";
 type IridescentTextRevealProps = {
   text: string;
   className?: string;
+  delayMs?: number;
 };
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function isSessionLoaderCoveringPage() {
-  const root = document.documentElement;
-  return (
-    root.hasAttribute("data-loader-pending") ||
-    root.hasAttribute("data-loader-active") ||
-    document.querySelector(".session-loader") !== null
-  );
-}
-
-function waitForSessionLoaderIdle(signal: AbortSignal) {
-  if (!isSessionLoaderCoveringPage()) return Promise.resolve();
-
-  return new Promise<void>((resolve) => {
-    const finish = () => {
-      if (signal.aborted || isSessionLoaderCoveringPage()) return;
-      observer.disconnect();
-      resolve();
-    };
-
-    const observer = new MutationObserver(finish);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-loader-pending", "data-loader-active"],
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-
-    signal.addEventListener(
-      "abort",
-      () => {
-        observer.disconnect();
-        resolve();
-      },
-      { once: true },
-    );
-    finish();
-  });
-}
-
-function waitForViewport(element: HTMLElement, signal: AbortSignal) {
-  return new Promise<void>((resolve) => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting) return;
-        observer.disconnect();
-        resolve();
-      },
-      { threshold: VIEWPORT_THRESHOLD },
-    );
-
-    signal.addEventListener(
-      "abort",
-      () => {
-        observer.disconnect();
-        resolve();
-      },
-      { once: true },
-    );
-    observer.observe(element);
-  });
-}
 
 function easeInOutCubic(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -144,10 +84,14 @@ function settleLine(line: HTMLElement) {
 export function IridescentTextReveal({
   text,
   className,
+  delayMs = 0,
 }: IridescentTextRevealProps) {
   const rootRef = useRef<HTMLParagraphElement>(null);
   const visualRef = useRef<HTMLSpanElement>(null);
   const completedWidthRef = useRef<number | null>(null);
+  const entranceReady = useHomeHeroEntranceReady();
+  const entranceReadyRef = useRef<boolean | null>(entranceReady);
+  entranceReadyRef.current = entranceReady;
   const [phase, setPhase] = useState<RevealPhase>("ssr");
   const [lineTexts, setLineTexts] = useState<string[] | null>(null);
   const words = splitWords(text);
@@ -212,11 +156,20 @@ export function IridescentTextReveal({
       }
       if (cancelled) return;
 
-      await Promise.all([
-        waitForSessionLoaderIdle(abort.signal),
-        waitForViewport(root, abort.signal),
-      ]);
+      if (entranceReadyRef.current === null) {
+        await waitForHeroEntrance(root, abort.signal);
+      } else {
+        while (!cancelled && entranceReadyRef.current !== true) {
+          await waitForFrame();
+        }
+      }
       if (cancelled || abort.signal.aborted) return;
+      if (delayMs > 0) {
+        await new Promise<void>((resolve) => {
+          window.setTimeout(resolve, delayMs);
+        });
+      }
+      if (cancelled) return;
       if (prefersReducedMotion()) {
         setPhase("plain");
         return;
@@ -294,7 +247,7 @@ export function IridescentTextReveal({
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
     };
-  }, [text]);
+  }, [delayMs, text]);
 
   const showPlain = phase === "ssr" || phase === "plain";
   const rootClassName = ["iridescent-text-reveal", className]

@@ -5,6 +5,47 @@
   color: var(--color-primitives-white);
 }
 
+.hero-rise[data-rise="pending"] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.hero-rise[data-rise="in"] {
+  opacity: 1;
+  transform: none;
+}
+
+.home-hero-talk.hero-rise[data-rise="in"],
+.download-cv-button.hero-rise[data-rise="in"] {
+  transition:
+    transform 0.75s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 0ms),
+    opacity 0.75s ease-out var(--hero-rise-delay, 0ms),
+    background-color 500ms,
+    border-color 500ms,
+    color 500ms;
+}
+
+.home-brand-marquee.hero-rise[data-rise="in"] {
+  transition:
+    transform 0.8s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 480ms),
+    opacity 0.8s ease-out var(--hero-rise-delay, 480ms);
+}
+
+.hero-rise[data-rise="settled"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise[data-rise="pending"],
+  .hero-rise[data-rise="in"],
+  .hero-rise[data-rise="settled"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 .home-hero-actions {
   display: inline-grid;
   grid-auto-flow: column;

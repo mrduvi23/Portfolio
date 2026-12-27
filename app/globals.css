@@ -79,12 +79,6 @@
   --cursor-ring-stroke: #191919;
   --cursor-ring-fill: color-mix(in srgb, #fdfdfd 5%, transparent);
 
-  /** Original Blender loader prism — iridescent text reveal */
-  --color-iridescent-blue: #afecfd;
-  --color-iridescent-lavender: #c1c9fb;
-  --color-iridescent-rose: #f5c3fb;
-  --color-iridescent-peach: #fedcbf;
-
   /**
    * Fixed navbar bar height. 64px at every breakpoint.
    * .site-main padding-top uses the same token so content clearance
