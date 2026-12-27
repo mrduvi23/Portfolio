@@ -3,7 +3,7 @@ import { LockIcon } from "@/components/icons/LockIcon";
 import { TransitionLink } from "@/components/TransitionLink";
 import { assets } from "@/lib/assets";
 import { getCaseStudyBySlug } from "@/lib/case-studies";
-import { intro, projects } from "@/lib/content";
+import { projects } from "@/lib/content";
 import {
   PageFooterShell,
   PageGrid,
@@ -16,6 +16,7 @@ import {
   ProjectCardParallaxFrame,
   projectCardImageMotionClass,
 } from "@/components/ProjectCardParallaxFrame";
+import { HomeHero } from "@/components/home/HomeHero";
 import { SiteFooter } from "@/components/SiteFooter";
 
 const photoSrc = {
@@ -108,18 +109,7 @@ export default function HomePage() {
   return (
     <>
       <PageMain className={pageContentTopOffset}>
-        <PageGrid className="gap-y-4 min-[764px]:items-start min-[764px]:gap-y-4 min-[1025px]:items-end min-[1025px]:gap-y-0">
-          <h1
-            className="col-span-2 min-[764px]:col-span-12 min-[1025px]:col-span-6 type-h1 text-balance text-[var(--color-heading)]"
-          >
-            {intro.headline}
-          </h1>
-          <p
-            className="col-span-2 min-[764px]:col-start-1 min-[764px]:col-span-12 min-[1025px]:col-start-8 min-[1025px]:col-span-5 type-body text-balance min-[764px]:self-start min-[1025px]:self-end"
-          >
-            {intro.body}
-          </p>
-        </PageGrid>
+        <HomeHero />
 
         <PageGrid className="mt-tight gap-y-10">
           {projects.map((p) => (

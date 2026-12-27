@@ -1,40 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { DownloadIcon } from "@/components/icons/DownloadIcon";
 import { LoaderIcon } from "@/components/icons/LoaderIcon";
 import { TickIcon } from "@/components/icons/TickIcon";
 import { WarningIcon } from "@/components/icons/WarningIcon";
 import "./contact-form.css";
-
-const DOWNLOAD_CV_LABEL = "Download CV";
-
-const DOWNLOAD_CV_MOTION =
-  "transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)]";
-
-export function AboutDownloadCv({ href }: { href: string }) {
-  return (
-    <a
-      href={href}
-      download="David Arreba - CV.pdf"
-      className="about-download-cv group inline-flex gap-2 type-label uppercase outline-offset-4"
-    >
-      <span className="h-[24px] overflow-hidden">
-        <span
-          className={`flex flex-col gap-[10px] ${DOWNLOAD_CV_MOTION} group-hover:-translate-y-[34px] group-focus-visible:-translate-y-[34px]`}
-        >
-          <span className="text-[var(--color-heading)] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 group-focus-visible:underline group-focus-visible:decoration-1 group-focus-visible:underline-offset-4">
-            {DOWNLOAD_CV_LABEL}
-          </span>
-          <span className="text-[var(--color-primitives-grey-90)] underline decoration-1 underline-offset-4">
-            {DOWNLOAD_CV_LABEL}
-          </span>
-        </span>
-      </span>
-      <DownloadIcon className="about-download-cv__icon shrink-0 text-[var(--color-heading)] transition-colors duration-200 group-hover:text-[var(--color-primitives-grey-90)] group-focus-visible:text-[var(--color-primitives-grey-90)]" />
-    </a>
-  );
-}
 
 type FieldKey = "name" | "email" | "message";
 

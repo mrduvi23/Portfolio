@@ -124,7 +124,7 @@
 }
 
 .about-download-cv {
-  align-items: flex-end;
+  align-items: center;
 }
 
 .about-download-cv--icon-center {
@@ -132,13 +132,5 @@
 }
 
 .about-download-cv__icon {
-  /*
-   * Align IconDownload base (y=14.5/16) with type-label underline-offset-4.
-   * type-label line-height: 24px; offset: 4px.
-   */
-  transform: translateY(calc(0.25rem - (16px - 14.5px) - 2px));
-}
-
-.about-download-cv--icon-center .about-download-cv__icon {
-  transform: none;
+  display: block;
 }
