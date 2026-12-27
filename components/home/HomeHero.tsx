@@ -40,7 +40,7 @@ export function HomeHero() {
         </div>
       </div>
 
-      <div className="col-span-2 flex w-full min-w-0 flex-col gap-4 min-[764px]:col-start-8 min-[764px]:col-span-5 min-[1280px]:flex-row min-[1280px]:items-end">
+      <div className="col-span-2 flex w-full min-w-0 flex-col gap-4 min-[764px]:col-start-8 min-[764px]:col-span-5 min-[764px]:flex-row min-[764px]:flex-nowrap min-[764px]:items-end">
         <p className="w-[192px] shrink-0 text-[16px] font-medium leading-[1.5] tracking-[-0.015em] text-[var(--color-body)]">
           Worked with top brands around the world
         </p>
