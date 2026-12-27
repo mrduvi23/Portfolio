@@ -30,7 +30,7 @@ export function HomeHero() {
       </div>
 
       <div className="col-span-2 flex w-full min-w-0 flex-col gap-4 min-[764px]:col-start-8 min-[764px]:col-span-5 min-[764px]:flex-row min-[764px]:flex-nowrap min-[764px]:items-end">
-        <p className="shrink-0 text-[16px] font-medium leading-[1.5] tracking-[-0.015em] text-[var(--color-body)]">
+        <p className="type-section-label shrink-0 text-[var(--color-body)]">
           Top brands
           <br />
           I’ve designed for
