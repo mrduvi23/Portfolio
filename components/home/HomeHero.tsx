@@ -9,9 +9,9 @@ const TALK_HREF = "mailto:davidarrebacorral@gmail.com";
 
 export function HomeHero() {
   return (
-    <PageGrid className="items-end gap-y-10 min-[764px]:gap-y-0">
-      <div className="col-span-2 flex w-full max-w-[608px] flex-col gap-5 min-[764px]:col-span-6 min-[764px]:max-w-none">
-        <div className="flex flex-col gap-2">
+    <PageGrid className="items-end gap-y-8 min-[764px]:gap-y-0">
+      <div className="col-span-2 flex w-full max-w-[608px] flex-col gap-2 min-[764px]:col-span-6 min-[764px]:max-w-none min-[764px]:gap-5">
+        <div className="flex flex-col gap-8 min-[764px]:gap-2">
           <h1 className="type-h1 text-balance text-[var(--color-heading)]">
             {intro.headline}
           </h1>
@@ -20,7 +20,7 @@ export function HomeHero() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="home-hero-actions">
           <a href={TALK_HREF} className={`home-hero-talk ${CTA_BUTTON_TYPE}`}>
             Let&apos;s talk
             <ArrowDiagonalIcon className="shrink-0" />
