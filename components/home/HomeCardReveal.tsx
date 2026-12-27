@@ -8,8 +8,8 @@ import {
 } from "@/lib/hero-entrance";
 import "./home-card-reveal.css";
 
-const CARD_STAGGER_MS = 110;
-const CARD_DURATION_MS = 800;
+const CARD_STAGGER_MS = 120;
+const CARD_DURATION_MS = 1000;
 const CARD_VIEWPORT_THRESHOLD = 0.2;
 
 export function HomeCardReveal({

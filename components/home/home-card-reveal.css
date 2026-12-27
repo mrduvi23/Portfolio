@@ -1,14 +1,14 @@
 .home-card-reveal[data-rise="pending"] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(44px);
 }
 
 .home-card-reveal[data-rise="in"] {
   opacity: 1;
   transform: none;
   transition:
-    transform 0.8s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 0ms),
-    opacity 0.8s ease-out var(--hero-rise-delay, 0ms);
+    transform 1s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 0ms),
+    opacity 1s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 0ms);
 }
 
 .home-card-reveal[data-rise="settled"] {
