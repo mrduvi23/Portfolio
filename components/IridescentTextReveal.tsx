@@ -5,13 +5,14 @@ import { useHomeHeroEntranceReady } from "@/components/home/HomeHeroEntrance";
 import {
   ENTRANCE_DURATION_MS,
   SUBTITLE_LINE_STAGGER_MS,
-  easeEntrance,
+  easeJaeyi,
   prefersReducedMotion,
   waitForHeroEntrance,
 } from "@/lib/hero-entrance";
 import "./iridescent-text-reveal.css";
 
 const BAND_RATIO = 0.35;
+const EDGE_RATIO = 0.07;
 const LINE_TOP_TOLERANCE_PX = 2;
 
 type RevealPhase = "ssr" | "pending" | "revealing" | "plain";
@@ -46,14 +47,15 @@ function groupLineStrings(words: string[], wordEls: HTMLElement[]) {
 }
 
 function lineGradient(baseColor: string, easedProgress: number) {
-  const e = easedProgress * 1.35;
+  const e = easeJaeyi(easedProgress) * 1.35;
   const lead = e * 100;
   const trail = (e - BAND_RATIO) * 100;
-  const band = lead - trail;
-  const peach = trail + band * 0.2;
-  const rose = trail + band * 0.4;
-  const lavender = trail + band * 0.6;
-  const blue = trail + band * 0.8;
+  const edge = (e - EDGE_RATIO) * 100;
+  const band = edge - trail;
+  const peach = trail + band * 0.25;
+  const rose = trail + band * 0.5;
+  const lavender = trail + band * 0.75;
+  const blue = edge;
 
   return `linear-gradient(90deg, ${baseColor} 0%, ${baseColor} ${trail}%, var(--color-iridescent-peach) ${peach}%, var(--color-iridescent-rose) ${rose}%, var(--color-iridescent-lavender) ${lavender}%, var(--color-iridescent-blue) ${blue}%, transparent ${lead}%)`;
 }
@@ -206,7 +208,7 @@ export function IridescentTextReveal({
             (elapsed - lineIndex * SUBTITLE_LINE_STAGGER_MS) /
             ENTRANCE_DURATION_MS;
           const clamped = Math.min(1, Math.max(0, local));
-          paintLine(line, baseColor, easeEntrance(clamped));
+          paintLine(line, baseColor, clamped);
 
           if (clamped >= 1) {
             settleLine(line);

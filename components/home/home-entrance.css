@@ -24,6 +24,10 @@
     background-color 0.5s ease;
 }
 
+.home-card-reveal[data-rise="pending"] {
+  transform: translateY(60px);
+}
+
 .home-rise[data-rise="settled"] {
   opacity: 1;
   transform: none;

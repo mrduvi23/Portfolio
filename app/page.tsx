@@ -19,7 +19,10 @@ import {
 import { HomeCardReveal } from "@/components/home/HomeCardReveal";
 import { HomeHero } from "@/components/home/HomeHero";
 import { SiteFooter } from "@/components/SiteFooter";
-import { CARD_ROW_STAGGER_MS } from "@/lib/hero-entrance";
+import {
+  CARD_FIRST_DELAY_MS,
+  CARD_ROW_STAGGER_MS,
+} from "@/lib/hero-entrance";
 
 const photoSrc = {
   projectCoat: assets.projectCoat,
@@ -120,7 +123,7 @@ export default function HomePage() {
             return (
               <HomeCardReveal
                 key={p.id}
-                delayMs={(index % 2) * CARD_ROW_STAGGER_MS}
+                delayMs={CARD_FIRST_DELAY_MS + (index % 2) * CARD_ROW_STAGGER_MS}
                 className={`${colSpan} ${smallCardHitArea}`.trim()}
               >
                 <ProjectCard {...p} />

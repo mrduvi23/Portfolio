@@ -2,13 +2,14 @@ export const HERO_VIEWPORT_THRESHOLD = 0.2;
 export const CARD_VIEWPORT_THRESHOLD = 0.15;
 export const ENTRANCE_DURATION_MS = 1200;
 export const LINE_MASK_STAGGER_MS = 75;
-export const SUBTITLE_DELAY_MS = 180;
-export const SUBTITLE_LINE_STAGGER_MS = 105;
+export const SUBTITLE_DELAY_MS = 150;
+export const SUBTITLE_LINE_STAGGER_MS = 75;
 export const TALK_RISE_DELAY_MS = 260;
-export const CV_RISE_DELAY_MS = 380;
+export const CV_RISE_DELAY_MS = 360;
 export const MARQUEE_LABEL_DELAY_MS = 420;
 export const MARQUEE_STRIP_DELAY_MS = 490;
-export const CARD_ROW_STAGGER_MS = 120;
+export const CARD_FIRST_DELAY_MS = 400;
+export const CARD_ROW_STAGGER_MS = 100;
 
 export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -136,9 +137,11 @@ export function cubicBezierEase(
 }
 
 /** Shared jaeyi.studio entrance curve: cubic-bezier(0.1, 0.62, 0.48, 1). */
-export function easeEntrance(t: number) {
+export function easeJaeyi(t: number) {
   return cubicBezierEase(0.1, 0.62, 0.48, 1, t);
 }
+
+export const easeEntrance = easeJaeyi;
 
 export function clearInlineMotion(element: HTMLElement) {
   element.style.transform = "none";
