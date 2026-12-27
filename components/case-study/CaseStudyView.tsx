@@ -808,10 +808,9 @@ export function CaseStudyView({ study }: { study: CaseStudyContent }) {
       <PageGrid className="gap-y-4">
         <div className={`${caseStudyContentSpan} flex flex-col gap-4`}>
           <header className="flex flex-col gap-2">
-            <IridescentTextReveal
-              text={study.index}
-              className="type-label-caps text-[var(--color-body)]"
-            />
+            <p className="type-label-caps text-[var(--color-body)]">
+              {study.index}
+            </p>
             <h1 className="type-h1 text-balance text-[var(--color-heading)]">
               {study.title}
             </h1>
@@ -837,10 +836,7 @@ export function CaseStudyView({ study }: { study: CaseStudyContent }) {
           <div className="grid grid-cols-2 gap-4 min-[764px]:grid-cols-4 min-[764px]:gap-4">
             {study.meta.map((item) => (
               <div key={item.label} className="flex flex-col gap-1">
-                <IridescentTextReveal
-                  text={item.label}
-                  className="type-body text-[var(--color-body)]"
-                />
+                <p className="type-body text-[var(--color-body)]">{item.label}</p>
                 <MetaValue value={item.value} />
               </div>
             ))}
