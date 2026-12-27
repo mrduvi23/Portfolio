@@ -3,6 +3,7 @@
 import {
   CTA_BLOB_BLUE,
   CTA_BLOB_LAVENDER,
+  CTA_BLOB_PEACH,
   CTA_BLOB_ROSE,
   CTA_BLOB_SOLID,
   CTA_BLOB_VIEWBOX,
@@ -133,6 +134,7 @@ export function CtaHoverAnchor({
           d={CTA_BLOB_LAVENDER}
         />
         <BlobLayer className="cta-hover-fill__blob--rose" d={CTA_BLOB_ROSE} />
+        <BlobLayer className="cta-hover-fill__blob--peach" d={CTA_BLOB_PEACH} />
         <BlobLayer className="cta-hover-fill__blob--solid" d={CTA_BLOB_SOLID} />
       </span>
       <span className="cta-hover-fill__label">{children}</span>

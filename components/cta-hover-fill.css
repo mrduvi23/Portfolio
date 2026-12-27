@@ -12,6 +12,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: visible;
 }
 
 .cta-hover-fill__label {
@@ -39,6 +40,15 @@
   fill: currentColor;
 }
 
+.cta-hover-fill__blob--blue,
+.cta-hover-fill__blob--lavender,
+.cta-hover-fill__blob--rose,
+.cta-hover-fill__blob--peach {
+  width: 448px;
+  height: 448px;
+  filter: blur(8px);
+}
+
 .cta-hover-fill__blob--blue {
   color: var(--color-iridescent-blue);
   --blob-rotate: 18deg;
@@ -54,8 +64,14 @@
   --blob-rotate: 16deg;
 }
 
+.cta-hover-fill__blob--peach {
+  color: var(--color-iridescent-peach);
+  --blob-rotate: -10deg;
+}
+
 .cta-hover-fill__blob--solid {
   --blob-rotate: 8deg;
+  filter: none;
 }
 
 .cta-hover-fill--primary .cta-hover-fill__blob--solid {
@@ -79,15 +95,19 @@
 }
 
 .cta-hover-fill.is-cta-fill-active .cta-hover-fill__blob--lavender {
-  transition-delay: 0.03s;
+  transition-delay: 0.025s;
 }
 
 .cta-hover-fill.is-cta-fill-active .cta-hover-fill__blob--rose {
-  transition-delay: 0.06s;
+  transition-delay: 0.05s;
+}
+
+.cta-hover-fill.is-cta-fill-active .cta-hover-fill__blob--peach {
+  transition-delay: 0.075s;
 }
 
 .cta-hover-fill.is-cta-fill-active .cta-hover-fill__blob--solid {
-  transition-delay: 0.09s;
+  transition-delay: 0.1s;
 }
 
 /* Fallback: touch, keyboard, and reduced motion skip the directional blobs. */

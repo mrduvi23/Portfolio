@@ -38,13 +38,14 @@
   --color-blue-itx-60: oklch(0.555 0.247 274.302 / 60%);
 
   /**
-   * Iridescent CTA hover hues sampled from /loader/header-poster.webp
-   * (blue ~228°, lavender ~285°, rose/peach ~22°), with chroma raised
-   * so the wavy fill reads on both dark and white buttons.
+   * Iridescent CTA hover hues inspired by /loader/header-poster.webp.
+   * Chroma and hue separation are raised so the blurred wave layers
+   * stay luminous on both dark and white buttons.
    */
-  --color-iridescent-blue: oklch(0.76 0.1 228);
-  --color-iridescent-lavender: oklch(0.78 0.09 285);
-  --color-iridescent-rose: oklch(0.8 0.09 22);
+  --color-iridescent-blue: oklch(0.8 0.13 222);
+  --color-iridescent-lavender: oklch(0.76 0.14 292);
+  --color-iridescent-rose: oklch(0.78 0.14 8);
+  --color-iridescent-peach: oklch(0.8 0.13 42);
 
   /** Warning / orange scale — hue 55 */
   --color-warning-10: oklch(0.991 0.009 55);
