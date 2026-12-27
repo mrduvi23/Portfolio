@@ -1,50 +1,32 @@
+import {
+  AccionaLogo,
+  AenaLogo,
+  CbreLogo,
+  GrupoHlaLogo,
+  InditexLogo,
+} from "@/components/home/BrandLogoMarks";
 import "./home-hero.css";
 
 const BRANDS = [
-  {
-    name: "Inditex",
-    src: "/brands/inditex.svg",
-    width: 118.154,
-    height: 24,
-  },
-  {
-    name: "CBRE",
-    src: "/brands/cbre.svg",
-    width: 101.016,
-    height: 24,
-  },
-  {
-    name: "Acciona",
-    src: "/brands/acciona.svg",
-    width: 128.416,
-    height: 55,
-  },
-  {
-    name: "Aena",
-    src: "/brands/aena.svg",
-    width: 130.984,
-    height: 56,
-  },
-  {
-    name: "Grupo HLA",
-    src: "/brands/grupo-hla.svg",
-    width: 89.363,
-    height: 41,
-  },
+  { name: "Inditex", Logo: InditexLogo, width: 73.846, height: 15 },
+  { name: "CBRE", Logo: CbreLogo, width: 63.135, height: 15 },
+  { name: "Acciona", Logo: AccionaLogo, width: 62.502, height: 27 },
+  { name: "Aena", Logo: AenaLogo, width: 65.492, height: 28 },
+  { name: "Grupo HLA", Logo: GrupoHlaLogo, width: 52.31, height: 24 },
 ] as const;
 
-/** Repeat the five-logo set so each half of the track is wider than the desktop frame. */
-const BRAND_SEQUENCE = [...BRANDS, ...BRANDS] as const;
+/** Repeat the five-logo set so each half of the track is wider than the small-card marquee. */
+const BRAND_SEQUENCE = [...BRANDS, ...BRANDS, ...BRANDS] as const;
 
 function BrandLogo({
   name,
-  src,
+  Logo,
   width,
   height,
   decorative = false,
 }: {
   name: string;
-  src: string;
+  Logo: (typeof BRANDS)[number]["Logo"];
   width: number;
   height: number;
   decorative?: boolean;
@@ -55,19 +37,18 @@ function BrandLogo({
       role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : name}
       aria-hidden={decorative ? true : undefined}
-      style={{
-        width,
-        height,
-        WebkitMaskImage: `url(${src})`,
-        maskImage: `url(${src})`,
-      }}
-    />
+    >
+      <Logo width={width} height={height} />
+    </span>
   );
 }
 
 function BrandGroup({ decorative = false }: { decorative?: boolean }) {
   return (
-    <div className="home-brand-marquee__group" aria-hidden={decorative || undefined}>
+    <div
+      className="home-brand-marquee__group"
+      aria-hidden={decorative || undefined}
+    >
       {BRAND_SEQUENCE.map((brand, index) => (
         <BrandLogo
           key={`${brand.name}-${index}`}

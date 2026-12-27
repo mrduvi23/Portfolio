@@ -1,6 +1,7 @@
 import { ArrowDiagonalIcon } from "@/components/icons/ArrowDiagonalIcon";
 import { DownloadIcon } from "@/components/icons/DownloadIcon";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
+import { PageGrid } from "@/components/PageLayout";
 import { about } from "@/lib/about";
 import { intro } from "@/lib/content";
 import "./home-hero.css";
@@ -12,8 +13,8 @@ const HERO_BUTTON_TYPE =
 
 export function HomeHero() {
   return (
-    <section className="flex flex-col gap-10 min-[1025px]:flex-row min-[1025px]:items-end min-[1025px]:justify-between min-[1025px]:gap-8">
-      <div className="flex w-full max-w-[608px] flex-col gap-5">
+    <PageGrid className="items-end gap-y-10 min-[764px]:gap-y-0">
+      <div className="col-span-2 flex w-full max-w-[608px] flex-col gap-5 min-[764px]:col-span-6 min-[764px]:max-w-none">
         <div className="flex flex-col gap-2">
           <h1 className="max-w-[384px] text-[29px] font-medium leading-[36px] tracking-[-0.01em] text-[var(--color-heading)]">
             {intro.headline}
@@ -39,12 +40,12 @@ export function HomeHero() {
         </div>
       </div>
 
-      <div className="flex w-full min-w-0 flex-col gap-4 min-[764px]:flex-row min-[764px]:items-end min-[1025px]:flex-1">
+      <div className="col-span-2 flex w-full min-w-0 flex-col gap-4 min-[764px]:col-start-8 min-[764px]:col-span-5 min-[1280px]:flex-row min-[1280px]:items-end">
         <p className="w-[192px] shrink-0 text-[16px] font-medium leading-[1.5] tracking-[-0.015em] text-[var(--color-body)]">
           Worked with top brands around the world
         </p>
         <BrandMarquee />
       </div>
-    </section>
+    </PageGrid>
   );
 }

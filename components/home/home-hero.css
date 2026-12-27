@@ -28,8 +28,9 @@
 
 .home-brand-marquee {
   position: relative;
-  height: 60px;
+  height: 32px;
   min-width: 0;
+  width: 100%;
   flex: 1 1 auto;
   overflow: hidden;
 }
@@ -66,27 +67,26 @@
   width: max-content;
   height: 100%;
   align-items: center;
-  animation: home-brand-marquee 36s linear infinite;
+  animation: home-brand-marquee 42s linear infinite;
 }
 
 .home-brand-marquee__group {
   display: flex;
   height: 100%;
   align-items: center;
-  gap: 32px;
-  padding-right: 32px;
+  gap: 24px;
+  padding-right: 24px;
 }
 
 .home-brand-marquee__logo {
-  display: inline-block;
+  display: inline-flex;
   flex-shrink: 0;
-  background-color: currentColor;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
+  align-items: center;
+  color: inherit;
+}
+
+.home-brand-marquee__logo svg {
+  display: block;
 }
 
 @keyframes home-brand-marquee {
