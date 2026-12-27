@@ -31,7 +31,7 @@ export function HomeHeroActions() {
 
   useEffect(() => {
     if (phase !== "in") return;
-    const timeoutId = window.setTimeout(() => setPhase("settled"), 400 + 750 + 40);
+    const timeoutId = window.setTimeout(() => setPhase("settled"), 440 + 750 + 40);
     return () => window.clearTimeout(timeoutId);
   }, [phase]);
 
@@ -52,7 +52,7 @@ export function HomeHeroActions() {
       <DownloadCvButton
         className="hero-rise"
         data-rise={rise}
-        style={{ ["--hero-rise-delay" as string]: "400ms" }}
+        style={{ ["--hero-rise-delay" as string]: "440ms" }}
       />
     </div>
   );

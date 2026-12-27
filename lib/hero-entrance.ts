@@ -42,7 +42,11 @@ export function waitForSessionLoaderIdle(signal: AbortSignal) {
   });
 }
 
-export function waitForViewport(element: HTMLElement, signal: AbortSignal) {
+export function waitForViewport(
+  element: HTMLElement,
+  signal: AbortSignal,
+  threshold = HERO_VIEWPORT_THRESHOLD,
+) {
   return new Promise<void>((resolve) => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -50,7 +54,7 @@ export function waitForViewport(element: HTMLElement, signal: AbortSignal) {
         observer.disconnect();
         resolve();
       },
-      { threshold: HERO_VIEWPORT_THRESHOLD },
+      { threshold },
     );
 
     signal.addEventListener(
