@@ -5,21 +5,15 @@ import "./iridescent-text-reveal.css";
 
 const LINE_DURATION_MS = 1100;
 const LINE_STAGGER_MS = 120;
-const BAND_RATIO = 0.34;
+const BAND_RATIO = 0.35;
 const VIEWPORT_THRESHOLD = 0.4;
 const LINE_TOP_TOLERANCE_PX = 2;
 
-type RevealPhase = "ssr" | "pending" | "revealing" | "settled";
+type RevealPhase = "ssr" | "pending" | "revealing" | "plain";
 
 type IridescentTextRevealProps = {
   text: string;
   className?: string;
-};
-
-type LineMetrics = {
-  wordIndexes: number[];
-  width: number;
-  shifts: number[];
 };
 
 function prefersReducedMotion() {
@@ -95,78 +89,56 @@ function splitWords(text: string) {
   return text.trim().split(/\s+/).filter(Boolean);
 }
 
-function measureLines(words: HTMLElement[]): LineMetrics[] {
-  const lines: LineMetrics[] = [];
+function groupLineStrings(words: string[], wordEls: HTMLElement[]) {
+  const lines: string[][] = [];
   let currentTop: number | null = null;
 
-  words.forEach((word, index) => {
-    const top = word.offsetTop;
+  wordEls.forEach((wordEl, index) => {
+    const top = wordEl.offsetTop;
     if (
       currentTop === null ||
       Math.abs(top - currentTop) > LINE_TOP_TOLERANCE_PX
     ) {
-      lines.push({ wordIndexes: [index], width: 0, shifts: [] });
+      lines.push([]);
       currentTop = top;
-      return;
     }
-    lines[lines.length - 1]?.wordIndexes.push(index);
+    lines[lines.length - 1]?.push(words[index] ?? "");
   });
 
-  for (const line of lines) {
-    const first = words[line.wordIndexes[0] ?? 0];
-    const last = words[line.wordIndexes[line.wordIndexes.length - 1] ?? 0];
-    if (!first || !last) continue;
-    const lineLeft = first.offsetLeft;
-    line.width = Math.max(1, last.offsetLeft + last.offsetWidth - lineLeft);
-    line.shifts = line.wordIndexes.map((wordIndex) => {
-      const word = words[wordIndex];
-      return word ? word.offsetLeft - lineLeft : 0;
-    });
-  }
-
-  return lines;
+  return lines.map((line) => line.join(" "));
 }
 
-function applyLineMetrics(words: HTMLElement[], lines: LineMetrics[]) {
-  lines.forEach((line) => {
-    line.wordIndexes.forEach((wordIndex, indexInLine) => {
-      const word = words[wordIndex];
-      if (!word) return;
-      word.style.setProperty("--line-width", `${line.width}px`);
-      word.style.setProperty(
-        "--line-shift",
-        `${line.shifts[indexInLine] ?? 0}px`,
-      );
-    });
-  });
+function lineGradient(baseColor: string, easedProgress: number) {
+  const e = easedProgress * (1 + BAND_RATIO);
+  const lead = e * 100;
+  const trail = (e - BAND_RATIO) * 100;
+  const band = lead - trail;
+  const peach = trail + band * 0.2;
+  const rose = trail + band * 0.4;
+  const lavender = trail + band * 0.6;
+  const blue = trail + band * 0.8;
+
+  return `linear-gradient(90deg, ${baseColor} 0%, ${baseColor} ${trail}%, var(--color-iridescent-peach) ${peach}%, var(--color-iridescent-rose) ${rose}%, var(--color-iridescent-lavender) ${lavender}%, var(--color-iridescent-blue) ${blue}%, transparent ${lead}%)`;
 }
 
-function setLineProgress(
-  words: HTMLElement[],
-  line: LineMetrics,
-  progress: number,
-) {
-  const lead = Math.min(1, Math.max(0, progress)) * 100;
-  const trail = Math.max(0, lead - BAND_RATIO * 100);
-  line.wordIndexes.forEach((wordIndex) => {
-    const word = words[wordIndex];
-    if (!word) return;
-    word.style.setProperty("--reveal-lead", `${lead}%`);
-    word.style.setProperty("--reveal-trail", `${trail}%`);
-  });
+function paintLine(line: HTMLElement, baseColor: string, easedProgress: number) {
+  line.style.backgroundImage = lineGradient(baseColor, easedProgress);
+  line.style.backgroundRepeat = "no-repeat";
+  line.style.backgroundSize = "100% 100%";
+  line.style.setProperty("-webkit-background-clip", "text");
+  line.style.backgroundClip = "text";
+  line.style.color = "transparent";
+  line.style.setProperty("-webkit-text-fill-color", "transparent");
 }
 
-function clearWordAnimation(word: HTMLElement) {
-  word.removeAttribute("data-revealing");
-  word.style.removeProperty("--reveal-lead");
-  word.style.removeProperty("--reveal-trail");
-  word.style.removeProperty("--line-width");
-  word.style.removeProperty("--line-shift");
-  word.style.removeProperty("background-image");
-  word.style.removeProperty("background-size");
-  word.style.removeProperty("background-position");
-  word.style.removeProperty("-webkit-text-fill-color");
-  word.style.removeProperty("color");
+function settleLine(line: HTMLElement) {
+  line.style.backgroundImage = "none";
+  line.style.backgroundRepeat = "";
+  line.style.backgroundSize = "";
+  line.style.removeProperty("-webkit-background-clip");
+  line.style.backgroundClip = "";
+  line.style.color = "inherit";
+  line.style.setProperty("-webkit-text-fill-color", "currentColor");
 }
 
 export function IridescentTextReveal({
@@ -175,8 +147,12 @@ export function IridescentTextReveal({
 }: IridescentTextRevealProps) {
   const rootRef = useRef<HTMLParagraphElement>(null);
   const visualRef = useRef<HTMLSpanElement>(null);
+  const completedWidthRef = useRef<number | null>(null);
   const [phase, setPhase] = useState<RevealPhase>("ssr");
+  const [lineTexts, setLineTexts] = useState<string[] | null>(null);
   const words = splitWords(text);
+  const wordsRef = useRef(words);
+  wordsRef.current = words;
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -185,7 +161,7 @@ export function IridescentTextReveal({
     root.style.setProperty("--iridescent-base", getComputedStyle(root).color);
 
     if (prefersReducedMotion()) {
-      setPhase("settled");
+      setPhase("plain");
       return;
     }
 
@@ -196,35 +172,34 @@ export function IridescentTextReveal({
     const root = rootRef.current;
     if (!root) return;
     if (prefersReducedMotion()) {
-      setPhase("settled");
+      setPhase("plain");
       return;
     }
 
     const abort = new AbortController();
     let frameId = 0;
     let cancelled = false;
-    let started = false;
+    let finished = false;
 
     const visualWords = () =>
       Array.from(
         visualRef.current?.querySelectorAll<HTMLElement>("[data-word]") ?? [],
       );
 
-    const remeasureIfIdle = () => {
-      if (cancelled || started) return;
-      const wordEls = visualWords();
-      if (wordEls.length === 0) return;
-      applyLineMetrics(wordEls, measureLines(wordEls));
-    };
+    const wipeLines = () =>
+      Array.from(
+        visualRef.current?.querySelectorAll<HTMLElement>("[data-wipe-line]") ??
+          [],
+      );
 
-    const resizeObserver = new ResizeObserver(remeasureIfIdle);
-    resizeObserver.observe(root);
+    const waitForFrame = () =>
+      new Promise<void>((resolve) => {
+        frameId = requestAnimationFrame(() => resolve());
+      });
 
     const run = async () => {
       while (!cancelled && visualWords().length === 0) {
-        await new Promise<void>((resolve) => {
-          frameId = requestAnimationFrame(() => resolve());
-        });
+        await waitForFrame();
       }
       if (cancelled) return;
 
@@ -237,31 +212,35 @@ export function IridescentTextReveal({
       }
       if (cancelled) return;
 
-      remeasureIfIdle();
-
       await Promise.all([
         waitForSessionLoaderIdle(abort.signal),
         waitForViewport(root, abort.signal),
       ]);
       if (cancelled || abort.signal.aborted) return;
       if (prefersReducedMotion()) {
-        setPhase("settled");
+        setPhase("plain");
         return;
       }
 
       const wordEls = visualWords();
       if (wordEls.length === 0) {
-        setPhase("settled");
+        setPhase("plain");
         return;
       }
 
-      started = true;
-      const lines = measureLines(wordEls);
-      applyLineMetrics(wordEls, lines);
-      wordEls.forEach((word) => {
-        word.setAttribute("data-revealing", "");
-      });
-      lines.forEach((line) => setLineProgress(wordEls, line, 0));
+      setLineTexts(groupLineStrings(wordsRef.current, wordEls));
+
+      while (!cancelled && wipeLines().length === 0) {
+        await waitForFrame();
+      }
+      if (cancelled) return;
+
+      const lines = wipeLines();
+      const baseColor =
+        root.style.getPropertyValue("--iridescent-base").trim() ||
+        getComputedStyle(root).color;
+
+      lines.forEach((line) => paintLine(line, baseColor, 0));
       setPhase("revealing");
 
       const startedAt = performance.now();
@@ -276,19 +255,17 @@ export function IridescentTextReveal({
           const local =
             (elapsed - lineIndex * LINE_STAGGER_MS) / LINE_DURATION_MS;
           const clamped = Math.min(1, Math.max(0, local));
-          setLineProgress(wordEls, line, easeInOutCubic(clamped));
+          paintLine(line, baseColor, easeInOutCubic(clamped));
 
           if (clamped >= 1) {
-            line.wordIndexes.forEach((wordIndex) => {
-              const word = wordEls[wordIndex];
-              if (word) clearWordAnimation(word);
-            });
+            settleLine(line);
           }
         });
 
         if (elapsed >= totalMs) {
-          wordEls.forEach(clearWordAnimation);
-          setPhase("settled");
+          lines.forEach(settleLine);
+          finished = true;
+          completedWidthRef.current = root.getBoundingClientRect().width;
           return;
         }
 
@@ -297,6 +274,17 @@ export function IridescentTextReveal({
 
       frameId = requestAnimationFrame(tick);
     };
+
+    const resizeObserver = new ResizeObserver(() => {
+      if (cancelled || !finished) return;
+      const width = root.getBoundingClientRect().width;
+      const previous = completedWidthRef.current;
+      if (previous !== null && Math.abs(width - previous) > 0.5) {
+        setLineTexts(null);
+        setPhase("plain");
+      }
+    });
+    resizeObserver.observe(root);
 
     void run();
 
@@ -308,7 +296,7 @@ export function IridescentTextReveal({
     };
   }, [text]);
 
-  const split = phase === "pending" || phase === "revealing";
+  const showPlain = phase === "ssr" || phase === "plain";
   const rootClassName = ["iridescent-text-reveal", className]
     .filter(Boolean)
     .join(" ");
@@ -318,9 +306,11 @@ export function IridescentTextReveal({
       ref={rootRef}
       className={rootClassName}
       data-phase={phase === "ssr" ? undefined : phase}
-      aria-label={split ? text : undefined}
+      aria-label={showPlain ? undefined : text}
     >
-      {split ? (
+      {showPlain ? (
+        text
+      ) : (
         <>
           <span className="iridescent-text-reveal__sr">{text}</span>
           <span
@@ -328,17 +318,27 @@ export function IridescentTextReveal({
             className="iridescent-text-reveal__visual"
             aria-hidden="true"
           >
-            {words.map((word, index) => (
-              <span key={`${word}-${index}`}>
-                <span className="iridescent-text-reveal__word" data-word="">
-                  {index < words.length - 1 ? `${word} ` : word}
-                </span>
-              </span>
-            ))}
+            {lineTexts
+              ? lineTexts.map((line, index) => (
+                  <span
+                    key={`${line}-${index}`}
+                    className="wipe-line"
+                    data-wipe-line=""
+                  >
+                    {line}
+                  </span>
+                ))
+              : words.map((word, index) => (
+                  <span
+                    key={`${word}-${index}`}
+                    className="iridescent-text-reveal__word"
+                    data-word=""
+                  >
+                    {index < words.length - 1 ? `${word} ` : word}
+                  </span>
+                ))}
           </span>
         </>
-      ) : (
-        text
       )}
     </p>
   );

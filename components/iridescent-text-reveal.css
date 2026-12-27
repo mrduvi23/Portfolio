@@ -1,6 +1,5 @@
 .iridescent-text-reveal {
   --iridescent-base: currentColor;
-  --iridescent-band: 34%;
 }
 
 .iridescent-text-reveal__sr {
@@ -19,52 +18,26 @@
   display: inline;
 }
 
+.wipe-line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  white-space: pre;
+}
+
 .iridescent-text-reveal[data-phase="pending"] .iridescent-text-reveal__visual {
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
 
-.iridescent-text-reveal[data-phase="revealing"]
-  .iridescent-text-reveal__word:not([data-revealing]) {
-  color: inherit;
-  -webkit-text-fill-color: currentColor;
-}
-
-.iridescent-text-reveal__word[data-revealing] {
-  background-image: linear-gradient(
-    90deg,
-    var(--iridescent-base) 0%,
-    var(--iridescent-base) var(--reveal-trail, 0%),
-    var(--color-iridescent-peach)
-      calc(var(--reveal-trail, 0%) + (var(--reveal-lead, 0%) - var(--reveal-trail, 0%)) * 0.18),
-    var(--color-iridescent-rose)
-      calc(var(--reveal-trail, 0%) + (var(--reveal-lead, 0%) - var(--reveal-trail, 0%)) * 0.4),
-    var(--color-iridescent-lavender)
-      calc(var(--reveal-trail, 0%) + (var(--reveal-lead, 0%) - var(--reveal-trail, 0%)) * 0.64),
-    var(--color-iridescent-blue)
-      calc(var(--reveal-trail, 0%) + (var(--reveal-lead, 0%) - var(--reveal-trail, 0%)) * 0.86),
-    transparent var(--reveal-lead, 0%),
-    transparent 100%
-  );
-  background-repeat: no-repeat;
-  background-size: var(--line-width, 100%) 100%;
-  background-position: calc(-1 * var(--line-shift, 0px)) 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-.iridescent-text-reveal[data-phase="settled"] .iridescent-text-reveal__word {
+.iridescent-text-reveal[data-phase="complete"] .wipe-line {
   background-image: none;
   color: inherit;
   -webkit-text-fill-color: currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .iridescent-text-reveal[data-phase="pending"] .iridescent-text-reveal__visual,
-  .iridescent-text-reveal__word[data-revealing] {
-    background-image: none;
+  .iridescent-text-reveal[data-phase="pending"] .iridescent-text-reveal__visual {
     color: inherit;
     -webkit-text-fill-color: currentColor;
   }
