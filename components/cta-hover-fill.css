@@ -1,0 +1,153 @@
+.cta-hover-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition-property: color, border-color, background-color;
+  transition-duration: 0.5s;
+  transition-timing-function: ease;
+}
+
+.cta-hover-fill__layers {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cta-hover-fill__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cta-hover-fill__blob {
+  position: absolute;
+  left: var(--fx, 50%);
+  top: var(--fy, 50%);
+  width: 400px;
+  height: 400px;
+  overflow: visible;
+  transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  transform-origin: center center;
+  transition: transform 0.58s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+.cta-hover-fill__blob path {
+  fill: currentColor;
+}
+
+.cta-hover-fill__blob--blue {
+  color: var(--color-iridescent-blue);
+  --blob-rotate: 18deg;
+}
+
+.cta-hover-fill__blob--lavender {
+  color: var(--color-iridescent-lavender);
+  --blob-rotate: -14deg;
+}
+
+.cta-hover-fill__blob--rose {
+  color: var(--color-iridescent-rose);
+  --blob-rotate: 16deg;
+}
+
+.cta-hover-fill__blob--solid {
+  --blob-rotate: 8deg;
+}
+
+.cta-hover-fill--primary .cta-hover-fill__blob--solid {
+  color: color-mix(
+    in oklch,
+    var(--color-primitives-black-dark) 86%,
+    var(--color-primitives-white)
+  );
+}
+
+.cta-hover-fill--secondary .cta-hover-fill__blob--solid {
+  color: var(--color-primitives-black-dark);
+}
+
+.cta-hover-fill.is-cta-fill-active .cta-hover-fill__blob {
+  transform: translate(-50%, -50%) scale(1) rotate(var(--blob-rotate, 12deg));
+}
+
+.cta-hover-fill.is-cta-fill-active .cta-hover-fill__blob--blue {
+  transition-delay: 0s;
+}
+
+.cta-hover-fill.is-cta-fill-active .cta-hover-fill__blob--lavender {
+  transition-delay: 0.03s;
+}
+
+.cta-hover-fill.is-cta-fill-active .cta-hover-fill__blob--rose {
+  transition-delay: 0.06s;
+}
+
+.cta-hover-fill.is-cta-fill-active .cta-hover-fill__blob--solid {
+  transition-delay: 0.09s;
+}
+
+/* Fallback: touch, keyboard, and reduced motion skip the directional blobs. */
+.cta-hover-fill--secondary:hover,
+.cta-hover-fill--secondary:focus-visible {
+  background-color: var(--color-primitives-black-dark);
+  border-color: var(--color-primitives-black-dark);
+  color: var(--color-primitives-white);
+}
+
+.cta-hover-fill--primary:hover,
+.cta-hover-fill--primary:focus-visible {
+  background-color: color-mix(
+    in oklch,
+    var(--color-primitives-black-dark) 86%,
+    var(--color-primitives-white)
+  );
+}
+
+.cta-hover-fill--primary {
+  color: var(--color-primitives-white);
+}
+
+/*
+ * Directional mouse fill paints the hover surface with SVG layers,
+ * so the host keeps its rest background while the blobs expand.
+ */
+.cta-hover-fill[data-cta-fill="ready"].cta-hover-fill--secondary:hover {
+  background-color: transparent;
+}
+
+.cta-hover-fill[data-cta-fill="ready"].cta-hover-fill--primary:hover {
+  background-color: var(--color-primitives-black-dark);
+}
+
+.cta-hover-fill--secondary:focus-visible {
+  background-color: var(--color-primitives-black-dark);
+  color: var(--color-primitives-white);
+}
+
+.cta-hover-fill--primary:focus-visible {
+  background-color: color-mix(
+    in oklch,
+    var(--color-primitives-black-dark) 86%,
+    var(--color-primitives-white)
+  );
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .cta-hover-fill {
+    transition-duration: 0.2s;
+  }
+
+  .cta-hover-fill__layers {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-hover-fill__blob {
+    transition: none;
+  }
+}
