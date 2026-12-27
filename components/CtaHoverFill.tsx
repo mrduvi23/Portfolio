@@ -10,6 +10,7 @@ import {
 } from "@/lib/ctaWavyBlobs";
 import {
   useEffect,
+  useId,
   useRef,
   type AnchorHTMLAttributes,
   type ReactNode,
@@ -17,6 +18,8 @@ import {
 import "./cta-hover-fill.css";
 
 const FILL_ACTIVE_CLASS = "is-cta-fill-active";
+const FILL_SETTLED_CLASS = "is-cta-fill-settled";
+const FILL_SETTLE_MS = 720;
 
 function canUseDirectionalFill() {
   return (
@@ -38,10 +41,14 @@ function setFillOrigin(el: HTMLElement, clientX: number, clientY: number) {
 function BlobLayer({
   className,
   d,
+  feather = false,
 }: {
   className: string;
   d: string;
+  feather?: boolean;
 }) {
+  const gradientId = useId().replace(/:/g, "");
+
   return (
     <svg
       className={`cta-hover-fill__blob ${className}`}
@@ -49,7 +56,16 @@ function BlobLayer({
       aria-hidden
       focusable="false"
     >
-      <path d={d} />
+      {feather ? (
+        <defs>
+          <radialGradient id={gradientId} cx="50%" cy="50%" r="54%">
+            <stop offset="42%" stopColor="currentColor" stopOpacity="1" />
+            <stop offset="72%" stopColor="currentColor" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+      ) : null}
+      <path d={d} fill={feather ? `url(#${gradientId})` : "currentColor"} />
     </svg>
   );
 }
@@ -78,15 +94,28 @@ export function CtaHoverAnchor({
 
     const hoverMq = window.matchMedia("(hover: hover)");
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let settleTimer = 0;
+
+    const clearSettle = () => {
+      window.clearTimeout(settleTimer);
+      el.classList.remove(FILL_SETTLED_CLASS);
+    };
 
     const onEnter = (event: PointerEvent) => {
       if (!canUseDirectionalFill() || event.pointerType !== "mouse") return;
+      clearSettle();
       setFillOrigin(el, event.clientX, event.clientY);
       el.classList.add(FILL_ACTIVE_CLASS);
+      settleTimer = window.setTimeout(() => {
+        if (el.classList.contains(FILL_ACTIVE_CLASS)) {
+          el.classList.add(FILL_SETTLED_CLASS);
+        }
+      }, FILL_SETTLE_MS);
     };
 
     const onLeave = (event: PointerEvent) => {
       if (!canUseDirectionalFill() || event.pointerType !== "mouse") return;
+      clearSettle();
       setFillOrigin(el, event.clientX, event.clientY);
       el.classList.remove(FILL_ACTIVE_CLASS);
     };
@@ -94,6 +123,7 @@ export function CtaHoverAnchor({
     const syncListeners = () => {
       el.removeEventListener("pointerenter", onEnter);
       el.removeEventListener("pointerleave", onLeave);
+      clearSettle();
       el.classList.remove(FILL_ACTIVE_CLASS);
 
       if (!canUseDirectionalFill()) {
@@ -115,6 +145,7 @@ export function CtaHoverAnchor({
       reduceMq.removeEventListener("change", syncListeners);
       el.removeEventListener("pointerenter", onEnter);
       el.removeEventListener("pointerleave", onLeave);
+      clearSettle();
       el.classList.remove(FILL_ACTIVE_CLASS);
     };
   }, []);
@@ -128,13 +159,26 @@ export function CtaHoverAnchor({
       className={`cta-hover-fill cta-hover-fill--${variant} ${className}`.trim()}
     >
       <span className="cta-hover-fill__layers" aria-hidden>
-        <BlobLayer className="cta-hover-fill__blob--blue" d={CTA_BLOB_BLUE} />
+        <BlobLayer
+          className="cta-hover-fill__blob--blue"
+          d={CTA_BLOB_BLUE}
+          feather
+        />
         <BlobLayer
           className="cta-hover-fill__blob--lavender"
           d={CTA_BLOB_LAVENDER}
+          feather
         />
-        <BlobLayer className="cta-hover-fill__blob--rose" d={CTA_BLOB_ROSE} />
-        <BlobLayer className="cta-hover-fill__blob--peach" d={CTA_BLOB_PEACH} />
+        <BlobLayer
+          className="cta-hover-fill__blob--rose"
+          d={CTA_BLOB_ROSE}
+          feather
+        />
+        <BlobLayer
+          className="cta-hover-fill__blob--peach"
+          d={CTA_BLOB_PEACH}
+          feather
+        />
         <BlobLayer className="cta-hover-fill__blob--solid" d={CTA_BLOB_SOLID} />
       </span>
       <span className="cta-hover-fill__label">{children}</span>

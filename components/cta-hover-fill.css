@@ -36,17 +36,13 @@
   will-change: transform;
 }
 
-.cta-hover-fill__blob path {
-  fill: currentColor;
-}
-
 .cta-hover-fill__blob--blue,
 .cta-hover-fill__blob--lavender,
 .cta-hover-fill__blob--rose,
 .cta-hover-fill__blob--peach {
-  width: 448px;
-  height: 448px;
-  filter: blur(8px);
+  width: 560px;
+  height: 560px;
+  filter: blur(22px);
 }
 
 .cta-hover-fill__blob--blue {
@@ -70,7 +66,13 @@
 }
 
 .cta-hover-fill__blob--solid {
+  width: 460px;
+  height: 460px;
   --blob-rotate: 8deg;
+  filter: blur(10px);
+}
+
+.cta-hover-fill.is-cta-fill-settled .cta-hover-fill__blob--solid {
   filter: none;
 }
 
@@ -141,6 +143,19 @@
 
 .cta-hover-fill[data-cta-fill="ready"].cta-hover-fill--primary:hover {
   background-color: var(--color-primitives-black-dark);
+}
+
+.cta-hover-fill.is-cta-fill-settled.cta-hover-fill--secondary:hover {
+  background-color: var(--color-primitives-black-dark);
+  border-color: var(--color-primitives-black-dark);
+}
+
+.cta-hover-fill.is-cta-fill-settled.cta-hover-fill--primary:hover {
+  background-color: color-mix(
+    in oklch,
+    var(--color-primitives-black-dark) 86%,
+    var(--color-primitives-white)
+  );
 }
 
 .cta-hover-fill--secondary:focus-visible {
