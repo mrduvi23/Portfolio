@@ -5,6 +5,7 @@ import {
   useRef,
   type AnchorHTMLAttributes,
   type ReactNode,
+  type Ref,
 } from "react";
 import "./cta-hover-fill.css";
 
@@ -35,7 +36,17 @@ type CtaHoverAnchorProps = {
   className?: string;
   download?: string;
   children: ReactNode;
+  ref?: Ref<HTMLAnchorElement>;
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "download" | "children">;
+
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
+  if (!ref) return;
+  if (typeof ref === "function") {
+    ref(value);
+    return;
+  }
+  ref.current = value;
+}
 
 export function CtaHoverAnchor({
   href,
@@ -43,6 +54,7 @@ export function CtaHoverAnchor({
   className = "",
   download,
   children,
+  ref: forwardedRef,
   ...rest
 }: CtaHoverAnchorProps) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -112,7 +124,10 @@ export function CtaHoverAnchor({
   return (
     <a
       {...rest}
-      ref={ref}
+      ref={(node) => {
+        ref.current = node;
+        assignRef(forwardedRef, node);
+      }}
       href={href}
       download={download}
       className={`cta-hover-fill cta-hover-fill--${variant} ${className}`.trim()}

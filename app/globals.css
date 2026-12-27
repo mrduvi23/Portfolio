@@ -46,6 +46,10 @@
   --color-iridescent-rose: #f5c3fb;
   --color-iridescent-peach: #fedcbf;
 
+  /** jaeyi.studio-paced Home entrance: long silky deceleration, 1.2s */
+  --ease-entrance: cubic-bezier(0.1, 0.62, 0.48, 1);
+  --duration-entrance: 1200ms;
+
   /** Warning / orange scale — hue 55 */
   --color-warning-10: oklch(0.991 0.009 55);
   --color-warning-20: oklch(0.983 0.017 55);

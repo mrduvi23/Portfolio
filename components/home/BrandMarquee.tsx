@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AccionaLogo,
   AenaLogo,
@@ -5,6 +7,9 @@ import {
   GrupoHlaLogo,
   InditexLogo,
 } from "@/components/home/BrandLogoMarks";
+import { useHomeRise } from "@/hooks/useHomeRise";
+import { MARQUEE_STRIP_DELAY_MS } from "@/lib/hero-entrance";
+import "./home-entrance.css";
 import "./home-hero.css";
 
 const BRANDS = [
@@ -61,9 +66,17 @@ function BrandGroup({ decorative = false }: { decorative?: boolean }) {
 }
 
 export function BrandMarquee() {
+  const { ref, rise, style } = useHomeRise<HTMLDivElement>({
+    delayMs: MARQUEE_STRIP_DELAY_MS,
+    mode: "hero",
+  });
+
   return (
     <div
-      className="home-brand-marquee text-[var(--color-primitives-grey-80)]"
+      ref={ref}
+      className="home-brand-marquee home-rise text-[var(--color-primitives-grey-80)]"
+      data-rise={rise}
+      style={style}
       aria-label="Top brands I’ve designed for: Inditex, CBRE, Acciona, Aena, Grupo HLA"
     >
       <div className="home-brand-marquee__blur home-brand-marquee__blur--soft home-brand-marquee__blur--left" />

@@ -16,8 +16,10 @@ import {
   ProjectCardParallaxFrame,
   projectCardImageMotionClass,
 } from "@/components/ProjectCardParallaxFrame";
+import { HomeCardReveal } from "@/components/home/HomeCardReveal";
 import { HomeHero } from "@/components/home/HomeHero";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CARD_ROW_STAGGER_MS } from "@/lib/hero-entrance";
 
 const photoSrc = {
   projectCoat: assets.projectCoat,
@@ -37,20 +39,17 @@ function imageFrameClasses(imageKind: Project["imageKind"]) {
 }
 
 function ProjectCard(project: Project) {
-  const { title, meta, imageKey, gridSpan, slug } = project;
+  const { title, meta, imageKey, slug } = project;
   const comingSoon = "comingSoon" in project && project.comingSoon;
   const displayTitle = comingSoon
     ? title
     : (getCaseStudyBySlug(slug)?.title ?? title);
-  const colSpan = gridSpan === 7 ? span2of2_7of12 : span2of2_5of12;
-  const smallCardHitArea =
-    project.imageKind === "small" ? "min-[764px]:h-fit min-[764px]:self-start" : "";
   const frameClass = imageFrameClasses(project.imageKind);
   const href = `/work/${slug}`;
   const imageMotionClass = comingSoon
     ? "object-cover grayscale"
     : projectCardImageMotionClass;
-  const wrapperClass = `flex min-w-0 flex-col gap-1 ${colSpan} ${smallCardHitArea}`;
+  const wrapperClass = "flex min-w-0 w-full flex-col gap-1";
 
   const inner = (
     <>
@@ -112,9 +111,22 @@ export default function HomePage() {
         <HomeHero />
 
         <PageGrid className="mt-tight gap-y-10">
-          {projects.map((p) => (
-            <ProjectCard key={p.id} {...p} />
-          ))}
+          {projects.map((p, index) => {
+            const colSpan = p.gridSpan === 7 ? span2of2_7of12 : span2of2_5of12;
+            const smallCardHitArea =
+              p.imageKind === "small"
+                ? "min-[764px]:h-fit min-[764px]:self-start"
+                : "";
+            return (
+              <HomeCardReveal
+                key={p.id}
+                delayMs={(index % 2) * CARD_ROW_STAGGER_MS}
+                className={`${colSpan} ${smallCardHitArea}`.trim()}
+              >
+                <ProjectCard {...p} />
+              </HomeCardReveal>
+            );
+          })}
         </PageGrid>
       </PageMain>
       <PageFooterShell>
