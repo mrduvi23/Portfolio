@@ -12,10 +12,10 @@ export function HomeHero() {
     <PageGrid className="items-end gap-y-10 min-[764px]:gap-y-0">
       <div className="col-span-2 flex w-full max-w-[608px] flex-col gap-5 min-[764px]:col-span-6 min-[764px]:max-w-none">
         <div className="flex flex-col gap-2">
-          <h1 className="max-w-[384px] text-[29px] font-medium leading-[36px] tracking-[-0.01em] text-[var(--color-heading)]">
+          <h1 className="type-h1 text-balance text-[var(--color-heading)]">
             {intro.headline}
           </h1>
-          <p className="max-w-[568px] text-[16px] leading-[1.5] text-[var(--color-body)] [font-weight:var(--font-weight-regular)]">
+          <p className="type-body max-w-[568px] text-[var(--color-body)]">
             {intro.body}
           </p>
         </div>
