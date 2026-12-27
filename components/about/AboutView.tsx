@@ -1,96 +1,21 @@
+import { AboutEmploymentHistory } from "@/components/about/AboutEmploymentHistory";
+import { AboutHero } from "@/components/about/AboutHero";
 import { ContactForm } from "@/components/about/ContactForm";
-import { DownloadCvButton } from "@/components/DownloadCvButton";
 import {
   InspirationGallery,
   InspirationGalleryCard,
 } from "@/components/about/InspirationGallery";
 import { InspirationQuote } from "@/components/about/InspirationQuote";
+import { IridescentTextReveal } from "@/components/IridescentTextReveal";
 import { PageGrid } from "@/components/PageLayout";
-import { ScrambleAppear } from "@/components/ScrambleAppear";
-import { assets } from "@/lib/assets";
 import { about } from "@/lib/about";
-import { LoadingImage as Image } from "@/components/media/MediaLoader";
-import { Fragment } from "react";
 
 export function AboutView() {
   return (
     <div className="flex flex-col gap-page">
       <div className="flex flex-col gap-page max-[763px]:gap-chapter">
-        <PageGrid className="gap-y-tight min-[764px]:items-center min-[764px]:gap-y-0">
-        <div className="col-span-2 w-full min-[764px]:col-span-5 min-[764px]:col-start-1">
-          <div className="relative aspect-[341/433] w-full min-[764px]:aspect-[571/723]">
-            <Image
-              src={assets.aboutPortrait}
-              alt="David Arreba"
-              fill
-              className="object-cover"
-              sizes="(max-width:763px) calc(100vw - 32px), (max-width:1279px) 42vw, 571px"
-              priority
-            />
-          </div>
-        </div>
-
-        <div
-          className="hidden min-[764px]:col-span-1 min-[764px]:col-start-6"
-          aria-hidden
-        />
-
-        <div className="col-span-2 flex w-full flex-col gap-16 min-[764px]:col-span-6 min-[764px]:col-start-7 min-[764px]:self-center min-[764px]:grid min-[764px]:grid-cols-6 min-[764px]:gap-y-16">
-          <h1 className="type-h1 w-full min-w-0 text-[var(--color-heading)] min-[764px]:col-span-6">
-            {about.headline}
-          </h1>
-
-          <p className="type-body min-w-0 w-[80%] self-end text-pretty min-[764px]:w-auto min-[764px]:self-auto min-[764px]:col-span-4 min-[764px]:col-start-2">
-            {about.bio}
-          </p>
-        </div>
-      </PageGrid>
-
-      <PageGrid className="gap-y-tight min-[764px]:items-baseline min-[764px]:gap-y-0">
-        <div className="col-span-2 min-[764px]:col-span-5">
-          <h2 className="type-h2 text-pretty text-[var(--color-heading)]">
-            Employment history
-          </h2>
-        </div>
-        <div className="col-span-2 min-[764px]:col-span-7 min-[764px]:col-start-6">
-          <div className="grid grid-cols-[max-content_1fr] items-baseline gap-x-10 gap-y-10 min-[764px]:hidden">
-            {about.employment.map((job, index) => (
-              <Fragment key={`${job.period}-${job.company}-mobile`}>
-                <ScrambleAppear
-                  text={job.period}
-                  delay={index * 120}
-                  className="type-caption shrink-0 tabular-nums"
-                />
-                <div className="flex min-w-0 flex-col gap-2">
-                  <p className="type-h4 text-[var(--color-heading)]">{job.company}</p>
-                  <p className="type-body">{job.role}</p>
-                </div>
-              </Fragment>
-            ))}
-            <DownloadCvButton />
-          </div>
-
-          <div className="hidden min-[764px]:flex min-[764px]:flex-col min-[764px]:gap-10">
-            {about.employment.map((job, index) => (
-              <div
-                key={`${job.period}-${job.company}`}
-                className="flex flex-row items-baseline gap-8 min-[1025px]:grid min-[1025px]:grid-cols-7 min-[1025px]:items-baseline min-[1025px]:gap-x-0"
-              >
-                <ScrambleAppear
-                  text={job.period}
-                  delay={index * 120}
-                  className="type-caption shrink-0 tabular-nums min-[764px]:min-w-[178px] min-[1025px]:col-span-2 min-[1025px]:min-w-0"
-                />
-                <div className="flex min-w-0 flex-1 flex-col gap-2 min-[1025px]:col-span-5">
-                  <p className="type-h4 text-[var(--color-heading)]">{job.company}</p>
-                  <p className="type-body">{job.role}</p>
-                </div>
-              </div>
-            ))}
-            <DownloadCvButton />
-          </div>
-        </div>
-      </PageGrid>
+        <AboutHero />
+        <AboutEmploymentHistory />
       </div>
 
       <section className="relative left-1/2 flex w-screen max-w-[100vw] -translate-x-1/2 flex-col bg-[oklch(0.252_0_0)] pt-page pb-page">
@@ -100,9 +25,10 @@ export function AboutView() {
           </PageGrid>
           <PageGrid>
             <div className="col-span-2 flex flex-col gap-4 min-[764px]:col-span-12">
-              <p className="type-label text-[var(--color-primitives-white)]">
-                {about.inspiration.galleryLabel}
-              </p>
+              <IridescentTextReveal
+                text={about.inspiration.galleryLabel}
+                className="type-label text-[var(--color-primitives-white)]"
+              />
               <InspirationGallery>
                 {about.inspiration.galleryItems.map((item) => (
                   <InspirationGalleryCard

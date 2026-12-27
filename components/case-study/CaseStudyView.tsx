@@ -33,6 +33,7 @@ import { CaseStudyDsBrandsAuditMedia } from "@/components/case-study/CaseStudyDs
 import { CaseStudyNdaBanner } from "@/components/case-study/CaseStudyNdaBanner";
 import { CaseStudyParallaxImage } from "@/components/case-study/CaseStudyParallaxImage";
 import { FinalDecisionComboGraphic } from "@/components/case-study/graphics/FinalDecisionComboGraphic";
+import { IridescentTextReveal } from "@/components/IridescentTextReveal";
 import "@/components/case-study/case-study-strategy.css";
 import "@/components/case-study/graphics/mds-ecosystem.css";
 import "@/components/case-study/graphics/base-design-system.css";
@@ -84,7 +85,10 @@ function CaseStudySectionHeader({
   return (
     <header className="flex flex-col gap-3">
       {eyebrow ? (
-        <p className="type-section-label text-[var(--color-body)]">{eyebrow}</p>
+        <IridescentTextReveal
+          text={eyebrow}
+          className="type-section-label text-[var(--color-body)]"
+        />
       ) : null}
       {title ? <TitleTag className={titleClass}>{title}</TitleTag> : null}
     </header>

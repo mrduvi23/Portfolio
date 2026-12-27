@@ -1,0 +1,27 @@
+.about-portrait-reveal[data-rise="pending"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.about-portrait-reveal[data-rise="in"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 1s cubic-bezier(0.16, 0.8, 0.25, 1),
+    opacity 1s cubic-bezier(0.16, 0.8, 0.25, 1);
+}
+
+.about-portrait-reveal[data-rise="settled"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait-reveal[data-rise="pending"],
+  .about-portrait-reveal[data-rise="in"],
+  .about-portrait-reveal[data-rise="settled"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

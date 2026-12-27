@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useHomeHeroEntranceReady } from "@/components/home/HomeHeroEntrance";
-import { prefersReducedMotion } from "@/lib/hero-entrance";
+import { useEntranceReady } from "@/components/EntranceReady";
+import {
+  prefersReducedMotion,
+  waitForHeroEntrance,
+} from "@/lib/hero-entrance";
 import "./line-mask-reveal.css";
 
 const LINE_TOP_TOLERANCE_PX = 2;
@@ -14,6 +17,7 @@ type RevealPhase = "ssr" | "pending" | "revealing" | "settled" | "plain";
 type LineMaskRevealProps = {
   text: string;
   className?: string;
+  as?: "h1" | "h2";
 };
 
 function splitWords(text: string) {
@@ -39,17 +43,26 @@ function groupLineStrings(words: string[], wordEls: HTMLElement[]) {
   return lines.map((line) => line.join(" "));
 }
 
-export function LineMaskReveal({ text, className }: LineMaskRevealProps) {
+export function LineMaskReveal({
+  text,
+  className,
+  as = "h1",
+}: LineMaskRevealProps) {
+  const Tag = as;
   const rootRef = useRef<HTMLHeadingElement>(null);
   const visualRef = useRef<HTMLSpanElement>(null);
   const completedWidthRef = useRef<number | null>(null);
   const finishedRef = useRef(false);
-  const entranceReady = useHomeHeroEntranceReady();
+  const entranceReady = useEntranceReady();
+  const entranceReadyRef = useRef<boolean | null>(entranceReady);
+  entranceReadyRef.current = entranceReady;
   const [phase, setPhase] = useState<RevealPhase>("ssr");
   const [lineTexts, setLineTexts] = useState<string[] | null>(null);
+  const [selfReady, setSelfReady] = useState(false);
   const words = splitWords(text);
   const wordsRef = useRef(words);
   wordsRef.current = words;
+  const ready = entranceReady ?? selfReady;
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) {
@@ -70,6 +83,7 @@ export function LineMaskReveal({ text, className }: LineMaskRevealProps) {
     let frameId = 0;
     let cancelled = false;
     finishedRef.current = false;
+    const abort = new AbortController();
 
     const visualWords = () =>
       Array.from(
@@ -103,6 +117,16 @@ export function LineMaskReveal({ text, className }: LineMaskRevealProps) {
       }
 
       setLineTexts(groupLineStrings(wordsRef.current, wordEls));
+
+      if (entranceReadyRef.current === null) {
+        await waitForHeroEntrance(root, abort.signal);
+        if (cancelled || abort.signal.aborted) return;
+        if (prefersReducedMotion()) {
+          setPhase("plain");
+          return;
+        }
+        setSelfReady(true);
+      }
     };
 
     const resizeObserver = new ResizeObserver(() => {
@@ -120,17 +144,18 @@ export function LineMaskReveal({ text, className }: LineMaskRevealProps) {
 
     return () => {
       cancelled = true;
+      abort.abort();
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
     };
   }, [text]);
 
   useEffect(() => {
-    if (entranceReady !== true || !lineTexts || prefersReducedMotion()) return;
+    if (ready !== true || !lineTexts || prefersReducedMotion()) return;
     if (phase !== "pending") return;
 
     setPhase("revealing");
-  }, [entranceReady, lineTexts, phase]);
+  }, [ready, lineTexts, phase]);
 
   useEffect(() => {
     if (phase !== "revealing" || !lineTexts) return;
@@ -150,7 +175,7 @@ export function LineMaskReveal({ text, className }: LineMaskRevealProps) {
   const rootClassName = ["line-mask-reveal", className].filter(Boolean).join(" ");
 
   return (
-    <h1
+    <Tag
       ref={rootRef}
       className={rootClassName}
       data-phase={phase === "ssr" ? undefined : phase}
@@ -189,6 +214,6 @@ export function LineMaskReveal({ text, className }: LineMaskRevealProps) {
           </span>
         </>
       )}
-    </h1>
+    </Tag>
   );
 }
