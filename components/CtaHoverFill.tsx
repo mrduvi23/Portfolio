@@ -1,16 +1,7 @@
 "use client";
 
 import {
-  CTA_BLOB_BLUE,
-  CTA_BLOB_LAVENDER,
-  CTA_BLOB_PEACH,
-  CTA_BLOB_ROSE,
-  CTA_BLOB_SOLID,
-  CTA_BLOB_VIEWBOX,
-} from "@/lib/ctaWavyBlobs";
-import {
   useEffect,
-  useId,
   useRef,
   type AnchorHTMLAttributes,
   type ReactNode,
@@ -36,49 +27,6 @@ function setFillOrigin(el: HTMLElement, clientX: number, clientY: number) {
   const y = ((clientY - rect.top) / height) * 100;
   el.style.setProperty("--fx", `${x}%`);
   el.style.setProperty("--fy", `${y}%`);
-}
-
-function BlobLayer({
-  className,
-  d,
-  feather = false,
-}: {
-  className: string;
-  d: string;
-  feather?: boolean | "rim";
-}) {
-  const gradientId = useId().replace(/:/g, "");
-  const rim = feather === "rim";
-
-  return (
-    <svg
-      className={`cta-hover-fill__blob ${className}`}
-      viewBox={CTA_BLOB_VIEWBOX}
-      aria-hidden
-      focusable="false"
-    >
-      {feather ? (
-        <defs>
-          <radialGradient id={gradientId} cx="50%" cy="50%" r={rim ? "62%" : "54%"}>
-            {rim ? (
-              <>
-                <stop offset="68%" stopColor="currentColor" stopOpacity="1" />
-                <stop offset="86%" stopColor="currentColor" stopOpacity="0.42" />
-                <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-              </>
-            ) : (
-              <>
-                <stop offset="42%" stopColor="currentColor" stopOpacity="1" />
-                <stop offset="72%" stopColor="currentColor" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-              </>
-            )}
-          </radialGradient>
-        </defs>
-      ) : null}
-      <path d={d} fill={feather ? `url(#${gradientId})` : "currentColor"} />
-    </svg>
-  );
 }
 
 type CtaHoverAnchorProps = {
@@ -170,31 +118,11 @@ export function CtaHoverAnchor({
       className={`cta-hover-fill cta-hover-fill--${variant} ${className}`.trim()}
     >
       <span className="cta-hover-fill__layers" aria-hidden>
-        <BlobLayer
-          className="cta-hover-fill__blob--blue"
-          d={CTA_BLOB_BLUE}
-          feather
-        />
-        <BlobLayer
-          className="cta-hover-fill__blob--lavender"
-          d={CTA_BLOB_LAVENDER}
-          feather
-        />
-        <BlobLayer
-          className="cta-hover-fill__blob--rose"
-          d={CTA_BLOB_ROSE}
-          feather
-        />
-        <BlobLayer
-          className="cta-hover-fill__blob--peach"
-          d={CTA_BLOB_PEACH}
-          feather
-        />
-        <BlobLayer
-          className="cta-hover-fill__blob--solid"
-          d={CTA_BLOB_SOLID}
-          feather="rim"
-        />
+        <span className="cta-hover-fill__blob cta-hover-fill__blob--blue" />
+        <span className="cta-hover-fill__blob cta-hover-fill__blob--lavender" />
+        <span className="cta-hover-fill__blob cta-hover-fill__blob--rose" />
+        <span className="cta-hover-fill__blob cta-hover-fill__blob--peach" />
+        <span className="cta-hover-fill__blob cta-hover-fill__blob--solid" />
       </span>
       <span className="cta-hover-fill__label">{children}</span>
     </a>
