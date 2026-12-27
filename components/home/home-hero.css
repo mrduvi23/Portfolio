@@ -14,18 +14,6 @@
   );
 }
 
-.home-hero-cv {
-  background-color: transparent;
-  border: 1px solid var(--color-primitives-grey-50);
-  color: var(--color-primitives-black);
-}
-
-.home-hero-cv:hover,
-.home-hero-cv:focus-visible {
-  background-color: var(--color-primitives-grey-10);
-  border-color: var(--color-primitives-grey-60);
-}
-
 .home-brand-marquee {
   position: relative;
   height: 32px;

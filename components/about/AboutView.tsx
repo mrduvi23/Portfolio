@@ -1,4 +1,5 @@
-import { AboutDownloadCv, ContactForm } from "@/components/about/ContactForm";
+import { ContactForm } from "@/components/about/ContactForm";
+import { DownloadCvButton } from "@/components/DownloadCvButton";
 import {
   InspirationGallery,
   InspirationGalleryCard,
@@ -66,7 +67,7 @@ export function AboutView() {
                 </div>
               </Fragment>
             ))}
-            <AboutDownloadCv href={about.cvHref} />
+            <DownloadCvButton />
           </div>
 
           <div className="hidden min-[764px]:flex min-[764px]:flex-col min-[764px]:gap-10">
@@ -86,7 +87,7 @@ export function AboutView() {
                 </div>
               </div>
             ))}
-            <AboutDownloadCv href={about.cvHref} />
+            <DownloadCvButton />
           </div>
         </div>
       </PageGrid>

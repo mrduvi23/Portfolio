@@ -1,15 +1,11 @@
 import { ArrowDiagonalIcon } from "@/components/icons/ArrowDiagonalIcon";
-import { DownloadIcon } from "@/components/icons/DownloadIcon";
+import { CTA_BUTTON_TYPE, DownloadCvButton } from "@/components/DownloadCvButton";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
 import { PageGrid } from "@/components/PageLayout";
-import { about } from "@/lib/about";
 import { intro } from "@/lib/content";
 import "./home-hero.css";
 
 const TALK_HREF = "mailto:davidarrebacorral@gmail.com";
-
-const HERO_BUTTON_TYPE =
-  "inline-flex items-center gap-1 rounded-[2px] py-[4px] pl-[12px] pr-[8px] text-[16px] font-medium leading-[1.5] tracking-[-0.015em] outline-offset-4 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primitives-grey-70)]";
 
 export function HomeHero() {
   return (
@@ -25,24 +21,19 @@ export function HomeHero() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <a href={TALK_HREF} className={`home-hero-talk ${HERO_BUTTON_TYPE}`}>
+          <a href={TALK_HREF} className={`home-hero-talk ${CTA_BUTTON_TYPE}`}>
             Let&apos;s talk
             <ArrowDiagonalIcon className="shrink-0" />
           </a>
-          <a
-            href={about.cvHref}
-            download="David Arreba - CV.pdf"
-            className={`home-hero-cv ${HERO_BUTTON_TYPE}`}
-          >
-            Download cv
-            <DownloadIcon className="shrink-0" />
-          </a>
+          <DownloadCvButton />
         </div>
       </div>
 
       <div className="col-span-2 flex w-full min-w-0 flex-col gap-4 min-[764px]:col-start-8 min-[764px]:col-span-5 min-[764px]:flex-row min-[764px]:flex-nowrap min-[764px]:items-end">
-        <p className="w-[192px] shrink-0 text-[16px] font-medium leading-[1.5] tracking-[-0.015em] text-[var(--color-body)]">
-          Worked with top brands around the world
+        <p className="shrink-0 text-[16px] font-medium leading-[1.5] tracking-[-0.015em] text-[var(--color-body)]">
+          Top brands
+          <br />
+          I’ve designed for
         </p>
         <BrandMarquee />
       </div>

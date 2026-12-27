@@ -64,7 +64,7 @@ export function BrandMarquee() {
   return (
     <div
       className="home-brand-marquee text-[var(--color-primitives-grey-80)]"
-      aria-label="Brands David has worked with: Inditex, CBRE, Acciona, Aena, Grupo HLA"
+      aria-label="Top brands I’ve designed for: Inditex, CBRE, Acciona, Aena, Grupo HLA"
     >
       <div className="home-brand-marquee__fade home-brand-marquee__fade--left" />
       <div className="home-brand-marquee__fade home-brand-marquee__fade--right" />
