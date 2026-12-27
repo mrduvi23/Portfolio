@@ -42,24 +42,85 @@
   min-width: 0;
   width: 100%;
   flex: 1 1 0%;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
+  background-color: var(--color-primitives-white);
 }
 
+.home-brand-marquee__blur,
 .home-brand-marquee__fade {
   pointer-events: none;
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: -6px;
+  bottom: -6px;
+}
+
+.home-brand-marquee__blur {
   z-index: 1;
-  width: 20px;
+}
+
+.home-brand-marquee__blur--soft {
+  width: 48px;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.home-brand-marquee__blur--strong {
+  width: 28px;
+  -webkit-backdrop-filter: blur(4.5px);
+  backdrop-filter: blur(4.5px);
+}
+
+.home-brand-marquee__blur--left {
+  left: 0;
+}
+
+.home-brand-marquee__blur--right {
+  right: 0;
+}
+
+.home-brand-marquee__blur--left.home-brand-marquee__blur--soft {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black 28%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to right, black 0%, black 28%, transparent 100%);
+}
+
+.home-brand-marquee__blur--left.home-brand-marquee__blur--strong {
+  -webkit-mask-image: linear-gradient(to right, black 0%, transparent 100%);
+  mask-image: linear-gradient(to right, black 0%, transparent 100%);
+}
+
+.home-brand-marquee__blur--right.home-brand-marquee__blur--soft {
+  -webkit-mask-image: linear-gradient(
+    to left,
+    black 0%,
+    black 28%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to left, black 0%, black 28%, transparent 100%);
+}
+
+.home-brand-marquee__blur--right.home-brand-marquee__blur--strong {
+  -webkit-mask-image: linear-gradient(to left, black 0%, transparent 100%);
+  mask-image: linear-gradient(to left, black 0%, transparent 100%);
+}
+
+.home-brand-marquee__fade {
+  z-index: 2;
+  width: 32px;
 }
 
 .home-brand-marquee__fade--left {
   left: 0;
   background: linear-gradient(
     to right,
-    var(--color-primitives-white),
-    transparent
+    var(--color-primitives-white) 0%,
+    var(--color-primitives-white) 18%,
+    transparent 100%
   );
 }
 
@@ -67,8 +128,9 @@
   right: 0;
   background: linear-gradient(
     to left,
-    var(--color-primitives-white),
-    transparent
+    var(--color-primitives-white) 0%,
+    var(--color-primitives-white) 18%,
+    transparent 100%
   );
 }
 

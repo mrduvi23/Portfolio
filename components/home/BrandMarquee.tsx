@@ -66,6 +66,10 @@ export function BrandMarquee() {
       className="home-brand-marquee text-[var(--color-primitives-grey-80)]"
       aria-label="Top brands I’ve designed for: Inditex, CBRE, Acciona, Aena, Grupo HLA"
     >
+      <div className="home-brand-marquee__blur home-brand-marquee__blur--soft home-brand-marquee__blur--left" />
+      <div className="home-brand-marquee__blur home-brand-marquee__blur--strong home-brand-marquee__blur--left" />
+      <div className="home-brand-marquee__blur home-brand-marquee__blur--soft home-brand-marquee__blur--right" />
+      <div className="home-brand-marquee__blur home-brand-marquee__blur--strong home-brand-marquee__blur--right" />
       <div className="home-brand-marquee__fade home-brand-marquee__fade--left" />
       <div className="home-brand-marquee__fade home-brand-marquee__fade--right" />
       <div className="home-brand-marquee__track">
