@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useHomeHeroEntranceReady } from "@/components/home/HomeHeroEntrance";
+import { useEntranceReady } from "@/components/EntranceReady";
 import {
   prefersReducedMotion,
   waitForHeroEntrance,
@@ -10,6 +10,7 @@ import "./iridescent-text-reveal.css";
 
 const LINE_DURATION_MS = 1100;
 const LINE_STAGGER_MS = 120;
+const MULTILINE_STAGGER_MS = 85;
 const BAND_RATIO = 0.35;
 const LINE_TOP_TOLERANCE_PX = 2;
 
@@ -19,6 +20,8 @@ type IridescentTextRevealProps = {
   text: string;
   className?: string;
   delayMs?: number;
+  lineStaggerMs?: number;
+  tightenMultilineStagger?: boolean;
 };
 
 function easeInOutCubic(t: number) {
@@ -85,11 +88,13 @@ export function IridescentTextReveal({
   text,
   className,
   delayMs = 0,
+  lineStaggerMs,
+  tightenMultilineStagger = false,
 }: IridescentTextRevealProps) {
   const rootRef = useRef<HTMLParagraphElement>(null);
   const visualRef = useRef<HTMLSpanElement>(null);
   const completedWidthRef = useRef<number | null>(null);
-  const entranceReady = useHomeHeroEntranceReady();
+  const entranceReady = useEntranceReady();
   const entranceReadyRef = useRef<boolean | null>(entranceReady);
   entranceReadyRef.current = entranceReady;
   const [phase, setPhase] = useState<RevealPhase>("ssr");
@@ -164,12 +169,24 @@ export function IridescentTextReveal({
         }
       }
       if (cancelled || abort.signal.aborted) return;
+      if (root.getClientRects().length === 0) {
+        setPhase("plain");
+        return;
+      }
       if (delayMs > 0) {
         await new Promise<void>((resolve) => {
-          window.setTimeout(resolve, delayMs);
+          const timeoutId = window.setTimeout(resolve, delayMs);
+          abort.signal.addEventListener(
+            "abort",
+            () => {
+              window.clearTimeout(timeoutId);
+              resolve();
+            },
+            { once: true },
+          );
         });
       }
-      if (cancelled) return;
+      if (cancelled || abort.signal.aborted) return;
       if (prefersReducedMotion()) {
         setPhase("plain");
         return;
@@ -189,6 +206,11 @@ export function IridescentTextReveal({
       if (cancelled) return;
 
       const lines = wipeLines();
+      const staggerMs =
+        lineStaggerMs ??
+        (tightenMultilineStagger && lines.length > 2
+          ? MULTILINE_STAGGER_MS
+          : LINE_STAGGER_MS);
       const baseColor =
         root.style.getPropertyValue("--iridescent-base").trim() ||
         getComputedStyle(root).color;
@@ -198,15 +220,14 @@ export function IridescentTextReveal({
 
       const startedAt = performance.now();
       const totalMs =
-        LINE_DURATION_MS + Math.max(0, lines.length - 1) * LINE_STAGGER_MS;
+        LINE_DURATION_MS + Math.max(0, lines.length - 1) * staggerMs;
 
       const tick = (now: number) => {
         if (cancelled) return;
         const elapsed = now - startedAt;
 
         lines.forEach((line, lineIndex) => {
-          const local =
-            (elapsed - lineIndex * LINE_STAGGER_MS) / LINE_DURATION_MS;
+          const local = (elapsed - lineIndex * staggerMs) / LINE_DURATION_MS;
           const clamped = Math.min(1, Math.max(0, local));
           paintLine(line, baseColor, easeInOutCubic(clamped));
 
@@ -247,7 +268,7 @@ export function IridescentTextReveal({
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
     };
-  }, [delayMs, text]);
+  }, [delayMs, lineStaggerMs, text, tightenMultilineStagger]);
 
   const showPlain = phase === "ssr" || phase === "plain";
   const rootClassName = ["iridescent-text-reveal", className]

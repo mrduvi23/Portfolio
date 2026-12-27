@@ -33,6 +33,7 @@ import { CaseStudyDsBrandsAuditMedia } from "@/components/case-study/CaseStudyDs
 import { CaseStudyNdaBanner } from "@/components/case-study/CaseStudyNdaBanner";
 import { CaseStudyParallaxImage } from "@/components/case-study/CaseStudyParallaxImage";
 import { FinalDecisionComboGraphic } from "@/components/case-study/graphics/FinalDecisionComboGraphic";
+import { IridescentTextReveal } from "@/components/IridescentTextReveal";
 import "@/components/case-study/case-study-strategy.css";
 import "@/components/case-study/graphics/mds-ecosystem.css";
 import "@/components/case-study/graphics/base-design-system.css";
@@ -84,7 +85,10 @@ function CaseStudySectionHeader({
   return (
     <header className="flex flex-col gap-3">
       {eyebrow ? (
-        <p className="type-section-label text-[var(--color-body)]">{eyebrow}</p>
+        <IridescentTextReveal
+          text={eyebrow}
+          className="type-section-label text-[var(--color-body)]"
+        />
       ) : null}
       {title ? <TitleTag className={titleClass}>{title}</TitleTag> : null}
     </header>
@@ -804,9 +808,10 @@ export function CaseStudyView({ study }: { study: CaseStudyContent }) {
       <PageGrid className="gap-y-4">
         <div className={`${caseStudyContentSpan} flex flex-col gap-4`}>
           <header className="flex flex-col gap-2">
-            <p className="type-label-caps text-[var(--color-body)]">
-              {study.index}
-            </p>
+            <IridescentTextReveal
+              text={study.index}
+              className="type-label-caps text-[var(--color-body)]"
+            />
             <h1 className="type-h1 text-balance text-[var(--color-heading)]">
               {study.title}
             </h1>
@@ -832,7 +837,10 @@ export function CaseStudyView({ study }: { study: CaseStudyContent }) {
           <div className="grid grid-cols-2 gap-4 min-[764px]:grid-cols-4 min-[764px]:gap-4">
             {study.meta.map((item) => (
               <div key={item.label} className="flex flex-col gap-1">
-                <p className="type-body text-[var(--color-body)]">{item.label}</p>
+                <IridescentTextReveal
+                  text={item.label}
+                  className="type-body text-[var(--color-body)]"
+                />
                 <MetaValue value={item.value} />
               </div>
             ))}

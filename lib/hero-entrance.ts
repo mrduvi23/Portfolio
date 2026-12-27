@@ -72,9 +72,10 @@ export function waitForViewport(
 export async function waitForHeroEntrance(
   element: HTMLElement,
   signal: AbortSignal,
+  threshold = HERO_VIEWPORT_THRESHOLD,
 ) {
   await Promise.all([
     waitForSessionLoaderIdle(signal),
-    waitForViewport(element, signal),
+    waitForViewport(element, signal, threshold),
   ]);
 }
