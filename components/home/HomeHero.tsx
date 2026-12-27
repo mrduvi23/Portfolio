@@ -2,6 +2,7 @@ import { ArrowDiagonalIcon } from "@/components/icons/ArrowDiagonalIcon";
 import { CtaHoverAnchor } from "@/components/CtaHoverFill";
 import { CTA_BUTTON_TYPE, DownloadCvButton } from "@/components/DownloadCvButton";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
+import { IridescentTextReveal } from "@/components/IridescentTextReveal";
 import { PageGrid } from "@/components/PageLayout";
 import { intro } from "@/lib/content";
 import "./home-hero.css";
@@ -16,9 +17,10 @@ export function HomeHero() {
           <h1 className="type-h1 text-balance text-[var(--color-heading)]">
             {intro.headline}
           </h1>
-          <p className="type-body max-w-[568px] text-[var(--color-body)]">
-            {intro.body}
-          </p>
+          <IridescentTextReveal
+            text={intro.body}
+            className="type-body max-w-[568px] text-[var(--color-body)]"
+          />
         </div>
 
         <div className="home-hero-actions">
