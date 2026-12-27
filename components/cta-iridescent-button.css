@@ -42,7 +42,14 @@
 }
 
 .cta-iridescent-button__solid {
-  width: 340%;
+  /*
+   * Percentage width is relative to the 131.48px padding box of the
+   * 133.48 × 34px button, so 480% → radius ≈ 316px.
+   * Far-corner hover travel is hypot(133.48, 34) ≈ 138px.
+   * A 56% opaque core (≈177px) still covers that corner after 20px blur.
+   */
+  width: 480%;
+  filter: blur(var(--cta-wave-blur));
 }
 
 .cta-iridescent-button__wave--cyan {
@@ -98,9 +105,9 @@
   background: radial-gradient(
     circle,
     var(--cta-solid-fill) 0%,
-    var(--cta-solid-fill) 62%,
-    color-mix(in oklch, var(--cta-solid-fill) 72%, transparent) 76%,
-    color-mix(in oklch, var(--cta-solid-fill) 28%, transparent) 88%,
+    var(--cta-solid-fill) 56%,
+    color-mix(in oklch, var(--cta-solid-fill) 78%, transparent) 70%,
+    color-mix(in oklch, var(--cta-solid-fill) 42%, transparent) 84%,
     transparent 100%
   );
   transition-delay: 0ms;
@@ -111,9 +118,9 @@
   background: radial-gradient(
     circle,
     var(--cta-solid-fill) 0%,
-    var(--cta-solid-fill) 62%,
-    color-mix(in oklch, var(--cta-solid-fill) 72%, transparent) 76%,
-    color-mix(in oklch, var(--cta-solid-fill) 28%, transparent) 88%,
+    var(--cta-solid-fill) 56%,
+    color-mix(in oklch, var(--cta-solid-fill) 78%, transparent) 70%,
+    color-mix(in oklch, var(--cta-solid-fill) 42%, transparent) 84%,
     transparent 100%
   );
   transition-delay: 0ms;
