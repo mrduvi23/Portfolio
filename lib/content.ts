@@ -9,7 +9,7 @@ export const site = {
 
 export const intro = {
   headline: "Hi, I am David, a product designer that builds with AI",
-  body: "With 4 years of experience and specialized in Design Systems, I continue studying and training to stay up to date in this wonderful world of design.",
+  body: "4 years of experience, specialized in design systems, and always learning.",
 } as const;
 
 export const projects = [
