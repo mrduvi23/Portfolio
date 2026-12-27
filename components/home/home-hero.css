@@ -5,6 +5,28 @@
   color: var(--color-primitives-white);
 }
 
+.home-hero-actions {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: fit-content;
+  max-width: 100%;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.home-hero-actions > a {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.home-hero-actions .download-cv-button {
+  width: 100%;
+}
+
 .home-hero-talk:hover,
 .home-hero-talk:focus-visible {
   background-color: color-mix(
