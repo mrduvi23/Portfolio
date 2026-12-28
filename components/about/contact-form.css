@@ -30,6 +30,17 @@
   border-bottom-color: var(--color-primitives-black);
 }
 
+.contact-field__input:focus-visible {
+  outline: 2px solid var(--focus-ring-color, var(--color-heading));
+  outline-offset: 4px;
+}
+
+/* Chromium marks text fields :focus-visible even after a pointer click. */
+.contact-field__input[data-pointer-focus="true"]:focus,
+.contact-field__input[data-pointer-focus="true"]:focus-visible {
+  outline: none;
+}
+
 .contact-field__input:focus::placeholder {
   opacity: 0;
 }

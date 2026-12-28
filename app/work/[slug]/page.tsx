@@ -11,6 +11,7 @@ import {
 import { SiteFooter } from "@/components/SiteFooter";
 import { getCaseStudyBySlug, hasCaseStudyPage } from "@/lib/case-studies";
 import { getProjectBySlug, projects } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,11 +26,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return { title: "Case study" };
   const study = hasCaseStudyPage(slug) ? getCaseStudyBySlug(slug) : undefined;
   const pageTitle = study?.title ?? project.title;
+  const description = `${project.meta} — case study`;
+  const comingSoon = "comingSoon" in project && project.comingSoon;
 
-  return {
+  return pageMetadata({
     title: pageTitle,
-    description: `${project.meta} — case study`,
-  };
+    description,
+    path: `/work/${slug}`,
+    robots: comingSoon ? { index: false, follow: false } : undefined,
+  });
 }
 
 function CaseStudyPlaceholder({

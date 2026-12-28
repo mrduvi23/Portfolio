@@ -7,7 +7,6 @@ import {
 } from "@/lib/case-studies/nav-utils";
 import type { CaseStudyNavItem } from "@/lib/case-studies/types";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { createPortal } from "react-dom";
 
 const SUBSECTION_COLLAPSE_MS = 420;
 
@@ -275,5 +274,5 @@ export function CaseStudyIndex({ nav }: { nav: CaseStudyNavItem[] }) {
 
   if (!mounted) return null;
 
-  return createPortal(indexNav, document.body);
+  return indexNav;
 }

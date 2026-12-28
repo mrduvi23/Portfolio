@@ -96,6 +96,14 @@
   overflow-x: clip;
   overflow-y: visible;
   background-color: var(--color-primitives-white);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.home-brand-marquee[data-dragging="true"] {
+  cursor: grabbing;
 }
 
 .home-brand-marquee__blur,
@@ -191,6 +199,7 @@
   height: 100%;
   align-items: center;
   animation: home-brand-marquee 42s linear infinite;
+  will-change: transform;
 }
 
 .home-brand-marquee__group {

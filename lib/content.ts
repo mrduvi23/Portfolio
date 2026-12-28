@@ -4,11 +4,11 @@ export const site = {
   defaultTitle: "David Arreba — Product designer",
   description:
     "Product designer focused on design systems and digital product craft.",
-  url: "https://darreba.space",
+  url: "https://www.darreba.space",
 } as const;
 
 export const intro = {
-  headline: "Hi, I am David, a product designer that builds with AI",
+  headline: "Hi, I am David, a product designer who builds with AI",
   body: "4 years of experience, specialized in design systems, and always learning.",
 } as const;
 

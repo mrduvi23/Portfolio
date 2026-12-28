@@ -12,7 +12,7 @@ import { satoshi } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL("https://www.darreba.space"),
   title: {
     default: site.defaultTitle,
     template: site.titleTemplate,
@@ -23,6 +23,19 @@ export const metadata: Metadata = {
       { url: "/favicon.webp", type: "image/webp" },
       { url: "/favicon.png", type: "image/png" },
     ],
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: site.url,
+    siteName: site.name,
+    title: site.defaultTitle,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.defaultTitle,
+    description: site.description,
   },
 };
 
@@ -41,10 +54,10 @@ export default function RootLayout({
         <SessionLoader />
         <SmoothScroll />
         <SiteHeader />
+        <CaseStudyIndexOutlet />
         <PageTransition>
           <div className="site-main flex min-h-0 flex-1 flex-col">{children}</div>
         </PageTransition>
-        <CaseStudyIndexOutlet />
         <CustomCursor />
       </body>
     </html>

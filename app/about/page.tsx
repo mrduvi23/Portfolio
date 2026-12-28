@@ -7,11 +7,13 @@ import {
 } from "@/components/PageLayout";
 import { SiteFooter } from "@/components/SiteFooter";
 import { site } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About me",
   description: `${site.name} — product designer based in Dublin.`,
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

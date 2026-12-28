@@ -109,6 +109,17 @@ function ContactField({
             data-invalid={error ? "true" : undefined}
             className={inputClassName}
             onChange={(event) => onChange(event.target.value)}
+            onPointerDown={(event) => {
+              event.currentTarget.dataset.pointerFocus = "true";
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Tab") {
+                delete event.currentTarget.dataset.pointerFocus;
+              }
+            }}
+            onBlur={(event) => {
+              delete event.currentTarget.dataset.pointerFocus;
+            }}
           />
         ) : (
           <input
@@ -121,6 +132,17 @@ function ContactField({
             data-invalid={error ? "true" : undefined}
             className={inputClassName}
             onChange={(event) => onChange(event.target.value)}
+            onPointerDown={(event) => {
+              event.currentTarget.dataset.pointerFocus = "true";
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Tab") {
+                delete event.currentTarget.dataset.pointerFocus;
+              }
+            }}
+            onBlur={(event) => {
+              delete event.currentTarget.dataset.pointerFocus;
+            }}
           />
         )}
       </div>

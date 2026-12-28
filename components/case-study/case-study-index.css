@@ -36,6 +36,7 @@
 }
 
 .case-study-index__entry {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -45,6 +46,17 @@
   background: transparent;
   cursor: pointer;
   text-align: left;
+}
+
+/* Expand the hit area to 24px without changing the tick/label layout. */
+.case-study-index__entry::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 24px;
+  transform: translateY(-50%);
 }
 
 .case-study-index__tick {
