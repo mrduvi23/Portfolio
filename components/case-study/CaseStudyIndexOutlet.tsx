@@ -10,7 +10,7 @@ function getWorkSlug(pathname: string | null): string | null {
   return slug || null;
 }
 
-/** Renders the case study side index outside PageTransition (fixed to viewport). */
+/** Renders the case study side index before main, outside PageTransition. */
 export function CaseStudyIndexOutlet() {
   const pathname = usePathname();
   const slug = getWorkSlug(pathname);

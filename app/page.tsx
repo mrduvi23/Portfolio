@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import { LoadingImage as Image } from "@/components/media/MediaLoader";
 import { LockIcon } from "@/components/icons/LockIcon";
 import { TransitionLink } from "@/components/TransitionLink";
 import { assets } from "@/lib/assets";
 import { getCaseStudyBySlug } from "@/lib/case-studies";
-import { projects } from "@/lib/content";
+import { projects, site } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import {
   PageFooterShell,
   PageGrid,
@@ -19,6 +21,13 @@ import {
 import { HomeCardReveal } from "@/components/home/HomeCardReveal";
 import { HomeHero } from "@/components/home/HomeHero";
 import { SiteFooter } from "@/components/SiteFooter";
+
+export const metadata: Metadata = pageMetadata({
+  title: site.defaultTitle,
+  description: site.description,
+  path: "/",
+  absoluteTitle: true,
+});
 
 const photoSrc = {
   projectCoat: assets.projectCoat,

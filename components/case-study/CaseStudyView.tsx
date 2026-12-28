@@ -31,6 +31,7 @@ import { CaseStudyGraphicMedia } from "@/components/case-study/CaseStudyGraphicM
 import { CaseStudyDsAxisChart } from "@/components/case-study/CaseStudyDsAxisChart";
 import { CaseStudyDsBrandsAuditMedia } from "@/components/case-study/CaseStudyDsBrandsAuditMedia";
 import { CaseStudyNdaBanner } from "@/components/case-study/CaseStudyNdaBanner";
+import { CaseStudyNextProject } from "@/components/case-study/CaseStudyNextProject";
 import { CaseStudyParallaxImage } from "@/components/case-study/CaseStudyParallaxImage";
 import { FinalDecisionComboGraphic } from "@/components/case-study/graphics/FinalDecisionComboGraphic";
 import { IridescentTextReveal } from "@/components/IridescentTextReveal";
@@ -858,6 +859,8 @@ export function CaseStudyView({ study }: { study: CaseStudyContent }) {
           />
         </div>
       </PageGrid>
+
+      <CaseStudyNextProject slug={study.slug} />
     </div>
   );
 }
