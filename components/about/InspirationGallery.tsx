@@ -28,6 +28,7 @@ export function InspirationGallery({ children }: { children: ReactNode }) {
   const masterVideoRef = useRef<HTMLVideoElement>(null);
   const [layout, setLayout] = useState<GalleryLayout | null>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
+  const [streamFallback, setStreamFallback] = useState(false);
 
   const measure = useCallback(() => {
     const grid = gridRef.current;
@@ -71,14 +72,49 @@ export function InspirationGallery({ children }: { children: ReactNode }) {
     const video = masterVideoRef.current;
     if (!video) return;
 
+    let settled = false;
+
+    const succeed = (media: MediaStream) => {
+      if (settled) return;
+      settled = true;
+      setStream(media);
+    };
+
+    const fail = () => {
+      if (settled) return;
+      settled = true;
+      setStream(null);
+      setStreamFallback(true);
+    };
+
     const attachStream = () => {
+      if (settled) return;
+
+      const withCapture = video as HTMLVideoElement & {
+        captureStream?: () => MediaStream;
+        webkitCaptureStream?: () => MediaStream;
+      };
+      const capture =
+        typeof withCapture.captureStream === "function"
+          ? withCapture.captureStream.bind(withCapture)
+          : typeof withCapture.webkitCaptureStream === "function"
+            ? withCapture.webkitCaptureStream.bind(withCapture)
+            : null;
+
+      if (!capture) {
+        fail();
+        return;
+      }
+
       try {
-        const media = video as HTMLVideoElement & {
-          captureStream(): MediaStream;
-        };
-        setStream(media.captureStream());
+        const media = capture();
+        if (!media) {
+          fail();
+          return;
+        }
+        succeed(media);
       } catch {
-        setStream(null);
+        fail();
       }
     };
 
@@ -87,12 +123,14 @@ export function InspirationGallery({ children }: { children: ReactNode }) {
     }
 
     video.addEventListener("playing", attachStream);
-    void video.play().catch(() => {});
+    void video.play().catch(() => {
+      fail();
+    });
     return () => video.removeEventListener("playing", attachStream);
   }, []);
 
   return (
-    <InspirationGalleryContext.Provider value={{ layout, stream }}>
+    <InspirationGalleryContext.Provider value={{ layout, stream, streamFallback }}>
       <div className="inspiration-gallery">
         <video
           ref={masterVideoRef}

@@ -16,7 +16,7 @@ export function CaseStudyExternalLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="about-download-cv about-download-cv--icon-center group inline-flex gap-2 type-label uppercase outline-offset-4"
+      className="about-download-cv about-download-cv--icon-center group inline-flex gap-2 type-label uppercase"
     >
       <span className="h-[24px] overflow-hidden">
         <span
@@ -25,7 +25,10 @@ export function CaseStudyExternalLink({
           <span className="text-[var(--color-heading)] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 group-focus-visible:underline group-focus-visible:decoration-1 group-focus-visible:underline-offset-4">
             {label}
           </span>
-          <span className="text-[var(--color-primitives-grey-90)] underline decoration-1 underline-offset-4">
+          <span
+            className="text-[var(--color-primitives-grey-90)] underline decoration-1 underline-offset-4"
+            aria-hidden="true"
+          >
             {label}
           </span>
         </span>

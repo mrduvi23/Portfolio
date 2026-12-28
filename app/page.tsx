@@ -96,7 +96,7 @@ function ProjectCard(project: Project) {
   return (
     <TransitionLink
       href={href}
-      className={`group outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primitives-grey-70)] ${wrapperClass}`}
+      className={`group ${wrapperClass}`}
     >
       {inner}
     </TransitionLink>

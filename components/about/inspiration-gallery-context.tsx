@@ -18,12 +18,15 @@ export type GalleryLayout = {
 type InspirationGalleryContextValue = {
   layout: GalleryLayout | null;
   stream: MediaStream | null;
+  /** True only when captureStream is unavailable, so cards may load the loader file themselves. */
+  streamFallback: boolean;
 };
 
 export const InspirationGalleryContext =
   createContext<InspirationGalleryContextValue>({
     layout: null,
     stream: null,
+    streamFallback: false,
   });
 
 export function useInspirationGallery() {

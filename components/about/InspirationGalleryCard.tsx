@@ -25,13 +25,15 @@ export function InspirationGalleryCard({
   className,
   galleryIndex = 0,
 }: InspirationGalleryCardProps) {
-  const { layout, stream } = useInspirationGallery();
+  const { layout, stream, streamFallback } = useInspirationGallery();
+  const cardRef = useRef<HTMLAnchorElement>(null);
   const sliceVideoRef = useRef<HTMLVideoElement>(null);
   const contentVideoRef = useRef<HTMLVideoElement>(null);
   const revealTimerRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);
   const [canOpen, setCanOpen] = useState(false);
+  const [contentReady, setContentReady] = useState(false);
   const cardRect = layout?.cards[galleryIndex];
 
   function scheduleReveal() {
@@ -63,6 +65,28 @@ export function InspirationGalleryCard({
   }, []);
 
   useEffect(() => {
+    const card = cardRef.current;
+    if (!card || contentReady) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setContentReady(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setContentReady(true);
+        observer.disconnect();
+      },
+      { rootMargin: "350px" },
+    );
+
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [contentReady]);
+
+  useEffect(() => {
     const video = sliceVideoRef.current;
     if (!video) return;
 
@@ -75,27 +99,37 @@ export function InspirationGalleryCard({
       };
     }
 
+    if (!streamFallback) return;
+
     video.srcObject = null;
     video.src = LOADER_VIDEO_SRC;
     video.loop = true;
+    video.preload = "auto";
     void video.play().catch(() => {});
-  }, [stream, cardRect]);
+  }, [stream, streamFallback]);
 
   useEffect(() => {
     const video = contentVideoRef.current;
-    if (!video) return;
+    if (!video || !contentReady) return;
 
     if (!isRevealed) {
       video.pause();
+      if (video.currentTime > 0) {
+        try {
+          video.currentTime = 0;
+        } catch {
+          /* Seeking can throw before metadata is ready. */
+        }
+      }
       return;
     }
 
-    video.load();
     void video.play().catch(() => {});
-  }, [isRevealed, videoSrc]);
+  }, [isRevealed, videoSrc, contentReady]);
 
   return (
     <a
+      ref={cardRef}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
@@ -144,11 +178,11 @@ export function InspirationGalleryCard({
         <video
           ref={contentVideoRef}
           className="inspiration-gallery-card__content-video"
-          src={videoSrc}
+          src={contentReady ? videoSrc : undefined}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload={contentReady ? "auto" : "none"}
           draggable={false}
         />
         <MediaLoadingPortal mediaRef={contentVideoRef} />
@@ -178,14 +212,13 @@ export function InspirationGalleryCard({
             <video
             ref={sliceVideoRef}
             className="inspiration-gallery-card__video"
-            src={LOADER_VIDEO_SRC}
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             draggable={false}
           />
-          <MediaLoadingPortal mediaRef={sliceVideoRef} />
+          {streamFallback ? <MediaLoadingPortal mediaRef={sliceVideoRef} /> : null}
         </div>
         <span className="inspiration-gallery-card__mark type-h5">?</span>
       </div>

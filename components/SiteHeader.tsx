@@ -4,8 +4,9 @@ import { useNavbarScrollVisibility } from "@/hooks/useNavbarScrollVisibility";
 import { ArrowDiagonalIcon } from "@/components/icons/ArrowDiagonalIcon";
 import { MenuToggleIcon } from "@/components/icons/MenuToggleIcon";
 import { TransitionLink } from "@/components/TransitionLink";
+import { getLenisInstance } from "@/lib/lenis-instance";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const nav = [
   { label: "Work", href: "/" },
@@ -38,7 +39,9 @@ function LogoCharSlide({ char, delayMs }: LogoCharSlideProps) {
         style={{ transitionDelay: `${delayMs}ms` }}
       >
         <span className="text-[var(--color-primitives-black)]">{char}</span>
-        <span className="text-[var(--color-primitives-black)]">{char}</span>
+        <span className="text-[var(--color-primitives-black)]" aria-hidden="true">
+          {char}
+        </span>
       </span>
     </span>
   );
@@ -50,7 +53,7 @@ function NavLogoLink() {
   return (
     <TransitionLink
       href="/"
-      className="type-label-caps site-header__logo group inline-flex items-center outline-offset-4"
+      className="type-label-caps site-header__logo group inline-flex items-center"
       aria-label={LOGO_TEXT}
     >
       {chars.map((char, index) => (
@@ -77,21 +80,29 @@ function NavLinkLabel({
   showArrow,
   colorClassName,
   underlineClassName,
+  duplicate = false,
 }: {
   label: string;
   showArrow: boolean;
   colorClassName: string;
   underlineClassName: string;
+  duplicate?: boolean;
 }) {
   if (!showArrow) {
     return (
-      <span className={`${colorClassName} ${underlineClassName}`}>{label}</span>
+      <span
+        className={`${colorClassName} ${underlineClassName}`}
+        aria-hidden={duplicate || undefined}
+      >
+        {label}
+      </span>
     );
   }
 
   return (
     <span
       className={`inline-flex h-[24px] items-center gap-1 ${colorClassName}`}
+      aria-hidden={duplicate || undefined}
     >
       <span className={underlineClassName}>{label}</span>
       <ArrowDiagonalIcon className="shrink-0" />
@@ -113,7 +124,7 @@ function NavAnimatedLink({
   return (
     <TransitionLink
       href={href}
-      className={`type-body site-header__nav-link group relative h-[24px] overflow-hidden outline-offset-4 ${className}`}
+      className={`type-body site-header__nav-link group relative h-[24px] overflow-hidden ${className}`}
     >
       <span
         className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} ${
@@ -133,23 +144,134 @@ function NavAnimatedLink({
           showArrow={showArrow}
           colorClassName="text-[var(--color-heading)]"
           underlineClassName="underline decoration-1 underline-offset-4"
+          duplicate
         />
       </span>
     </TransitionLink>
   );
 }
 
+function isFocusableVisible(element: HTMLElement) {
+  if (element.getClientRects().length === 0) return false;
+  const style = getComputedStyle(element);
+  return style.visibility !== "hidden" && style.display !== "none";
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   /** Mobile drawer open: keep navbar + menu fixed while scrolling */
   const scrollVisible = useNavbarScrollVisibility({ enabled: !open });
+
+  useEffect(() => {
+    if (!open) return;
+
+    const header = headerRef.current;
+    const inerted: HTMLElement[] = [];
+
+    document.body.childNodes.forEach((node) => {
+      if (!(node instanceof HTMLElement)) return;
+      if (node === header || header?.contains(node)) return;
+      if (node.hasAttribute("inert")) return;
+      node.setAttribute("inert", "");
+      inerted.push(node);
+    });
+
+    const scrollY = window.scrollY;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyPosition = document.body.style.position;
+    const previousBodyTop = document.body.style.top;
+    const previousBodyLeft = document.body.style.left;
+    const previousBodyRight = document.body.style.right;
+    const previousBodyWidth = document.body.style.width;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+
+    let stoppedLenis = getLenisInstance();
+    stoppedLenis?.stop();
+    const lenisPoll = window.setInterval(() => {
+      if (stoppedLenis) return;
+      const next = getLenisInstance();
+      if (!next) return;
+      next.stop();
+      stoppedLenis = next;
+    }, 50);
+
+    const desktopQuery = window.matchMedia("(min-width: 764px)");
+    const closeOnDesktop = () => {
+      if (desktopQuery.matches) setOpen(false);
+    };
+    desktopQuery.addEventListener("change", closeOnDesktop);
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab" || !header) return;
+
+      const focusable = Array.from(
+        header.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter(isFocusableVisible);
+
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey) {
+        if (active === first || !header.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+        return;
+      }
+
+      if (active === last || !header.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      desktopQuery.removeEventListener("change", closeOnDesktop);
+      window.clearInterval(lenisPoll);
+      inerted.forEach((node) => node.removeAttribute("inert"));
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.position = previousBodyPosition;
+      document.body.style.top = previousBodyTop;
+      document.body.style.left = previousBodyLeft;
+      document.body.style.right = previousBodyRight;
+      document.body.style.width = previousBodyWidth;
+      window.scrollTo(0, scrollY);
+      stoppedLenis?.start();
+    };
+  }, [open]);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href;
 
   return (
     <header
+      ref={headerRef}
       className="site-header site-header__surface border-b border-[var(--color-border)]"
       data-scroll-state={scrollVisible ? "visible" : "hidden"}
     >
@@ -178,8 +300,9 @@ export function SiteHeader() {
         />
 
         <button
+          ref={menuButtonRef}
           type="button"
-          className="flex h-10 w-10 shrink-0 items-center justify-center text-[var(--color-primitives-black)] outline-offset-4 transition-transform duration-150 ease-out active:scale-[0.96] min-[764px]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primitives-grey-70)]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center text-[var(--color-primitives-black)] transition-transform duration-150 ease-out active:scale-[0.96] min-[764px]:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -192,6 +315,9 @@ export function SiteHeader() {
       {open ? (
         <div
           id="mobile-nav"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
           className="site-header__menu border-t border-[var(--color-border)] min-[764px]:hidden"
         >
           <div className="page-shell py-4">
