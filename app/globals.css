@@ -83,7 +83,7 @@
   --color-heading: var(--neutral-900);
   --color-body: var(--neutral-500);
   --color-text-muted: var(--neutral-400);
-  --color-border: var(--neutral-200);
+  --color-border: oklch(0.945 0.002 265);
   /** Inset 1px stroke on project card images: #000 at 5% opacity */
   --color-card-inset-border: color-mix(in srgb, #000000 5%, transparent);
   /** Case study media screenshots — Figma drop shadow (X 2, Y 4, blur 16, #000 4%) */
@@ -110,12 +110,14 @@
    * not heavier cuts. Case-study artboards stay at 400.
    */
   --font-weight-regular: 450;
+  --font-weight-heading: 520;
   --font-weight-ui: 450;
+  --font-weight-wordmark: 550;
   --radius-base: 2px;
 }
 
 @theme {
-  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-zalando), "Zalando Sans", ui-sans-serif, system-ui, sans-serif;
   --page-max: 1440px;
   --page-pad-x: 24px;
   --page-pad-x-sm: 16px;
@@ -279,10 +281,12 @@ html[data-route-transition] .page-transition-content {
   background-color: transparent;
 }
 
-/* Wordmark stays the authored "DAVID.A" — no uppercase transform. */
+/* Wordmark stays the authored "David A." — no uppercase transform. */
 .site-header .site-header__logo {
-  letter-spacing: -0.04em;
-  font-weight: var(--font-weight-ui);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.02em;
+  font-weight: var(--font-weight-wordmark);
   text-transform: none;
 }
 
@@ -295,17 +299,18 @@ html[data-route-transition] .page-transition-content {
 .site-header__wordmark {
   display: inline-flex;
   align-items: center;
+  padding-right: 2px;
 }
 
 .site-header__orb {
   position: relative;
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 9999px;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 
 .site-header__orb video {
@@ -432,47 +437,47 @@ html[data-route-transition] .page-transition-content {
   }
 }
 
-/* Typography scale — Satoshi Variable, weight 450. Hierarchy from size and tracking. */
+/* Typography scale — Zalando Sans. Headings sit at 520; body stays 450. */
 .type-h1 {
   font-size: 52px;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
-  font-weight: var(--font-weight-regular);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: var(--font-weight-heading);
 }
 
 .type-h2 {
   font-size: 40px;
-  line-height: 1.08;
+  line-height: 1.05;
   letter-spacing: -0.025em;
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-heading);
 }
 
 .type-h3 {
   font-size: 24px;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: -0.015em;
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-heading);
 }
 
 .type-h4 {
   font-size: 22px;
-  line-height: 1.25;
+  line-height: 1.2;
   letter-spacing: -0.01em;
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-heading);
 }
 
 .type-h5 {
   font-size: 20px;
-  line-height: 1.3;
+  line-height: 1.25;
   letter-spacing: -0.01em;
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-heading);
 }
 
 .type-quote {
   font-size: 20px;
-  line-height: 1.3;
+  line-height: 1.25;
   letter-spacing: -0.01em;
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-heading);
   font-style: italic;
 }
 
@@ -529,9 +534,9 @@ html[data-route-transition] .page-transition-content {
 }
 
 /*
- * Square case-study artboards keep Satoshi Regular (400).
+ * Square case-study artboards keep Regular (400).
  * Body and the regular type classes inherit --font-weight-regular;
- * these frames pin that back so labels inside them do not follow the test.
+ * these frames pin that back so labels inside them stay at 400.
  * Explicit 500 / 700 / 900 on descendants still win.
  */
 .case-study-placeholder-frame,
@@ -554,12 +559,12 @@ html[data-route-transition] .page-transition-content {
 @media (max-width: 763px) {
   .type-h1 {
     font-size: 34px;
-    line-height: 1.06;
+    line-height: 1.04;
   }
 
   .type-h2 {
     font-size: 28px;
-    line-height: 1.08;
+    line-height: 1.05;
   }
 
   .type-h3 {

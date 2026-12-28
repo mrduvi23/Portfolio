@@ -18,7 +18,7 @@ const talk = {
   href: "mailto:davidarrebacorral@gmail.com",
 } as const;
 
-const LOGO_TEXT = "DAVID.A";
+const LOGO_TEXT = "David A.";
 
 const NAV_LINK_MOTION =
   "transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)]";
@@ -32,15 +32,17 @@ type LogoCharSlideProps = {
 };
 
 function LogoCharSlide({ char, delayMs }: LogoCharSlideProps) {
+  const glyph = char === " " ? "\u00A0" : char;
+
   return (
-    <span className="inline-block h-[24px] overflow-hidden align-top">
+    <span className="inline-block h-[18px] overflow-x-visible overflow-y-clip align-top">
       <span
-        className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} group-hover:-translate-y-[34px] group-focus-visible:-translate-y-[34px]`}
+        className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} group-hover:-translate-y-[28px] group-focus-visible:-translate-y-[28px]`}
         style={{ transitionDelay: `${delayMs}ms` }}
       >
-        <span className="text-[var(--color-heading)]">{char}</span>
+        <span className="text-[var(--color-heading)]">{glyph}</span>
         <span className="text-[var(--color-heading)]" aria-hidden="true">
-          {char}
+          {glyph}
         </span>
       </span>
     </span>
@@ -317,7 +319,7 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="site-header site-header__surface border-b border-[var(--color-border)]"
+      className="site-header site-header__surface"
       data-scroll-state={scrollVisible ? "visible" : "hidden"}
     >
       <div className="site-header__bar page-shell flex shrink-0 items-center justify-between">

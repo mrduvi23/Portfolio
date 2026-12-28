@@ -409,6 +409,7 @@ export function SessionLoader() {
           className="absolute overflow-hidden shadow-[inset_0_0_0_1px_var(--color-card-inset-border)]"
           style={{
             inset: videoInsetValue,
+            borderRadius: "var(--radius-base)",
             transition: `inset ${VIDEO_SHRINK_MS}ms ${BEZIER}`,
           }}
         >

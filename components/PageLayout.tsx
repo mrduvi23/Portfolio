@@ -16,6 +16,10 @@ export const span2of2_5of12 =
 export const span1of2_6of12 =
   "col-span-1 min-[764px]:col-span-6" as const;
 
+/** Full-width phone cards; equal 6/6 columns from 764px. */
+export const span2of2_6of12 =
+  "col-span-2 min-[764px]:col-span-6" as const;
+
 /** Case study body: full width on phone; 10 central cols (764–1024px); 8 central cols (≥1025px). */
 export const caseStudyContentSpan =
   "col-span-2 min-[764px]:col-start-2 min-[764px]:col-span-10 min-[1025px]:col-start-3 min-[1025px]:col-span-8" as const;

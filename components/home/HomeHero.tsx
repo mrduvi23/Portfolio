@@ -36,7 +36,7 @@ export function HomeHero() {
           <HomeHeroActions />
         </div>
 
-        <div className="col-span-2 flex w-full min-w-0 flex-col gap-4 min-[764px]:col-start-8 min-[764px]:col-span-5 min-[764px]:flex-row min-[764px]:flex-nowrap min-[764px]:items-end">
+        <div className="col-span-2 flex w-full min-w-0 flex-col gap-4 min-[764px]:col-start-8 min-[764px]:col-span-5 min-[764px]:flex-row min-[764px]:flex-nowrap min-[764px]:items-center">
           <HomeBrandLabel />
           <BrandMarquee />
         </div>
