@@ -855,6 +855,24 @@ html[data-route-transition] .page-transition-content {
   margin-top: var(--cs-gap-media-media);
 }
 
+.cs-blocks > [data-cs="title"] + *,
+.cs-blocks > * + [data-cs="title"] {
+  margin-top: var(--cs-gap-title-body);
+}
+
+.cs-media-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--cs-gap-body-media);
+}
+
+@media (min-width: 764px) {
+  .cs-media-text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .cs-body-stack {
   display: flex;
   flex-direction: column;

@@ -193,18 +193,24 @@ function CaseStudySectionBlocks({ blocks }: { blocks: CaseStudyBlock[] }) {
   return rendered;
 }
 
-function caseStudyBlockKind(block: CaseStudyBlock): "body" | "media" | "other" {
-  if (
-    block.type === "media" ||
-    block.type === "mediaText"
-  ) {
+function caseStudyBlockKind(
+  block: CaseStudyBlock,
+): "body" | "media" | "title" | "other" {
+  if (block.type === "media" || block.type === "mediaText") {
     return "media";
+  }
+  if (block.type === "heading") {
+    return "title";
   }
   if (
     block.type === "paragraph" ||
     block.type === "list" ||
     block.type === "pullQuote" ||
-    block.type === "twoColumns"
+    block.type === "twoColumns" ||
+    block.type === "prosCons" ||
+    block.type === "featureGrid" ||
+    block.type === "impactQuotes" ||
+    block.type === "numberedSteps"
   ) {
     return "body";
   }
@@ -511,7 +517,7 @@ function CaseStudyMediaText({
     );
 
   return (
-    <div className="grid grid-cols-1 items-center gap-4 min-[764px]:grid-cols-2">
+    <div className="cs-media-text">
       {media}
       <div className="flex flex-col gap-2">
         {block.heading ? (
