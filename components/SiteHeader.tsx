@@ -321,7 +321,7 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="site-header site-header__surface border-b border-[var(--color-nav-border)]"
+      className="site-header site-header__surface border-b border-[var(--color-border)]"
       data-scroll-state={scrollVisible ? "visible" : "hidden"}
     >
       <div className="site-header__bar page-shell flex shrink-0 items-center justify-between">
@@ -367,7 +367,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="site-header__menu border-t border-[var(--color-nav-border)] min-[764px]:hidden"
+          className="site-header__menu border-t border-[var(--color-border)] min-[764px]:hidden"
         >
           <div className="page-shell py-4">
             <div className="type-body site-header__nav-link flex flex-col gap-4 text-[var(--color-body)]">

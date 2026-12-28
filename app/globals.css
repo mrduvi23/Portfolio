@@ -84,7 +84,6 @@
   --color-body: var(--neutral-500);
   --color-text-muted: var(--neutral-400);
   --color-border: oklch(0.945 0.002 265);
-  --color-nav-border: var(--neutral-100);
   /**
    * Navbar tint. Jaeyi's glass reads only slightly darker than its page,
    * so this uses the first neutral step below --neutral-0.
@@ -100,16 +99,16 @@
   --cursor-ring-fill: color-mix(in srgb, #fdfdfd 5%, transparent);
 
   /**
-   * Fixed navbar bar height. 48px at every breakpoint.
+   * Fixed navbar bar height. 56px at every breakpoint.
    * .site-main padding-top uses the same token so content clearance
    * tracks the bar. The gap under the bar is pageContentTopOffset.
    */
-  --site-header-height: 48px;
+  --site-header-height: 56px;
   /**
-   * Anchor clearance (scroll-margin / index scroll). 80px at every
-   * breakpoint: the 48px bar plus 32px of air under it.
+   * Anchor clearance (scroll-margin / index scroll). 88px at every
+   * breakpoint: the 56px bar plus 32px of air under it.
    */
-  --site-header-scroll-offset: 80px;
+  --site-header-scroll-offset: 88px;
 
   /**
    * Body and caption weight. UI weight is for headings, labels, and card titles.
@@ -427,6 +426,8 @@ html[data-route-transition] .page-transition-content {
   transform: translate3d(0, 0, 0);
   transition: transform 0.4s cubic-bezier(0.44, 0, 0.56, 1);
   will-change: transform;
+  /* Match production main's rendered navbar stroke, without retuning page borders. */
+  --color-border: oklch(0.961 0 0);
 }
 
 /*
