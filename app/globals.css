@@ -15,22 +15,32 @@
  * - >=1440px: frame is fixed/centered by max-width 1440px
  */
 
-/* Figma file “New portfolio” — Colors/Primitives */
+/* Cohesive 9-step neutral scale. White stays chroma 0; remaining steps share hue 265°. */
 :root {
-  --color-primitives-white: oklch(0.993 0 0);
-  --color-primitives-grey-10: oklch(0.982 0 0);
-  --color-primitives-grey-20: oklch(0.961 0 0);
-  --color-primitives-grey-30: oklch(0.94 0 0);
-  --color-primitives-grey-40: oklch(0.918 0 0);
-  --color-primitives-grey-50: oklch(0.894 0 0);
-  --color-primitives-grey-60: oklch(0.865 0 0);
-  --color-primitives-grey-70: oklch(0.818 0 0);
-  --color-primitives-grey-80: oklch(0.649 0 0);
-  --color-primitives-grey-90: oklch(0.606 0 0);
-  --color-primitives-grey-100: oklch(0.503 0 0);
-  --color-primitives-black: oklch(0.375 0 0);
-  /** Darker neutral black — #242424, 0 chroma. Distinct from black-deep, which carries blue chroma. */
-  --color-primitives-black-dark: oklch(0.26 0 0);
+  --neutral-0: oklch(0.993 0 0);
+  --neutral-50: oklch(0.968 0.002 265);
+  --neutral-100: oklch(0.930 0.003 265);
+  --neutral-200: oklch(0.865 0.004 265);
+  --neutral-300: oklch(0.750 0.005 265);
+  --neutral-400: oklch(0.610 0.005 265);
+  --neutral-500: oklch(0.470 0.006 265);
+  --neutral-700: oklch(0.310 0.006 265);
+  --neutral-900: oklch(0.180 0.007 265);
+
+  /* Existing primitive names stay as aliases so case studies keep working. */
+  --color-primitives-white: var(--neutral-0);
+  --color-primitives-grey-10: var(--neutral-50);
+  --color-primitives-grey-20: oklch(0.949 0.0025 265);
+  --color-primitives-grey-30: var(--neutral-100);
+  --color-primitives-grey-40: oklch(0.912 0.0035 265);
+  --color-primitives-grey-50: oklch(0.898 0.0035 265);
+  --color-primitives-grey-60: var(--neutral-200);
+  --color-primitives-grey-70: oklch(0.808 0.0045 265);
+  --color-primitives-grey-80: var(--neutral-400);
+  --color-primitives-grey-90: oklch(0.540 0.0055 265);
+  --color-primitives-grey-100: var(--neutral-500);
+  --color-primitives-black: var(--neutral-700);
+  --color-primitives-black-dark: var(--neutral-900);
   /** Deeper than black — MDS ecosystem graphic background (same hue family as accent) */
   --color-primitives-black-deep: oklch(0.24 0.012 274);
   /** ITX brand blue — shared across case study graphics */
@@ -40,11 +50,18 @@
   /**
    * Iridescent CTA hover colors from the loader's original Blender sources,
    * before the color-blend nodes. Sequence: ice cyan → periwinkle → orchid → peach.
+   * CtaHoverFill keeps these pastel values and its existing hover behavior.
    */
   --color-iridescent-blue: #afecfd;
   --color-iridescent-lavender: #c1c9fb;
   --color-iridescent-rose: #f5c3fb;
   --color-iridescent-peach: #fedcbf;
+
+  /** Electric iridescent wipe for body text reveal. */
+  --irid-cyan: oklch(0.76 0.16 210);
+  --irid-indigo: oklch(0.62 0.24 268);
+  --irid-orchid: oklch(0.68 0.26 325);
+  --irid-coral: oklch(0.75 0.19 45);
 
   /** Warning / orange scale — hue 55 */
   --color-warning-10: oklch(0.991 0.009 55);
@@ -61,15 +78,12 @@
   --color-warning-120: oklch(0.377 0.099 55);
 
   /* Semantic tokens (UI) */
-  --color-bg: var(--color-primitives-white);
-  --color-heading: var(--color-primitives-black-dark);
-  --color-body: var(--color-primitives-grey-100);
-  --color-text-muted: color-mix(
-    in oklch,
-    var(--color-primitives-black) 80%,
-    transparent
-  );
-  --color-border: var(--color-primitives-grey-20);
+  --color-bg: var(--neutral-0);
+  --color-surface: var(--neutral-50);
+  --color-heading: var(--neutral-900);
+  --color-body: var(--neutral-500);
+  --color-text-muted: var(--neutral-400);
+  --color-border: var(--neutral-200);
   /** Inset 1px stroke on project card images: #000 at 5% opacity */
   --color-card-inset-border: color-mix(in srgb, #000000 5%, transparent);
   /** Case study media screenshots — Figma drop shadow (X 2, Y 4, blur 16, #000 4%) */
@@ -80,22 +94,24 @@
   --cursor-ring-fill: color-mix(in srgb, #fdfdfd 5%, transparent);
 
   /**
-   * Fixed navbar bar height. 64px at every breakpoint.
+   * Fixed navbar bar height. 48px at every breakpoint.
    * .site-main padding-top uses the same token so content clearance
    * tracks the bar. The gap under the bar is pageContentTopOffset.
    */
-  --site-header-height: 64px;
+  --site-header-height: 48px;
   /**
-   * Anchor clearance (scroll-margin / index scroll). 96px at every
-   * breakpoint: the 64px bar plus 32px of air under it.
+   * Anchor clearance (scroll-margin / index scroll). 80px at every
+   * breakpoint: the 48px bar plus 32px of air under it.
    */
-  --site-header-scroll-offset: 96px;
+  --site-header-scroll-offset: 80px;
 
   /**
-   * Regular text test weight. Set back to 400 to restore Satoshi Regular.
-   * Case-study artboards do not use this token; they stay at 400.
+   * Regular text weight. Hierarchy comes from size, tracking, and ink,
+   * not heavier cuts. Case-study artboards stay at 400.
    */
   --font-weight-regular: 450;
+  --font-weight-ui: 450;
+  --radius-base: 2px;
 }
 
 @theme {
@@ -107,13 +123,14 @@
 
   /**
    * Vertical rhythm — page chrome only (not framed case-study media).
-   * tight 20 / section 80 / page 128
-   * chapter = page + section (208)
+   * 8px scale: tight 16 / section 96 mobile, 128 desktop / page 128
+   * chapter = page + section
    */
-  --spacing-tight: 20px;
-  --spacing-section: 80px;
+  --spacing-tight: 16px;
+  --spacing-section: 96px;
   --spacing-page: 128px;
   --spacing-chapter: calc(var(--spacing-page) + var(--spacing-section));
+  --radius-base: 2px;
 
   --color-warning-10: oklch(0.991 0.009 55);
   --color-warning-20: oklch(0.983 0.017 55);
@@ -265,13 +282,44 @@ html[data-route-transition] .page-transition-content {
 /* Wordmark stays the authored "DAVID.A" — no uppercase transform. */
 .site-header .site-header__logo {
   letter-spacing: -0.04em;
-  font-weight: 650;
+  font-weight: var(--font-weight-ui);
   text-transform: none;
 }
 
-/* Nav links and the talk CTA: Satoshi Medium, sentence case. */
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-header__wordmark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-header__orb {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.site-header__orb video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Nav links and the talk CTA: 14px, regular weight, sentence case. */
 .site-header .site-header__nav-link {
-  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--font-weight-ui);
   text-transform: none;
 }
 
@@ -384,47 +432,47 @@ html[data-route-transition] .page-transition-content {
   }
 }
 
-/* Typography scale — Figma type table (Satoshi) */
+/* Typography scale — Satoshi Variable, weight 450. Hierarchy from size and tracking. */
 .type-h1 {
-  font-size: 32px;
-  line-height: 36px;
-  letter-spacing: -0.03em;
-  font-weight: 500;
+  font-size: 52px;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-h2 {
-  font-size: 29px;
-  line-height: 36px;
-  letter-spacing: -0.01em;
-  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-h3 {
-  font-size: 26px;
-  line-height: 32px;
-  letter-spacing: -0.01em;
-  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-h4 {
-  font-size: 23px;
-  line-height: 28px;
-  letter-spacing: 0;
-  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-h5 {
   font-size: 20px;
-  line-height: 28px;
-  letter-spacing: 0;
-  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-quote {
   font-size: 20px;
-  line-height: 28px;
-  letter-spacing: 0;
-  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: var(--font-weight-regular);
   font-style: italic;
 }
 
@@ -432,14 +480,14 @@ html[data-route-transition] .page-transition-content {
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 0;
-  font-weight: 500;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-label-caps {
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 0;
-  font-weight: 500;
+  font-weight: var(--font-weight-regular);
   text-transform: uppercase;
 }
 
@@ -456,12 +504,12 @@ html[data-route-transition] .page-transition-content {
   color: var(--color-heading);
 }
 
-/** Body scale, medium — project card titles only */
+/** Body scale — project card titles. Same weight as body; ink does the hierarchy. */
 .type-body-medium {
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 0;
-  font-weight: 500;
+  font-weight: var(--font-weight-regular);
 }
 
 /** Case study section labels (Overview, Challenge, etc.) */
@@ -469,7 +517,7 @@ html[data-route-transition] .page-transition-content {
   font-size: 14px;
   line-height: 16px;
   letter-spacing: 0;
-  font-weight: 500;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-caption {
@@ -502,37 +550,53 @@ html[data-route-transition] .page-transition-content {
   font-weight: 400;
 }
 
-/* Mobile type scale — one step down. Labels, body, caption unchanged. */
+/* Mobile type scale. Labels, body, caption unchanged. */
 @media (max-width: 763px) {
   .type-h1 {
-    font-size: 29px;
-    line-height: 36px;
+    font-size: 34px;
+    line-height: 1.06;
   }
 
   .type-h2 {
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 28px;
+    line-height: 1.08;
   }
 
   .type-h3 {
-    font-size: 23px;
-    line-height: 28px;
+    font-size: 22px;
+    line-height: 1.2;
   }
 
   .type-h4 {
     font-size: 20px;
-    line-height: 28px;
+    line-height: 1.25;
   }
 
   .type-h5,
   .type-quote {
     font-size: 18px;
-    line-height: 24px;
+    line-height: 1.3;
   }
 }
 
+@media (min-width: 764px) {
+  :root {
+    --spacing-section: 128px;
+  }
+}
+
+.media-frame,
+.case-study-placeholder-frame,
+.case-study-placeholder,
+.case-study-strategy-media,
+.case-study-hero-video,
+.about-portrait-reveal {
+  border-radius: var(--radius-base);
+  overflow: hidden;
+}
+
 /**
- * Section-sized break inside a tight stack (20 + 60 = 80).
+ * Section-sized break inside a tight stack.
  * Used when a heading needs section rhythm without leaving the within-section gap.
  */
 @utility mt-section-break {

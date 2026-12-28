@@ -5,7 +5,7 @@ import { about } from "@/lib/about";
 import "./download-cv-button.css";
 
 export const CTA_BUTTON_TYPE =
-  "inline-flex items-center gap-1 rounded-[2px] py-[4px] pl-[12px] pr-[8px] text-[16px] font-medium leading-[1.5] tracking-[-0.015em] transition-colors duration-500";
+  "inline-flex items-center gap-1 rounded-[2px] py-[4px] pl-[12px] pr-[8px] text-[16px] font-[450] leading-[1.5] tracking-[-0.015em] transition-colors duration-500";
 
 export function DownloadCvButton({
   className,

@@ -47,22 +47,67 @@ function LogoCharSlide({ char, delayMs }: LogoCharSlideProps) {
   );
 }
 
+function LoaderOrb() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPlayback = () => {
+      if (motionQuery.matches) {
+        video.pause();
+        video.currentTime = 0;
+        return;
+      }
+      void video.play().catch(() => {
+        /* Autoplay can fail; the poster frame stays visible. */
+      });
+    };
+
+    syncPlayback();
+    motionQuery.addEventListener("change", syncPlayback);
+    return () => motionQuery.removeEventListener("change", syncPlayback);
+  }, []);
+
+  return (
+    <span className="site-header__orb" aria-hidden="true">
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster="/loader/loader-orb-poster.png"
+        preload="auto"
+      >
+        <source src="/loader/loader-orb-120.webm" type="video/webm" />
+        <source src="/loader/loader-orb-120.mp4" type="video/mp4" />
+      </video>
+    </span>
+  );
+}
+
 function NavLogoLink() {
   const chars = [...LOGO_TEXT];
 
   return (
     <TransitionLink
       href="/"
-      className="type-label-caps site-header__logo group inline-flex items-center"
+      className="site-header__brand type-label-caps site-header__logo group"
       aria-label={LOGO_TEXT}
     >
-      {chars.map((char, index) => (
-        <LogoCharSlide
-          key={`${char}-${index}`}
-          char={char}
-          delayMs={index * LOGO_CHAR_STAGGER_MS}
-        />
-      ))}
+      <LoaderOrb />
+      <span className="site-header__wordmark">
+        {chars.map((char, index) => (
+          <LogoCharSlide
+            key={`${char}-${index}`}
+            char={char}
+            delayMs={index * LOGO_CHAR_STAGGER_MS}
+          />
+        ))}
+      </span>
     </TransitionLink>
   );
 }
@@ -101,7 +146,7 @@ function NavLinkLabel({
 
   return (
     <span
-      className={`inline-flex h-[24px] items-center gap-1 ${colorClassName}`}
+      className={`inline-flex h-[20px] items-center gap-1 ${colorClassName}`}
       aria-hidden={duplicate || undefined}
     >
       <span className={underlineClassName}>{label}</span>
@@ -124,13 +169,13 @@ function NavAnimatedLink({
   return (
     <TransitionLink
       href={href}
-      className={`type-body site-header__nav-link group relative h-[24px] overflow-hidden ${className}`}
+      className={`site-header__nav-link group relative h-[20px] overflow-hidden ${className}`}
     >
       <span
         className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} ${
           active
-            ? "-translate-y-[34px]"
-            : "group-hover:-translate-y-[34px] group-focus-visible:-translate-y-[34px]"
+            ? "-translate-y-[30px]"
+            : "group-hover:-translate-y-[30px] group-focus-visible:-translate-y-[30px]"
         }`}
       >
         <NavLinkLabel
@@ -321,7 +366,7 @@ export function SiteHeader() {
           className="site-header__menu border-t border-[var(--color-border)] min-[764px]:hidden"
         >
           <div className="page-shell py-4">
-            <div className="type-body site-header__nav-link flex flex-col gap-4 text-[var(--color-body)]">
+            <div className="site-header__nav-link flex flex-col gap-4 text-[var(--color-body)]">
               {nav.map((item) => (
                 <TransitionLink
                   key={item.label}

@@ -61,7 +61,7 @@ function lineGradient(baseColor: string, easedProgress: number) {
   const lavender = trail + band * 0.6;
   const blue = trail + band * 0.8;
 
-  return `linear-gradient(90deg, ${baseColor} 0%, ${baseColor} ${trail}%, var(--color-iridescent-peach) ${peach}%, var(--color-iridescent-rose) ${rose}%, var(--color-iridescent-lavender) ${lavender}%, var(--color-iridescent-blue) ${blue}%, transparent ${lead}%)`;
+  return `linear-gradient(90deg, ${baseColor} 0%, ${baseColor} ${trail}%, var(--irid-indigo) ${peach}%, var(--irid-orchid) ${rose}%, var(--irid-coral) ${lavender}%, var(--irid-cyan) ${blue}%, transparent ${lead}%)`;
 }
 
 function paintLine(line: HTMLElement, baseColor: string, easedProgress: number) {
@@ -74,12 +74,17 @@ function paintLine(line: HTMLElement, baseColor: string, easedProgress: number) 
   line.style.setProperty("-webkit-text-fill-color", "transparent");
 }
 
-function settleLine(line: HTMLElement) {
+function settleLine(line: HTMLElement, baseColor?: string) {
   line.style.backgroundImage = "none";
   line.style.backgroundRepeat = "";
   line.style.backgroundSize = "";
   line.style.removeProperty("-webkit-background-clip");
   line.style.backgroundClip = "";
+  if (baseColor) {
+    line.style.color = baseColor;
+    line.style.setProperty("-webkit-text-fill-color", baseColor);
+    return;
+  }
   line.style.color = "inherit";
   line.style.setProperty("-webkit-text-fill-color", "currentColor");
 }
@@ -232,12 +237,12 @@ export function IridescentTextReveal({
           paintLine(line, baseColor, easeInOutCubic(clamped));
 
           if (clamped >= 1) {
-            settleLine(line);
+            settleLine(line, baseColor);
           }
         });
 
         if (elapsed >= totalMs) {
-          lines.forEach(settleLine);
+          lines.forEach((line) => settleLine(line, baseColor));
           finished = true;
           completedWidthRef.current = root.getBoundingClientRect().width;
           return;

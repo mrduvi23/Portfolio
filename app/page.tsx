@@ -109,7 +109,7 @@ export default function HomePage() {
       <PageMain className={pageContentTopOffset}>
         <HomeHero />
 
-        <PageGrid className="mt-tight gap-y-10">
+        <PageGrid className="mt-tight gap-y-12">
           {projects.map((p, index) => {
             const colSpan = p.gridSpan === 7 ? span2of2_7of12 : span2of2_5of12;
             const smallCardHitArea =

@@ -53,7 +53,7 @@ import type {
 } from "@/lib/case-studies/types";
 
 const STRATEGY_MEDIA_BORDER =
-  "overflow-hidden border border-[var(--color-card-inset-border)]";
+  "media-frame overflow-hidden border border-[var(--color-card-inset-border)]";
 
 const GRAPHIC_FRAME_CLASS: Record<CaseStudyGraphicId, string> = {
   "mds-ecosystem": `mds-ecosystem-frame case-study-strategy-media ${STRATEGY_MEDIA_BORDER}`,
@@ -804,7 +804,7 @@ function MetaValue({ value }: { value: string }) {
 
 export function CaseStudyView({ study }: { study: CaseStudyContent }) {
   return (
-    <div className="flex flex-col gap-10 min-[764px]:gap-10">
+    <div className="flex flex-col gap-12 min-[764px]:gap-12">
       <PageGrid className="gap-y-4">
         <div className={`${caseStudyContentSpan} flex flex-col gap-4`}>
           <header className="flex flex-col gap-2">
