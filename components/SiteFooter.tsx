@@ -37,9 +37,7 @@ export function SiteFooter() {
 
   return (
     <footer className="page-shell pb-8 pt-0">
-      <div className="w-full border-t border-[var(--color-border)]" aria-hidden />
-
-      <div className="type-body mt-8 flex flex-col gap-1 text-[var(--color-body)] max-[763px]:gap-4 min-[764px]:flex-row min-[764px]:items-start min-[764px]:justify-between">
+      <div className="type-body flex flex-col gap-1 text-[var(--color-body)] max-[763px]:gap-4 min-[764px]:flex-row min-[764px]:items-start min-[764px]:justify-between">
         <div className="order-2 flex flex-col gap-1 min-[764px]:order-1">
           <p>{contact.location}</p>
           <p className="tabular-nums">

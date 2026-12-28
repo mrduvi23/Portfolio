@@ -19,9 +19,9 @@ export function HomeHero() {
       <HomeHeroEntrance anchorRef={anchorRef}>
         <div
           ref={anchorRef}
-          className="col-span-2 flex w-full max-w-[608px] flex-col gap-2 min-[764px]:col-span-6 min-[764px]:max-w-none"
+          className="col-span-2 flex w-full flex-col gap-6 min-[764px]:col-span-6"
         >
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-3">
             <LineMaskReveal
               text={intro.headline}
               className="type-h1 text-[var(--color-heading)]"
@@ -29,7 +29,7 @@ export function HomeHero() {
             <IridescentTextReveal
               text={intro.body}
               delayMs={180}
-              className="type-body max-w-[568px] text-[var(--color-body)]"
+              className="type-body text-[var(--color-body)]"
             />
           </div>
 

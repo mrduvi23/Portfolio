@@ -53,7 +53,7 @@ import type {
 } from "@/lib/case-studies/types";
 
 const STRATEGY_MEDIA_BORDER =
-  "media-frame overflow-hidden border border-[var(--color-card-inset-border)]";
+  "media-frame overflow-hidden";
 
 const GRAPHIC_FRAME_CLASS: Record<CaseStudyGraphicId, string> = {
   "mds-ecosystem": `mds-ecosystem-frame case-study-strategy-media ${STRATEGY_MEDIA_BORDER}`,
@@ -609,10 +609,6 @@ function CaseStudyNumberedStep({
         <span className="type-h5 shrink-0 text-[var(--color-primitives-grey-60)]">
           {number}
         </span>
-        <div
-          className="h-px min-w-0 flex-1 bg-[var(--color-border)]"
-          aria-hidden
-        />
       </div>
       <p className="case-study-prose type-body text-pretty">{text}</p>
     </div>
@@ -691,7 +687,7 @@ function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
       return <CaseStudyImpactQuotes items={block.items} />;
     case "divider":
       return (
-        <hr className="border-0 border-t border-[var(--color-border)]" />
+        <div className="h-8" aria-hidden />
       );
     default:
       return null;
@@ -808,10 +804,7 @@ export function CaseStudyView({ study }: { study: CaseStudyContent }) {
       <PageGrid className="gap-y-4">
         <div className={`${caseStudyContentSpan} flex flex-col gap-4`}>
           <header className="flex flex-col gap-2">
-            <p className="type-label-caps text-[var(--color-body)]">
-              {study.index}
-            </p>
-            <h1 className="type-h1 text-balance text-[var(--color-heading)]">
+            <h1 className="type-h1 text-[var(--color-heading)]">
               {study.title}
             </h1>
           </header>
@@ -845,9 +838,7 @@ export function CaseStudyView({ study }: { study: CaseStudyContent }) {
       </PageGrid>
 
       <PageGrid>
-        <hr
-          className={`${caseStudyContentSpan} border-0 border-t border-[var(--color-border)]`}
-        />
+        <div className={`${caseStudyContentSpan} h-8`} aria-hidden />
       </PageGrid>
 
       <PageGrid>

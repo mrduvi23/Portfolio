@@ -21,7 +21,6 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 1px solid var(--color-card-inset-border);
   background: var(--color-primitives-grey-10);
   box-sizing: border-box;
   aspect-ratio: 923 / 378;

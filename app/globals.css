@@ -493,7 +493,7 @@ html[data-route-transition] .page-transition-content {
   line-height: 1.3;
   letter-spacing: 0.03em;
   font-weight: 400;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .type-body {
@@ -524,7 +524,7 @@ html[data-route-transition] .page-transition-content {
   line-height: 1.3;
   letter-spacing: 0.03em;
   font-weight: 400;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .type-caption {

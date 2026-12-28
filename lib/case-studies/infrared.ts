@@ -9,7 +9,7 @@ export const infraredCaseStudy: CaseStudyContent = {
   heroImageAlt: "CBRE Zone intranet redesign",
   meta: [
     { label: "Role", value: "Product Designer" },
-    { label: "Duration", value: "Jun · Oct 2022" },
+    { label: "Duration", value: "Jun to Oct 2022" },
     {
       label: "Team",
       value:
@@ -83,15 +83,15 @@ export const infraredCaseStudy: CaseStudyContent = {
           type: "numberedSteps",
           steps: [
             {
-              number: "01",
+              number: "1",
               text: "One advantage we had from the start was that Zone already had a defined set of functionalities. The challenge wasn't building something from scratch but understanding what was failing, what was working, and avoiding repeating past mistakes.",
             },
             {
-              number: "02",
+              number: "2",
               text: "We approached this using a Design Thinking methodology. I started by auditing the current portal to identify pain points and map out which flows were causing the most friction.",
             },
             {
-              number: "03",
+              number: "3",
               text: "Since this was an internal tool, we also had direct and easy access to users, which made the research phase much more straightforward than usual.",
             },
           ],

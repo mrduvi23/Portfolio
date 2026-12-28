@@ -34,16 +34,12 @@ function IndexEntry({
   variant,
   isActive,
   showLabel,
-  isHovered,
-  onHover,
   onSelect,
 }: {
   item: CaseStudyNavItem;
   variant: "main" | "sub";
   isActive: boolean;
   showLabel: boolean;
-  isHovered: boolean;
-  onHover: (id: string | null) => void;
   onSelect: (id: string) => void;
 }) {
   return (
@@ -51,10 +47,6 @@ function IndexEntry({
       type="button"
       className="case-study-index__entry"
       onClick={() => onSelect(item.id)}
-      onMouseEnter={() => onHover(item.id)}
-      onMouseLeave={() => onHover(null)}
-      onFocus={() => onHover(item.id)}
-      onBlur={() => onHover(null)}
       aria-current={isActive ? "true" : undefined}
     >
       <span
@@ -79,11 +71,6 @@ function IndexEntry({
           .join(" ")}
       >
         {item.label}
-        {isHovered ? (
-          <span className="case-study-index__marker" aria-hidden>
-            ·
-          </span>
-        ) : null}
       </span>
     </button>
   );
@@ -91,7 +78,6 @@ function IndexEntry({
 
 export function CaseStudyIndex({ nav }: { nav: CaseStudyNavItem[] }) {
   const [mounted, setMounted] = useState(false);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [mountedParentId, setMountedParentId] = useState<string | null>(null);
   const [openParentId, setOpenParentId] = useState<string | null>(null);
   const [anchorTop, setAnchorTop] = useState<number | null>(null);
@@ -194,7 +180,6 @@ export function CaseStudyIndex({ nav }: { nav: CaseStudyNavItem[] }) {
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => {
           setHovering(false);
-          setHoveredId(null);
         }}
       >
         {nav.map((item, navIndex) => {
@@ -225,8 +210,6 @@ export function CaseStudyIndex({ nav }: { nav: CaseStudyNavItem[] }) {
                 variant="main"
                 isActive={isActive}
                 showLabel={showAllLabels || isActive || isParentOfActive}
-                isHovered={hoveredId === item.id}
-                onHover={setHoveredId}
                 onSelect={scrollToId}
               />
               {hasChildren && isGroupMounted ? (
@@ -257,8 +240,6 @@ export function CaseStudyIndex({ nav }: { nav: CaseStudyNavItem[] }) {
                           showLabel={
                             showAllLabels || activeId === child.id
                           }
-                          isHovered={hoveredId === child.id}
-                          onHover={setHoveredId}
                           onSelect={scrollToId}
                         />
                       </div>
