@@ -141,6 +141,21 @@ body {
   font-weight: var(--font-weight-regular);
 }
 
+/*
+ * One keyboard ring for the whole site. :focus-visible stays off for
+ * pointer clicks. Border radius stays whatever the control already has.
+ */
+:where(a, button, input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--focus-ring-color, var(--color-heading));
+  outline-offset: 4px;
+}
+
+.about-inspiration,
+.case-study-hero-video__control,
+.case-study-zone-video__control {
+  --focus-ring-color: var(--color-primitives-white);
+}
+
 /* Custom cursor (see CustomCursor.tsx) — desktop fine pointer only */
 html.has-custom-cursor,
 html.has-custom-cursor * {

@@ -18,7 +18,7 @@ export function AboutView() {
         <AboutEmploymentHistory />
       </div>
 
-      <section className="relative left-1/2 flex w-screen max-w-[100vw] -translate-x-1/2 flex-col bg-[oklch(0.252_0_0)] pt-page pb-page">
+      <section className="about-inspiration relative left-1/2 flex w-screen max-w-[100vw] -translate-x-1/2 flex-col bg-[oklch(0.252_0_0)] pt-page pb-page">
         <div className="mx-auto flex w-full max-w-[var(--page-max)] flex-col gap-page px-[var(--page-pad-x-sm)] min-[764px]:px-[var(--page-pad-x)]">
           <PageGrid>
             <InspirationQuote>{about.inspiration.quote}</InspirationQuote>

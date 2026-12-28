@@ -101,11 +101,6 @@
   transform: scale(0.96);
 }
 
-.case-study-zone-video__control:focus-visible {
-  outline: 2px solid var(--color-primitives-white);
-  outline-offset: 2px;
-}
-
 .case-study-zone-video-pair {
   display: grid;
   grid-template-columns: 1fr;
