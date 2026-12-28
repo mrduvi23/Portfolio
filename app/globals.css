@@ -503,11 +503,11 @@ html[data-route-transition] .page-transition-content {
   object-fit: cover;
 }
 
-/* Nav links and the talk CTA: 16px / 550, sentence case. */
+/* Nav links and the talk CTA: same 14px / 550 metrics as the CTA labels. */
 .site-header .site-header__nav-link {
-  font-size: 1rem;
-  line-height: 1.5rem;
-  letter-spacing: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: -0.015em;
   font-weight: var(--font-weight-ui);
   text-transform: none;
 }

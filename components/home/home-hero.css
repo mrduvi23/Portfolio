@@ -79,7 +79,7 @@
   width: fit-content;
   max-width: 100%;
   align-items: stretch;
-  gap: 16px;
+  gap: 8px;
 }
 
 .home-hero-actions > a {
