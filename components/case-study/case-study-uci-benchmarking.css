@@ -12,6 +12,7 @@
   gap: var(--uci-benchmark-gap);
   width: 100%;
   padding: 32px 24px;
+  border: 1px solid var(--color-card-inset-border);
   background: var(--color-primitives-grey-10);
   box-sizing: border-box;
 }

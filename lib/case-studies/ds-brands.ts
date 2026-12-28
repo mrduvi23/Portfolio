@@ -9,7 +9,7 @@ export const dsBrandsCaseStudy: CaseStudyContent = {
   heroImageAlt: "",
   meta: [
     { label: "Role", value: "Product Designer" },
-    { label: "Duration", value: "May to Aug 2025" },
+    { label: "Duration", value: "May · Aug 2025" },
     {
       label: "Team",
       value:

@@ -10,6 +10,7 @@
   position: relative;
   width: 100%;
   overflow: hidden;
+  border: 1px solid var(--color-card-inset-border);
   background: var(--color-primitives-grey-10);
   height: min(
     var(--uci-metrics-frame-h),

@@ -155,6 +155,13 @@
   color: var(--color-heading);
 }
 
+.case-study-index__marker {
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .case-study-index__children,
   .case-study-index__sub-item,

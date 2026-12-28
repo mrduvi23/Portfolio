@@ -5,6 +5,7 @@
   width: 100%;
   min-height: 200px;
   overflow: hidden;
+  border: 1px solid var(--color-card-inset-border);
   background: var(--color-primitives-grey-10);
 }
 

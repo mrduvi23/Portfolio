@@ -47,10 +47,11 @@ function CaseStudyPlaceholder({
         <TransitionLink href="/" className="underline underline-offset-4">
           Work
         </TransitionLink>
-        <span className="text-[var(--color-body)]"> {title}</span>
+        <span aria-hidden> · </span>
+        <span className="text-[var(--color-body)]">{title}</span>
       </p>
       <h1
-        className={`${span2of2_12of12} type-h1 text-[var(--color-heading)]`}
+        className={`${span2of2_12of12} type-h1 text-balance text-[var(--color-heading)]`}
       >
         {title}
       </h1>

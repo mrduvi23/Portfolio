@@ -3,6 +3,7 @@
   width: 100%;
   aspect-ratio: 922 / 498;
   overflow: hidden;
+  border: 1px solid var(--color-card-inset-border);
   background: var(--color-primitives-grey-10);
 }
 
