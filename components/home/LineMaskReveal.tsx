@@ -191,7 +191,7 @@ export function LineMaskReveal({
           text
         ) : (
           <>
-            {words.slice(0, breakAfterWord + 1).join(" ")}
+            {words.slice(0, breakAfterWord + 1).join(" ")}{" "}
             <br className={breakClassName} />
             {words.slice(breakAfterWord + 1).join(" ")}
           </>

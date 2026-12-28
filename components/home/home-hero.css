@@ -61,6 +61,17 @@
   display: block;
 }
 
+/* Below 380px the forced break leaves a one-word last line. Let the H1 balance instead. */
+@media (max-width: 379px) {
+  .home-hero-h1 {
+    text-wrap: balance;
+  }
+
+  .home-hero-h1-break {
+    display: none;
+  }
+}
+
 .home-hero-actions {
   display: inline-grid;
   grid-auto-flow: column;
