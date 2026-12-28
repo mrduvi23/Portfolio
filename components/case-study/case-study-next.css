@@ -21,6 +21,9 @@
   z-index: 1;
   overflow: hidden;
   mix-blend-mode: lighten;
+  /* Idle and settled titles use the native heading paint. A scaled-down
+     blend layer can otherwise leave chromatic fringes on the letters. */
+  visibility: hidden;
 }
 
 .case-study-next__blob {
@@ -73,6 +76,13 @@
   --blob-rotate: -10deg;
 }
 
+.case-study-next__blob--solid {
+  background-color: var(--color-heading);
+  --blob-rotate: 8deg;
+  -webkit-mask-image: url("/cta/wave-solid.png");
+  mask-image: url("/cta/wave-solid.png");
+}
+
 .case-study-next__link.is-next-fill-active .case-study-next__blob {
   will-change: transform;
   transform: translate3d(-50%, -50%, 0) scale(1) rotate(var(--blob-rotate, 12deg));
@@ -92,6 +102,24 @@
 
 .case-study-next__link.is-next-fill-active .case-study-next__blob--peach {
   transition-delay: 0.075s;
+}
+
+.case-study-next__link.is-next-fill-active .case-study-next__blob--solid {
+  transition-delay: 0.1s;
+}
+
+.case-study-next__link.is-next-fill-settled .case-study-next__blob--solid {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.case-study-next__link.is-next-fill-active .case-study-next__fill,
+.case-study-next__link.is-next-fill-leaving .case-study-next__fill {
+  visibility: visible;
+}
+
+.case-study-next__link.is-next-fill-settled .case-study-next__fill {
+  visibility: hidden;
 }
 
 @media (hover: none), (prefers-reduced-motion: reduce) {

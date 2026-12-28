@@ -12,6 +12,10 @@ import "@/components/case-study/case-study-next.css";
 
 const TALK_HREF = "mailto:davidarrebacorral@gmail.com";
 const FILL_ACTIVE_CLASS = "is-next-fill-active";
+const FILL_SETTLED_CLASS = "is-next-fill-settled";
+const FILL_LEAVING_CLASS = "is-next-fill-leaving";
+const FILL_SETTLE_MS = 720;
+const FILL_LEAVE_MS = 720;
 
 function canUseDirectionalFill() {
   return (
@@ -49,15 +53,40 @@ export function CaseStudyNextProject({ slug }: { slug: string }) {
 
     const hoverMq = window.matchMedia("(hover: hover)");
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let settleTimer = 0;
+    let leaveTimer = 0;
+
+    const clearSettle = () => {
+      window.clearTimeout(settleTimer);
+      link.classList.remove(FILL_SETTLED_CLASS);
+    };
+
+    const clearLeave = () => {
+      window.clearTimeout(leaveTimer);
+      link.classList.remove(FILL_LEAVING_CLASS);
+    };
 
     const activateFromPoint = (clientX: number, clientY: number) => {
+      clearLeave();
+      clearSettle();
       setFillMetrics(wrap, clientX, clientY);
       link.classList.add(FILL_ACTIVE_CLASS);
+      settleTimer = window.setTimeout(() => {
+        if (link.classList.contains(FILL_ACTIVE_CLASS)) {
+          link.classList.add(FILL_SETTLED_CLASS);
+        }
+      }, FILL_SETTLE_MS);
     };
 
     const deactivateFromPoint = (clientX: number, clientY: number) => {
+      clearSettle();
+      window.clearTimeout(leaveTimer);
       setFillMetrics(wrap, clientX, clientY);
+      link.classList.add(FILL_LEAVING_CLASS);
       link.classList.remove(FILL_ACTIVE_CLASS);
+      leaveTimer = window.setTimeout(() => {
+        link.classList.remove(FILL_LEAVING_CLASS);
+      }, FILL_LEAVE_MS);
     };
 
     const onEnter = (event: PointerEvent) => {
@@ -87,6 +116,8 @@ export function CaseStudyNextProject({ slug }: { slug: string }) {
       link.removeEventListener("pointerleave", onLeave);
       link.removeEventListener("focus", onFocus);
       link.removeEventListener("blur", onBlur);
+      clearSettle();
+      clearLeave();
       link.classList.remove(FILL_ACTIVE_CLASS);
 
       if (!canUseDirectionalFill()) return;
@@ -108,6 +139,8 @@ export function CaseStudyNextProject({ slug }: { slug: string }) {
       link.removeEventListener("pointerleave", onLeave);
       link.removeEventListener("focus", onFocus);
       link.removeEventListener("blur", onBlur);
+      clearSettle();
+      clearLeave();
       link.classList.remove(FILL_ACTIVE_CLASS);
     };
   }, [next?.slug]);
@@ -137,6 +170,7 @@ export function CaseStudyNextProject({ slug }: { slug: string }) {
                 <span className="case-study-next__blob case-study-next__blob--lavender" />
                 <span className="case-study-next__blob case-study-next__blob--rose" />
                 <span className="case-study-next__blob case-study-next__blob--peach" />
+                <span className="case-study-next__blob case-study-next__blob--solid" />
               </span>
             </span>
             <p className="type-body">{next.meta}</p>
