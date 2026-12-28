@@ -58,14 +58,7 @@
 }
 
 .home-hero-h1-break {
-  display: none;
-}
-
-/* Natural wrap leaves "with AI" alone from this width up. Below it the wrap is already fine. */
-@media (min-width: 1360px) {
-  .home-hero-h1-break {
-    display: block;
-  }
+  display: block;
 }
 
 .home-hero-actions {
