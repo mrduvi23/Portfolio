@@ -105,7 +105,7 @@ function ProjectCard(project: Project) {
 export default function HomePage() {
   return (
     <>
-      <PageMain className="pt-20 min-[764px]:pt-24">
+      <PageMain className="pt-32 min-[1025px]:pt-48">
         <HomeHero />
 
         <PageGrid className="mt-8 gap-y-12">
