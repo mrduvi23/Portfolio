@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { CtaHoverButton } from "@/components/CtaHoverFill";
 import { LoaderIcon } from "@/components/icons/LoaderIcon";
 import { TickIcon } from "@/components/icons/TickIcon";
 import { WarningIcon } from "@/components/icons/WarningIcon";
@@ -205,8 +206,10 @@ export function ContactForm() {
           onChange={(value) => updateField(field.id, value)}
         />
       ))}
-      <button
+      <CtaHoverButton
         type="submit"
+        variant="primary"
+        fillEnabled={status === "idle"}
         disabled={status === "sending"}
         className={[
           "contact-submit type-label",
@@ -232,7 +235,7 @@ export function ContactForm() {
         ) : (
           "Send message"
         )}
-      </button>
+      </CtaHoverButton>
     </form>
   );
 }
