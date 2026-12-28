@@ -46,7 +46,7 @@ export function HomeHeroActions() {
         data-rise={rise}
         style={{ ["--hero-rise-delay" as string]: "320ms" }}
       >
-        Let&apos;s talk
+        Send me a message
         <ArrowDiagonalIcon className="shrink-0" />
       </CtaHoverAnchor>
       <DownloadCvButton

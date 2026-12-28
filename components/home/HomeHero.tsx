@@ -24,12 +24,14 @@ export function HomeHero() {
           <div className="flex flex-col gap-8">
             <LineMaskReveal
               text={intro.headline}
-              className="type-h1 text-[var(--color-heading)]"
+              className="home-hero-h1 type-h1 text-[var(--color-heading)]"
+              breakAfterWord={5}
+              breakClassName="home-hero-h1-break"
             />
             <IridescentTextReveal
               text={intro.body}
               delayMs={180}
-              className="type-body max-w-[568px] text-[var(--color-body)]"
+              className="type-label max-w-[568px] text-[var(--color-body)]"
             />
           </div>
 

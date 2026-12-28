@@ -18,6 +18,9 @@ type LineMaskRevealProps = {
   text: string;
   className?: string;
   as?: "h1" | "h2";
+  /** Insert a line break after this word index. Visibility is controlled by `breakClassName`. */
+  breakAfterWord?: number;
+  breakClassName?: string;
 };
 
 function splitWords(text: string) {
@@ -47,6 +50,8 @@ export function LineMaskReveal({
   text,
   className,
   as = "h1",
+  breakAfterWord,
+  breakClassName,
 }: LineMaskRevealProps) {
   const Tag = as;
   const rootRef = useRef<HTMLHeadingElement>(null);
@@ -182,7 +187,15 @@ export function LineMaskReveal({
       aria-label={showPlain ? undefined : text}
     >
       {showPlain ? (
-        text
+        breakAfterWord == null ? (
+          text
+        ) : (
+          <>
+            {words.slice(0, breakAfterWord + 1).join(" ")}
+            <br className={breakClassName} />
+            {words.slice(breakAfterWord + 1).join(" ")}
+          </>
+        )
       ) : (
         <>
           <span className="line-mask-reveal__sr">{text}</span>
@@ -203,12 +216,13 @@ export function LineMaskReveal({
                   </span>
                 ))
               : words.map((word, index) => (
-                  <span
-                    key={`${word}-${index}`}
-                    className="line-mask-reveal__word"
-                    data-word=""
-                  >
-                    {index < words.length - 1 ? `${word} ` : word}
+                  <span key={`${word}-${index}`}>
+                    <span className="line-mask-reveal__word" data-word="">
+                      {index < words.length - 1 ? `${word} ` : word}
+                    </span>
+                    {breakAfterWord === index ? (
+                      <br className={breakClassName} />
+                    ) : null}
                   </span>
                 ))}
           </span>

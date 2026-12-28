@@ -32,7 +32,7 @@ export function HomeBrandLabel() {
 
   return (
     <p
-      className="type-section-label hero-rise shrink-0 text-[var(--color-body)]"
+      className="type-label hero-rise shrink-0 text-[var(--color-body)]"
       data-rise={phase === "ssr" ? undefined : phase}
       style={{ ["--hero-rise-delay" as string]: "400ms" }}
     >

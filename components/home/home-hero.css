@@ -52,6 +52,22 @@
   }
 }
 
+/* Line masks pull the heading box up by 0.2em. Cancel that so the subtitle gap measures 32px. */
+.home-hero-h1.line-mask-reveal:has(.line-mask) {
+  margin-bottom: 0;
+}
+
+.home-hero-h1-break {
+  display: none;
+}
+
+/* Natural wrap leaves "with AI" alone from this width up. Below it the wrap is already fine. */
+@media (min-width: 1360px) {
+  .home-hero-h1-break {
+    display: block;
+  }
+}
+
 .home-hero-actions {
   display: inline-grid;
   grid-auto-flow: column;

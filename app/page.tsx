@@ -108,7 +108,7 @@ export default function HomePage() {
       <PageMain className="pt-20 min-[764px]:pt-24">
         <HomeHero />
 
-        <PageGrid className="mt-8 gap-y-12 min-[764px]:mt-12">
+        <PageGrid className="mt-8 gap-y-12">
           {projects.map((p, index) => (
             <HomeCardReveal
               key={p.id}

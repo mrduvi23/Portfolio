@@ -85,6 +85,11 @@
   --color-text-muted: var(--neutral-400);
   --color-border: oklch(0.945 0.002 265);
   --color-nav-border: var(--neutral-100);
+  /**
+   * Navbar tint. Jaeyi's glass reads only slightly darker than its page,
+   * so this uses the first neutral step below --neutral-0.
+   */
+  --color-nav-bg: var(--neutral-50);
   /** Inset 1px stroke on project card images: #000 at 5% opacity */
   --color-card-inset-border: color-mix(in srgb, #000000 5%, transparent);
   /** Case study media screenshots — Figma drop shadow (X 2, Y 4, blur 16, #000 4%) */
@@ -294,7 +299,9 @@ html body .white-label-frame,
 html body .base-ds-frame,
 html body .compo-only-frame,
 html body .case-study-media-frame {
-  border-color: transparent;
+  /* The 1px border stays in the cascade from older rules, but a transparent
+     border still paints a 1px band beside the inset ::after stroke. */
+  border-width: 0;
 }
 
 .inspiration-gallery-card::after,
@@ -430,7 +437,7 @@ html[data-route-transition] .page-transition-content {
 .site-header__surface {
   background-color: color-mix(
     in oklch,
-    var(--color-primitives-white) 76%,
+    var(--color-nav-bg) 76%,
     transparent
   );
   -webkit-backdrop-filter: blur(16px);
