@@ -61,7 +61,7 @@ function lineGradient(baseColor: string, easedProgress: number) {
   const lavender = trail + band * 0.6;
   const blue = trail + band * 0.8;
 
-  return `linear-gradient(90deg, ${baseColor} 0%, ${baseColor} ${trail}%, var(--color-iridescent-peach) ${peach}%, var(--color-iridescent-rose) ${rose}%, var(--color-iridescent-lavender) ${lavender}%, var(--color-iridescent-blue) ${blue}%, transparent ${lead}%)`;
+  return `linear-gradient(90deg, ${baseColor} 0%, ${baseColor} ${trail}%, var(--irid-indigo) ${peach}%, var(--irid-orchid) ${rose}%, var(--irid-coral) ${lavender}%, var(--irid-cyan) ${blue}%, transparent ${lead}%)`;
 }
 
 function paintLine(line: HTMLElement, baseColor: string, easedProgress: number) {

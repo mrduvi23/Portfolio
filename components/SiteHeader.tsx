@@ -18,7 +18,7 @@ const talk = {
   href: "mailto:davidarrebacorral@gmail.com",
 } as const;
 
-const LOGO_TEXT = "DAVID.A";
+const LOGO_TEXT = "David A.";
 
 const NAV_LINK_MOTION =
   "transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)]";
@@ -32,17 +32,61 @@ type LogoCharSlideProps = {
 };
 
 function LogoCharSlide({ char, delayMs }: LogoCharSlideProps) {
+  const glyph = char === " " ? "\u00A0" : char;
+
   return (
-    <span className="inline-block h-[24px] overflow-hidden align-top">
+    <span className="inline-block h-[20px] overflow-x-visible overflow-y-clip align-top">
       <span
-        className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} group-hover:-translate-y-[34px] group-focus-visible:-translate-y-[34px]`}
+        className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} group-hover:-translate-y-[30px] group-focus-visible:-translate-y-[30px]`}
         style={{ transitionDelay: `${delayMs}ms` }}
       >
-        <span className="text-[var(--color-heading)]">{char}</span>
+        <span className="text-[var(--color-heading)]">{glyph}</span>
         <span className="text-[var(--color-heading)]" aria-hidden="true">
-          {char}
+          {glyph}
         </span>
       </span>
+    </span>
+  );
+}
+
+function LoaderOrb() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPlayback = () => {
+      if (motionQuery.matches) {
+        video.pause();
+        video.currentTime = 0;
+        return;
+      }
+      void video.play().catch(() => {
+        /* Autoplay can fail; the poster frame stays visible. */
+      });
+    };
+
+    syncPlayback();
+    motionQuery.addEventListener("change", syncPlayback);
+    return () => motionQuery.removeEventListener("change", syncPlayback);
+  }, []);
+
+  return (
+    <span className="site-header__orb" aria-hidden="true">
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster="/loader/loader-orb-poster.png"
+        preload="auto"
+      >
+        <source src="/loader/loader-orb-120.webm" type="video/webm" />
+        <source src="/loader/loader-orb-120.mp4" type="video/mp4" />
+      </video>
     </span>
   );
 }
@@ -53,16 +97,19 @@ function NavLogoLink() {
   return (
     <TransitionLink
       href="/"
-      className="type-label-caps site-header__logo site-hit-link group relative inline-flex items-center"
-      aria-label={LOGO_TEXT}
+      className="site-header__brand site-header__logo site-hit-link group relative inline-flex items-center"
+      aria-label="David A."
     >
-      {chars.map((char, index) => (
-        <LogoCharSlide
-          key={`${char}-${index}`}
-          char={char}
-          delayMs={index * LOGO_CHAR_STAGGER_MS}
-        />
-      ))}
+      <LoaderOrb />
+      <span className="site-header__wordmark">
+        {chars.map((char, index) => (
+          <LogoCharSlide
+            key={`${char}-${index}`}
+            char={char}
+            delayMs={index * LOGO_CHAR_STAGGER_MS}
+          />
+        ))}
+      </span>
     </TransitionLink>
   );
 }
@@ -274,7 +321,7 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="site-header site-header__surface border-b border-[var(--color-border)]"
+      className="site-header site-header__surface border-b border-[var(--color-nav-border)]"
       data-scroll-state={scrollVisible ? "visible" : "hidden"}
     >
       <div className="site-header__bar page-shell flex shrink-0 items-center justify-between">
@@ -320,7 +367,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="site-header__menu border-t border-[var(--color-border)] min-[764px]:hidden"
+          className="site-header__menu border-t border-[var(--color-nav-border)] min-[764px]:hidden"
         >
           <div className="page-shell py-4">
             <div className="type-body site-header__nav-link flex flex-col gap-4 text-[var(--color-body)]">

@@ -8,7 +8,7 @@ import { SessionLoader } from "@/components/SessionLoader";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/content";
-import { satoshi } from "@/lib/fonts";
+import { plusJakartaSans } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${satoshi.variable} antialiased`}>
+    <html lang="en" className={`${plusJakartaSans.variable} antialiased`}>
       <head>
         <LoaderGateScript />
         <MediaLoaderBoot />
