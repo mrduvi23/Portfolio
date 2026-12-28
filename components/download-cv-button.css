@@ -1,7 +1,7 @@
 .download-cv-button {
   background-color: transparent;
   border: 1px solid var(--color-primitives-grey-50);
-  color: var(--color-primitives-black);
+  color: var(--color-heading);
 }
 
 .download-cv-button:hover,

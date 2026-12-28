@@ -26,14 +26,14 @@ export function CaseStudyExternalLink({
             {label}
           </span>
           <span
-            className="text-[var(--color-primitives-grey-90)] underline decoration-1 underline-offset-4"
+            className="text-[var(--color-body)] underline decoration-1 underline-offset-4"
             aria-hidden="true"
           >
             {label}
           </span>
         </span>
       </span>
-      <ExternalLinkIcon className="about-download-cv__icon shrink-0 text-[var(--color-heading)] transition-colors duration-200 group-hover:text-[var(--color-primitives-grey-90)] group-focus-visible:text-[var(--color-primitives-grey-90)]" />
+      <ExternalLinkIcon className="about-download-cv__icon shrink-0 text-[var(--color-heading)] transition-colors duration-200 group-hover:text-[var(--color-body)] group-focus-visible:text-[var(--color-body)]" />
     </a>
   );
 }

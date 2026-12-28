@@ -62,8 +62,8 @@
 
   /* Semantic tokens (UI) */
   --color-bg: var(--color-primitives-white);
-  --color-heading: var(--color-primitives-black);
-  --color-body: var(--color-primitives-grey-90);
+  --color-heading: var(--color-primitives-black-dark);
+  --color-body: var(--color-primitives-grey-100);
   --color-text-muted: color-mix(
     in oklch,
     var(--color-primitives-black) 80%,

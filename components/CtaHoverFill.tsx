@@ -4,7 +4,9 @@ import {
   useEffect,
   useRef,
   type AnchorHTMLAttributes,
+  type ButtonHTMLAttributes,
   type ReactNode,
+  type RefObject,
 } from "react";
 import "./cta-hover-fill.css";
 
@@ -29,27 +31,19 @@ function setFillOrigin(el: HTMLElement, clientX: number, clientY: number) {
   el.style.setProperty("--fy", `${y}%`);
 }
 
-type CtaHoverAnchorProps = {
-  href: string;
-  variant: "primary" | "secondary";
-  className?: string;
-  download?: string;
-  children: ReactNode;
-} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "download" | "children">;
-
-export function CtaHoverAnchor({
-  href,
-  variant,
-  className = "",
-  download,
-  children,
-  ...rest
-}: CtaHoverAnchorProps) {
-  const ref = useRef<HTMLAnchorElement>(null);
-
+function useCtaDirectionalFill(
+  ref: RefObject<HTMLElement | null>,
+  enabled = true,
+) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    if (!enabled) {
+      el.classList.remove(FILL_ACTIVE_CLASS, FILL_SETTLED_CLASS);
+      el.removeAttribute("data-cta-fill");
+      return;
+    }
 
     const hoverMq = window.matchMedia("(hover: hover)");
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -107,7 +101,39 @@ export function CtaHoverAnchor({
       clearSettle();
       el.classList.remove(FILL_ACTIVE_CLASS);
     };
-  }, []);
+  }, [ref, enabled]);
+}
+
+function CtaHoverLayers() {
+  return (
+    <span className="cta-hover-fill__layers" aria-hidden>
+      <span className="cta-hover-fill__blob cta-hover-fill__blob--blue" />
+      <span className="cta-hover-fill__blob cta-hover-fill__blob--lavender" />
+      <span className="cta-hover-fill__blob cta-hover-fill__blob--rose" />
+      <span className="cta-hover-fill__blob cta-hover-fill__blob--peach" />
+      <span className="cta-hover-fill__blob cta-hover-fill__blob--solid" />
+    </span>
+  );
+}
+
+type CtaHoverAnchorProps = {
+  href: string;
+  variant: "primary" | "secondary";
+  className?: string;
+  download?: string;
+  children: ReactNode;
+} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "download" | "children">;
+
+export function CtaHoverAnchor({
+  href,
+  variant,
+  className = "",
+  download,
+  children,
+  ...rest
+}: CtaHoverAnchorProps) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  useCtaDirectionalFill(ref);
 
   return (
     <a
@@ -117,14 +143,42 @@ export function CtaHoverAnchor({
       download={download}
       className={`cta-hover-fill cta-hover-fill--${variant} ${className}`.trim()}
     >
-      <span className="cta-hover-fill__layers" aria-hidden>
-        <span className="cta-hover-fill__blob cta-hover-fill__blob--blue" />
-        <span className="cta-hover-fill__blob cta-hover-fill__blob--lavender" />
-        <span className="cta-hover-fill__blob cta-hover-fill__blob--rose" />
-        <span className="cta-hover-fill__blob cta-hover-fill__blob--peach" />
-        <span className="cta-hover-fill__blob cta-hover-fill__blob--solid" />
-      </span>
+      <CtaHoverLayers />
       <span className="cta-hover-fill__label">{children}</span>
     </a>
+  );
+}
+
+type CtaHoverButtonProps = {
+  variant: "primary" | "secondary";
+  className?: string;
+  /** Turns the directional wave off for states that should stay a flat fill. */
+  fillEnabled?: boolean;
+  children: ReactNode;
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">;
+
+export function CtaHoverButton({
+  variant,
+  className = "",
+  fillEnabled = true,
+  disabled,
+  type = "button",
+  children,
+  ...rest
+}: CtaHoverButtonProps) {
+  const ref = useRef<HTMLButtonElement>(null);
+  useCtaDirectionalFill(ref, fillEnabled && !disabled);
+
+  return (
+    <button
+      {...rest}
+      ref={ref}
+      type={type}
+      disabled={disabled}
+      className={`cta-hover-fill cta-hover-fill--${variant} ${className}`.trim()}
+    >
+      <CtaHoverLayers />
+      <span className="cta-hover-fill__label">{children}</span>
+    </button>
   );
 }
