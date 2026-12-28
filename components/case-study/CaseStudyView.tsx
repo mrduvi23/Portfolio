@@ -450,7 +450,7 @@ function CaseStudyParagraph({
       {paragraphs.map((paragraph, index) => {
         const isLast = index === paragraphs.length - 1;
         return (
-          <p key={paragraph} className="type-body text-pretty">
+          <p key={paragraph} className="case-study-prose type-body text-pretty">
             {paragraph}
             {isLast && desktopSuffix ? (
               <span className="max-[763px]:hidden">{desktopSuffix}</span>
@@ -586,7 +586,7 @@ function CaseStudyFeatureGrid({
 
 function CaseStudyList({ items }: { items: string[] }) {
   return (
-    <ul className="type-body list-disc space-y-0 pl-6 text-[var(--color-body)]">
+    <ul className="case-study-prose type-body list-disc space-y-0 pl-6 text-[var(--color-body)]">
       {items.map((item) => (
         <li key={item} className="text-pretty">
           {item}
@@ -614,7 +614,7 @@ function CaseStudyNumberedStep({
           aria-hidden
         />
       </div>
-      <p className="type-body text-pretty">{text}</p>
+      <p className="case-study-prose type-body text-pretty">{text}</p>
     </div>
   );
 }
