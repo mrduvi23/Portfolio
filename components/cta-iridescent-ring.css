@@ -1,0 +1,61 @@
+/* Additional hover ring for CtaHoverFill buttons. Does not change fill or layout. */
+@property --cta-ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.cta-hover-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--cta-ring-angle),
+    var(--irid-cyan),
+    var(--irid-indigo),
+    var(--irid-orchid),
+    var(--irid-coral),
+    var(--irid-cyan)
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.cta-hover-fill:hover::after,
+.cta-hover-fill:focus-visible::after {
+  opacity: 1;
+  animation: cta-ring-spin 3s linear infinite;
+}
+
+.cta-hover-fill:disabled::after,
+.cta-hover-fill:disabled:hover::after,
+.cta-hover-fill:disabled:focus-visible::after {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes cta-ring-spin {
+  to {
+    --cta-ring-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-hover-fill:hover::after,
+  .cta-hover-fill:focus-visible::after {
+    animation: none;
+  }
+}
