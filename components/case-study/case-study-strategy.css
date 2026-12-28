@@ -1,3 +1,13 @@
+/*
+ * Desktop reading measure for case-study prose. Visual frames, grids,
+ * and section wrappers keep the full content-column width.
+ */
+@media (min-width: 764px) {
+  .case-study-prose {
+    max-width: 68ch;
+  }
+}
+
 /** Shared dark background for strategy graphics (not empty placeholders). */
 .case-study-strategy-media {
   background: var(--color-primitives-black-deep);
