@@ -7,6 +7,7 @@ import { caseStudyContentSpan, PageGrid } from "@/components/PageLayout";
 import { TransitionLink } from "@/components/TransitionLink";
 import { getNextPublishedCaseStudy } from "@/lib/case-studies";
 import "@/components/home/home-hero.css";
+import "@/components/case-study/case-study-next.css";
 
 const TALK_HREF = "mailto:davidarrebacorral@gmail.com";
 
@@ -25,9 +26,9 @@ export function CaseStudyNextProject({ slug }: { slug: string }) {
           </p>
           <TransitionLink
             href={`/work/${next.slug}`}
-            className="group flex flex-col gap-1"
+            className="case-study-next__link flex flex-col gap-1"
           >
-            <h2 className="type-h2 text-pretty text-[var(--color-heading)] transition-colors group-hover:text-[var(--color-body)]">
+            <h2 className="case-study-next__title type-h2 text-pretty">
               {next.title}
             </h2>
             <p className="type-body">{next.meta}</p>
