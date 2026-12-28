@@ -35,7 +35,7 @@ const LOADER_POSTER_SRC = "/loader/header-poster.webp";
 const VIDEO_READY_TIMEOUT_MS = 4500;
 
 const LOADER_WORD_CLASS =
-  "select-none whitespace-nowrap text-center font-medium uppercase text-[var(--color-primitives-black)]";
+  "select-none whitespace-nowrap text-center font-medium uppercase text-[var(--color-heading)]";
 
 type LoaderMode = "hidden" | "holding" | "running";
 type LoaderBackdrop = "video" | "poster";

@@ -93,7 +93,7 @@
 .inspiration-gallery-card__mark {
   position: relative;
   z-index: 1;
-  color: var(--color-primitives-black);
+  color: var(--color-heading);
   pointer-events: none;
   user-select: none;
 }

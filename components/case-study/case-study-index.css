@@ -140,7 +140,7 @@
   font-weight: var(--font-weight-regular);
   letter-spacing: 0;
   white-space: nowrap;
-  color: var(--color-primitives-grey-90);
+  color: var(--color-body);
   opacity: 0;
   transition: opacity 0.2s ease, color 0.2s ease;
 }

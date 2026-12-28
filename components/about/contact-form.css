@@ -22,7 +22,7 @@
 }
 
 .contact-field__input:hover::placeholder {
-  color: var(--color-primitives-grey-90);
+  color: var(--color-body);
 }
 
 .contact-field__input:focus {
