@@ -24,7 +24,7 @@ export function HomeHero() {
           <div className="flex flex-col gap-8">
             <LineMaskReveal
               text={intro.headline}
-              className="type-h1 text-balance text-[var(--color-heading)]"
+              className="type-h1 text-[var(--color-heading)]"
             />
             <IridescentTextReveal
               text={intro.body}

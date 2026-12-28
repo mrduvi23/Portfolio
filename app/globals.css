@@ -109,10 +109,10 @@
    * Regular text weight. Hierarchy comes from size, tracking, and ink,
    * not heavier cuts. Case-study artboards stay at 400.
    */
-  --font-weight-regular: 450;
-  --font-weight-heading: 520;
-  --font-weight-ui: 450;
-  --font-weight-wordmark: 550;
+  --font-weight-regular: 400;
+  --font-weight-heading: 350;
+  --font-weight-ui: 400;
+  --font-weight-wordmark: 450;
   --radius-base: 2px;
 }
 
@@ -320,10 +320,10 @@ html[data-route-transition] .page-transition-content {
   object-fit: cover;
 }
 
-/* Nav links and the talk CTA: 14px, regular weight, sentence case. */
+/* Nav links and the talk CTA: 13px, regular weight, sentence case. */
 .site-header .site-header__nav-link {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: 18px;
   font-weight: var(--font-weight-ui);
   text-transform: none;
 }
@@ -437,70 +437,70 @@ html[data-route-transition] .page-transition-content {
   }
 }
 
-/* Typography scale — Zalando Sans. Headings sit at 520; body stays 450. */
+/* Typography scale — Zalando Sans, Heykuba-like light display and tight leading. */
 .type-h1 {
-  font-size: 52px;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: 36px;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   font-weight: var(--font-weight-heading);
 }
 
 .type-h2 {
-  font-size: 40px;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  font-size: 28px;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   font-weight: var(--font-weight-heading);
 }
 
 .type-h3 {
-  font-size: 24px;
+  font-size: 20px;
   line-height: 1.15;
   letter-spacing: -0.015em;
-  font-weight: var(--font-weight-heading);
+  font-weight: 400;
 }
 
 .type-h4 {
-  font-size: 22px;
+  font-size: 18px;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  font-weight: var(--font-weight-heading);
+  font-weight: 400;
 }
 
 .type-h5 {
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  font-weight: var(--font-weight-heading);
+  font-weight: 400;
 }
 
 .type-quote {
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  font-weight: var(--font-weight-heading);
+  font-weight: 400;
   font-style: italic;
 }
 
 .type-label {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 1.4;
   letter-spacing: 0;
-  font-weight: var(--font-weight-regular);
+  font-weight: 400;
 }
 
 .type-label-caps {
-  font-size: 16px;
-  line-height: 24px;
-  letter-spacing: 0;
-  font-weight: var(--font-weight-regular);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  font-weight: 400;
   text-transform: uppercase;
 }
 
 .type-body {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 1.4;
   letter-spacing: 0;
-  font-weight: var(--font-weight-regular);
+  font-weight: 400;
   color: var(--color-body);
 }
 
@@ -509,27 +509,29 @@ html[data-route-transition] .page-transition-content {
   color: var(--color-heading);
 }
 
-/** Body scale — project card titles. Same weight as body; ink does the hierarchy. */
+/** Project card titles: slightly firmer than body, heading ink. */
 .type-body-medium {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 1.35;
   letter-spacing: 0;
-  font-weight: var(--font-weight-regular);
+  font-weight: 450;
+  color: var(--color-heading);
 }
 
 /** Case study section labels (Overview, Challenge, etc.) */
 .type-section-label {
-  font-size: 14px;
-  line-height: 16px;
-  letter-spacing: 0;
-  font-weight: var(--font-weight-regular);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 .type-caption {
-  font-size: 14px;
-  line-height: 24px;
+  font-size: 12px;
+  line-height: 1.35;
   letter-spacing: 0;
-  font-weight: var(--font-weight-regular);
+  font-weight: 400;
   color: var(--color-body);
 }
 
@@ -558,29 +560,29 @@ html[data-route-transition] .page-transition-content {
 /* Mobile type scale. Labels, body, caption unchanged. */
 @media (max-width: 763px) {
   .type-h1 {
-    font-size: 34px;
-    line-height: 1.04;
+    font-size: 28px;
+    line-height: 1.02;
   }
 
   .type-h2 {
-    font-size: 28px;
-    line-height: 1.05;
+    font-size: 22px;
+    line-height: 1.06;
   }
 
   .type-h3 {
-    font-size: 22px;
-    line-height: 1.2;
+    font-size: 18px;
+    line-height: 1.15;
   }
 
   .type-h4 {
-    font-size: 20px;
-    line-height: 1.25;
+    font-size: 16px;
+    line-height: 1.2;
   }
 
   .type-h5,
   .type-quote {
-    font-size: 18px;
-    line-height: 1.3;
+    font-size: 15px;
+    line-height: 1.25;
   }
 }
 
