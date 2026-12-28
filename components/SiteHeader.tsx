@@ -138,7 +138,7 @@ function NavLinkLabel({
   if (!showArrow) {
     return (
       <span
-        className={`${colorClassName} ${underlineClassName}`}
+        className={`block h-[20px] leading-[20px] ${colorClassName} ${underlineClassName}`}
         aria-hidden={duplicate || undefined}
       >
         {label}
@@ -177,8 +177,12 @@ function NavAnimatedLink({
       <span
         className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} ${
           active
-            ? "-translate-y-[34px]"
-            : "group-hover:-translate-y-[34px] group-focus-visible:-translate-y-[34px]"
+            ? showArrow
+              ? "-translate-y-[34px]"
+              : "-translate-y-[30px]"
+            : showArrow
+              ? "group-hover:-translate-y-[34px] group-focus-visible:-translate-y-[34px]"
+              : "group-hover:-translate-y-[30px] group-focus-visible:-translate-y-[30px]"
         }`}
       >
         <NavLinkLabel

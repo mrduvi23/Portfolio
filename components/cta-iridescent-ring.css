@@ -1,29 +1,29 @@
-/* Additional hover ring for CtaHoverFill buttons. Does not change fill or layout. */
-@property --cta-ring-angle {
-  syntax: "<angle>";
+/* Extra hover ring for CtaHoverFill buttons. Fill behaviour stays in CtaHoverFill. */
+@property --cta-ring-r {
+  syntax: "<percentage>";
   inherits: false;
-  initial-value: 0deg;
+  initial-value: 0.01%;
 }
 
 .cta-hover-fill::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1px;
   z-index: 2;
   box-sizing: border-box;
   border-radius: inherit;
   padding: 2px;
-  background: conic-gradient(
-    from var(--cta-ring-angle),
-    var(--irid-cyan),
-    var(--irid-indigo),
-    var(--irid-orchid),
-    var(--irid-coral),
-    var(--irid-cyan)
+  background: linear-gradient(
+    135deg,
+    var(--color-iridescent-blue),
+    var(--color-iridescent-lavender),
+    var(--color-iridescent-rose),
+    var(--color-iridescent-peach)
   );
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 200ms ease;
+  --cta-ring-r: 0.01%;
+  clip-path: circle(var(--cta-ring-r) at var(--fx, 50%) var(--fy, 50%));
+  transition: --cta-ring-r 0.58s cubic-bezier(0.65, 0, 0.35, 1);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -34,28 +34,53 @@
   mask-composite: exclude;
 }
 
-.cta-hover-fill:hover::after,
+.cta-hover-fill.is-cta-fill-active::after {
+  --cta-ring-r: 160%;
+}
+
+/* Keyboard focus has no wave, so show the full ring. */
 .cta-hover-fill:focus-visible::after {
-  opacity: 1;
-  animation: cta-ring-spin 3s linear infinite;
+  --cta-ring-r: 160%;
+  clip-path: circle(var(--cta-ring-r) at 50% 50%);
+  transition: none;
+}
+
+.cta-hover-fill:hover,
+.cta-hover-fill:focus-visible,
+.cta-hover-fill.home-hero-talk:hover,
+.cta-hover-fill.home-hero-talk:focus-visible,
+.cta-hover-fill.download-cv-button:hover,
+.cta-hover-fill.download-cv-button:focus-visible,
+.cta-hover-fill.contact-submit:hover,
+.cta-hover-fill.contact-submit:focus-visible {
+  border-color: transparent;
+  background-clip: padding-box;
+}
+
+.cta-hover-fill:focus-visible {
+  outline: none;
 }
 
 .cta-hover-fill:disabled::after,
 .cta-hover-fill:disabled:hover::after,
 .cta-hover-fill:disabled:focus-visible::after {
-  opacity: 0;
-  animation: none;
+  --cta-ring-r: 0.01%;
 }
 
-@keyframes cta-ring-spin {
-  to {
-    --cta-ring-angle: 360deg;
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .cta-hover-fill::after {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
   .cta-hover-fill:hover::after,
   .cta-hover-fill:focus-visible::after {
-    animation: none;
+    opacity: 1;
+  }
+
+  .cta-hover-fill:disabled:hover::after,
+  .cta-hover-fill:disabled:focus-visible::after {
+    opacity: 0;
   }
 }
