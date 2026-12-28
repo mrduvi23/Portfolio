@@ -3,7 +3,7 @@ export function LoaderGateScript() {
   return (
     <script
       dangerouslySetInnerHTML={{
-        __html: `(function(){try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(sessionStorage.getItem("darreba_intro_loader_done"))return;}catch(e){return;}document.documentElement.setAttribute("data-loader-pending","");var head=document.head;if(!head)return;var video=document.createElement("link");video.rel="preload";video.as="video";video.href="/loader/Header.MP4";video.type="video/mp4";video.setAttribute("fetchpriority","high");head.appendChild(video);var poster=document.createElement("link");poster.rel="preload";poster.as="image";poster.href="/loader/header-poster.webp";poster.type="image/webp";head.appendChild(poster);})();`,
+        __html: `(function(){try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(sessionStorage.getItem("darreba_intro_loader_done"))return;}catch(e){return;}document.documentElement.setAttribute("data-loader-pending","");var head=document.head;if(!head)return;var warm=document.createElement("video");warm.preload="auto";warm.muted=true;warm.defaultMuted=true;warm.playsInline=true;warm.setAttribute("fetchpriority","high");warm.src="/loader/Header.MP4";var poster=document.createElement("link");poster.rel="preload";poster.as="image";poster.href="/loader/header-poster.webp";poster.type="image/webp";head.appendChild(poster);})();`,
       }}
     />
   );

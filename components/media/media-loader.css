@@ -5,6 +5,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  border-radius: inherit;
   pointer-events: none;
   background: var(--color-primitives-grey-10);
   opacity: 0;

@@ -54,7 +54,7 @@ import type {
 } from "@/lib/case-studies/types";
 
 const STRATEGY_MEDIA_BORDER =
-  "overflow-hidden border border-[var(--color-card-inset-border)]";
+  "overflow-hidden rounded-[2px] border border-[var(--color-card-inset-border)]";
 
 const GRAPHIC_FRAME_CLASS: Record<CaseStudyGraphicId, string> = {
   "mds-ecosystem": `mds-ecosystem-frame case-study-strategy-media ${STRATEGY_MEDIA_BORDER}`,

@@ -7,7 +7,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 
 /** Inset 1px stroke on top of media — #000 at 5% (see --color-card-inset-border in globals). */
 export const projectCardInsetStrokeClass =
-  "pointer-events-none absolute inset-0 z-[3] shadow-[inset_0_0_0_1px_var(--color-card-inset-border)]";
+  "pointer-events-none absolute inset-0 z-[3] rounded-[2px] shadow-[inset_0_0_0_1px_var(--color-card-inset-border)]";
 
 /** Zoom in slow on hover/focus (ease-out); zoom out fast (300ms) when leaving. */
 export const projectCardImageMotionClass =
@@ -143,7 +143,7 @@ export function ProjectCardParallaxFrame({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden transition-opacity duration-200 group-hover:opacity-90 ${isolate ? "isolate " : ""}${frameClass}`}
+      className={`relative w-full overflow-hidden rounded-[2px] transition-opacity duration-200 group-hover:opacity-90 ${isolate ? "isolate " : ""}${frameClass}`}
     >
       <div
         ref={imageLayerRef}
