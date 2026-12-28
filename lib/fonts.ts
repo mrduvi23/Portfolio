@@ -1,23 +1,24 @@
 import localFont from "next/font/local";
 
 /**
- * Zalando Sans variable, self-hosted from the Google Fonts latin files.
- * One roman file and one italic file cover weights 200–900, including 300, 350, and 400.
+ * Satoshi variable (Fontshare / Indian Type Foundry).
+ * One roman file and one italic file cover weights 300–900, including 450.
+ * Static cuts were removed so the page does not download both.
  * Italics are used by .type-quote and the kickoff-board <em>s.
  */
-export const zalandoSans = localFont({
+export const satoshi = localFont({
   src: [
     {
-      path: "../public/fonts/zalando/ZalandoSans-Latin.woff2",
-      weight: "200 900",
+      path: "../public/fonts/Satoshi-Variable.woff2",
+      weight: "300 900",
       style: "normal",
     },
     {
-      path: "../public/fonts/zalando/ZalandoSans-Italic-Latin.woff2",
-      weight: "200 900",
+      path: "../public/fonts/Satoshi-VariableItalic.woff2",
+      weight: "300 900",
       style: "italic",
     },
   ],
-  variable: "--font-zalando",
+  variable: "--font-satoshi",
   display: "swap",
 });

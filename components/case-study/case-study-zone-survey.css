@@ -22,8 +22,8 @@
   --zs-divider: #cbcdcb;
   --zs-bg: #f9f9f9;
   --zs-kpi: rgba(224, 232, 230, 0.5);
-  --zs-font-ui: var(--font-zs-calibre), var(--font-zalando), "Avenir Next", Avenir, "Segoe UI", sans-serif;
-  --zs-font-num: var(--font-zs-financier), var(--font-zs-calibre), var(--font-zalando), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --zs-font-ui: var(--font-zs-calibre), var(--font-satoshi), "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --zs-font-num: var(--font-zs-financier), var(--font-zs-calibre), var(--font-satoshi), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 
   aspect-ratio: auto;
   height: auto;

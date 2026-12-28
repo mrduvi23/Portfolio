@@ -109,15 +109,13 @@
    * Regular text weight. Hierarchy comes from size, tracking, and ink,
    * not heavier cuts. Case-study artboards stay at 400.
    */
-  --font-weight-regular: 400;
-  --font-weight-heading: 350;
-  --font-weight-ui: 400;
-  --font-weight-wordmark: 450;
+  --font-weight-regular: 450;
+  --font-weight-ui: 450;
   --radius-base: 2px;
 }
 
 @theme {
-  --font-sans: var(--font-zalando), "Zalando Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
   --page-max: 1440px;
   --page-pad-x: 24px;
   --page-pad-x-sm: 16px;
@@ -286,7 +284,7 @@ html[data-route-transition] .page-transition-content {
   font-size: 14px;
   line-height: 18px;
   letter-spacing: -0.02em;
-  font-weight: var(--font-weight-wordmark);
+  font-weight: var(--font-weight-ui);
   text-transform: none;
 }
 
@@ -320,10 +318,10 @@ html[data-route-transition] .page-transition-content {
   object-fit: cover;
 }
 
-/* Nav links and the talk CTA: 13px, regular weight, sentence case. */
+/* Nav links and the talk CTA: 14px, regular weight, sentence case. */
 .site-header .site-header__nav-link {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: var(--font-weight-ui);
   text-transform: none;
 }
@@ -437,70 +435,70 @@ html[data-route-transition] .page-transition-content {
   }
 }
 
-/* Typography scale — Zalando Sans, Heykuba-like light display and tight leading. */
+/* Typography scale — Satoshi Variable, weight 450. Hierarchy from size and tracking. */
 .type-h1 {
-  font-size: 36px;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  font-weight: var(--font-weight-heading);
+  font-size: 52px;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-h2 {
-  font-size: 28px;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
-  font-weight: var(--font-weight-heading);
+  font-size: 40px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-h3 {
-  font-size: 20px;
-  line-height: 1.15;
+  font-size: 24px;
+  line-height: 1.2;
   letter-spacing: -0.015em;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-h4 {
-  font-size: 18px;
-  line-height: 1.2;
+  font-size: 22px;
+  line-height: 1.25;
   letter-spacing: -0.01em;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-h5 {
-  font-size: 16px;
-  line-height: 1.25;
+  font-size: 20px;
+  line-height: 1.3;
   letter-spacing: -0.01em;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-quote {
-  font-size: 16px;
-  line-height: 1.25;
+  font-size: 20px;
+  line-height: 1.3;
   letter-spacing: -0.01em;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   font-style: italic;
 }
 
 .type-label {
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 24px;
   letter-spacing: 0;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-label-caps {
-  font-size: 11px;
-  line-height: 1.3;
-  letter-spacing: 0.03em;
-  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-regular);
   text-transform: uppercase;
 }
 
 .type-body {
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 24px;
   letter-spacing: 0;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   color: var(--color-body);
 }
 
@@ -509,36 +507,34 @@ html[data-route-transition] .page-transition-content {
   color: var(--color-heading);
 }
 
-/** Project card titles: slightly firmer than body, heading ink. */
+/** Body scale — project card titles. Same weight as body; ink does the hierarchy. */
 .type-body-medium {
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 16px;
+  line-height: 24px;
   letter-spacing: 0;
-  font-weight: 450;
-  color: var(--color-heading);
+  font-weight: var(--font-weight-regular);
 }
 
 /** Case study section labels (Overview, Challenge, etc.) */
 .type-section-label {
-  font-size: 11px;
-  line-height: 1.3;
-  letter-spacing: 0.03em;
-  font-weight: 400;
-  text-transform: uppercase;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-regular);
 }
 
 .type-caption {
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 14px;
+  line-height: 24px;
   letter-spacing: 0;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   color: var(--color-body);
 }
 
 /*
- * Square case-study artboards keep Regular (400).
+ * Square case-study artboards keep Satoshi Regular (400).
  * Body and the regular type classes inherit --font-weight-regular;
- * these frames pin that back so labels inside them stay at 400.
+ * these frames pin that back so labels inside them do not follow the test.
  * Explicit 500 / 700 / 900 on descendants still win.
  */
 .case-study-placeholder-frame,
@@ -560,29 +556,29 @@ html[data-route-transition] .page-transition-content {
 /* Mobile type scale. Labels, body, caption unchanged. */
 @media (max-width: 763px) {
   .type-h1 {
-    font-size: 28px;
-    line-height: 1.02;
-  }
-
-  .type-h2 {
-    font-size: 22px;
+    font-size: 34px;
     line-height: 1.06;
   }
 
+  .type-h2 {
+    font-size: 28px;
+    line-height: 1.08;
+  }
+
   .type-h3 {
-    font-size: 18px;
-    line-height: 1.15;
+    font-size: 22px;
+    line-height: 1.2;
   }
 
   .type-h4 {
-    font-size: 16px;
-    line-height: 1.2;
+    font-size: 20px;
+    line-height: 1.25;
   }
 
   .type-h5,
   .type-quote {
-    font-size: 15px;
-    line-height: 1.25;
+    font-size: 18px;
+    line-height: 1.3;
   }
 }
 
