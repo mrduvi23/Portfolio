@@ -53,7 +53,7 @@ function NavLogoLink() {
   return (
     <TransitionLink
       href="/"
-      className="type-label-caps site-header__logo group inline-flex items-center"
+      className="type-label-caps site-header__logo site-hit-link group relative inline-flex items-center"
       aria-label={LOGO_TEXT}
     >
       {chars.map((char, index) => (
@@ -124,8 +124,9 @@ function NavAnimatedLink({
   return (
     <TransitionLink
       href={href}
-      className={`type-body site-header__nav-link group relative h-[24px] overflow-hidden ${className}`}
+      className={`type-body site-header__nav-link site-hit-link group relative inline-flex h-[24px] items-center ${className}`}
     >
+      <span className="relative block h-[24px] overflow-hidden">
       <span
         className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} ${
           active
@@ -146,6 +147,7 @@ function NavAnimatedLink({
           underlineClassName="underline decoration-1 underline-offset-4"
           duplicate
         />
+      </span>
       </span>
     </TransitionLink>
   );
@@ -327,11 +329,14 @@ export function SiteHeader() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={
+                  className={[
+                    "site-hit-link relative inline-flex min-h-[24px] items-center",
                     isActive(item.href)
                       ? "text-[var(--color-heading)] underline decoration-1 underline-offset-4"
-                      : ""
-                  }
+                      : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                 >
                   {item.label}
                 </TransitionLink>
@@ -339,7 +344,7 @@ export function SiteHeader() {
               <a
                 href={talk.href}
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center gap-1"
+                className="site-hit-link relative inline-flex min-h-[24px] items-center gap-1"
               >
                 {talk.label}
                 <ArrowDiagonalIcon className="shrink-0" />

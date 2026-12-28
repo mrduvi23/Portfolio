@@ -51,6 +51,9 @@ export default function RootLayout({
         <MediaLoaderBoot />
       </head>
       <body className="flex min-h-screen flex-col font-sans">
+        <a href="#main-content" className="skip-to-content type-label">
+          Skip to content
+        </a>
         <SessionLoader />
         <SmoothScroll />
         <SiteHeader />

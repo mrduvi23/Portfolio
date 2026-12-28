@@ -51,6 +51,8 @@ export function PageMain({
 }) {
   return (
     <main
+      id="main-content"
+      tabIndex={-1}
       className={["page-shell flex-1", className].filter(Boolean).join(" ")}
     >
       {children}

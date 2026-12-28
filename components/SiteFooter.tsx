@@ -51,13 +51,13 @@ export function SiteFooter() {
         </div>
         <div className="order-1 flex flex-col gap-1 min-[764px]:order-2 min-[764px]:items-end min-[764px]:text-right">
           <a
-            className="transition-opacity duration-200 hover:opacity-70"
+            className="site-hit-link relative transition-opacity duration-200 hover:opacity-70"
             href={`mailto:${contact.email}`}
           >
             {contact.email}
           </a>
           <TransitionLink
-            className="transition-opacity duration-200 hover:opacity-70"
+            className="site-hit-link relative transition-opacity duration-200 hover:opacity-70"
             href={contact.linkedInHref}
             target="_blank"
             rel="noreferrer"

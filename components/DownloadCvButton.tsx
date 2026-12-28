@@ -21,13 +21,13 @@ export function DownloadCvButton({
       href={about.cvHref}
       download="David Arreba - CV.pdf"
       variant="secondary"
-      className={["download-cv-button w-fit", CTA_BUTTON_TYPE, className]
+      className={["download-cv-button site-hit-link relative w-fit", CTA_BUTTON_TYPE, className]
         .filter(Boolean)
         .join(" ")}
       data-rise={dataRise}
       style={style}
     >
-      Download cv
+      Download CV
       <DownloadIcon className="shrink-0" />
     </CtaHoverAnchor>
   );

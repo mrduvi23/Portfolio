@@ -129,6 +129,16 @@
   --color-warning-120: oklch(0.377 0.099 55);
 }
 
+/* Italic cut is not preloaded: Home and About never paint italic, and a
+   unused font preload is what Chrome reports after a few seconds. */
+@font-face {
+  font-family: satoshi;
+  src: url("/fonts/Satoshi-VariableItalic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -148,6 +158,167 @@ body {
 :where(a, button, input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 2px solid var(--focus-ring-color, var(--color-heading));
   outline-offset: 4px;
+}
+
+.skip-to-content {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-to-content:focus-visible {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 50;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 8px 12px;
+  overflow: visible;
+  clip: auto;
+  white-space: nowrap;
+  background-color: var(--color-bg);
+  color: var(--color-heading);
+}
+
+html[data-loader-pending] .skip-to-content,
+html[data-loader-active] .skip-to-content {
+  visibility: hidden;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+/* Invisible hit area for header/footer text links. Layout stays on the
+   text box; the pseudo-element does not paint. */
+.site-hit-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 24px;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 763px) {
+  .site-hit-link::before {
+    height: 44px;
+  }
+}
+
+/*
+ * Outer boxes, cards, and images share the CTA corner (rounded-[2px]).
+ * Inner case-study artwork is unchanged.
+ */
+.about-portrait-reveal,
+.inspiration-gallery-card,
+.case-study-placeholder-frame,
+.case-study-placeholder,
+.case-study-hero-video,
+.case-study-uci-architecture,
+.case-study-uci-article-patterns,
+.case-study-uci-sketch,
+.case-study-uci-starting-point,
+.case-study-uci-metrics,
+.uci-timeline-media,
+.uci-content-tipology-media,
+.uci-ia-board,
+.uci-kickoff-board,
+.uci-users-board,
+.uci-benchmarking-grid,
+.uci-benchmarking-logos,
+.ds-brands-audit-media,
+.mds-ecosystem-frame,
+.white-label-frame,
+.base-ds-frame,
+.compo-only-frame,
+.case-study-nda-banner,
+.contact-field__input {
+  border-radius: 2px;
+}
+
+.uci-users-board,
+.uci-benchmarking-grid,
+.uci-benchmarking-logos {
+  overflow: hidden;
+}
+
+.uci-users-board,
+.uci-benchmarking-grid,
+.uci-benchmarking-logos,
+.case-study-nda-banner,
+.case-study-media-frame {
+  position: relative;
+}
+
+/*
+ * Keep the existing 1px border box so outer size stays the same, but draw
+ * the card stroke inside, on top of media.
+ */
+html body .inspiration-gallery-card,
+html body .case-study-placeholder-frame,
+html body .case-study-placeholder,
+html body .case-study-hero-video,
+html body .case-study-uci-architecture,
+html body .case-study-uci-article-patterns,
+html body .case-study-uci-sketch,
+html body .case-study-uci-starting-point,
+html body .case-study-uci-metrics,
+html body .uci-timeline-media,
+html body .uci-content-tipology-media,
+html body .uci-ia-board,
+html body .uci-kickoff-board,
+html body .uci-users-board,
+html body .uci-benchmarking-grid,
+html body .uci-benchmarking-logos,
+html body .ds-brands-audit-media,
+html body .mds-ecosystem-frame,
+html body .white-label-frame,
+html body .base-ds-frame,
+html body .compo-only-frame,
+html body .case-study-media-frame {
+  border-color: transparent;
+}
+
+.inspiration-gallery-card::after,
+.case-study-placeholder-frame::after,
+.case-study-placeholder::after,
+.case-study-hero-video::after,
+.case-study-uci-architecture::after,
+.case-study-uci-article-patterns::after,
+.case-study-uci-sketch::after,
+.case-study-uci-starting-point::after,
+.case-study-uci-metrics::after,
+.uci-timeline-media::after,
+.uci-content-tipology-media::after,
+.uci-ia-board::after,
+.uci-kickoff-board::after,
+.uci-users-board::after,
+.uci-benchmarking-grid::after,
+.uci-benchmarking-logos::after,
+.ds-brands-audit-media::after,
+.mds-ecosystem-frame::after,
+.white-label-frame::after,
+.base-ds-frame::after,
+.compo-only-frame::after,
+.case-study-media-frame::after,
+.case-study-nda-banner::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--color-card-inset-border);
 }
 
 .about-inspiration,

@@ -54,7 +54,7 @@ import type {
 } from "@/lib/case-studies/types";
 
 const STRATEGY_MEDIA_BORDER =
-  "overflow-hidden border border-[var(--color-card-inset-border)]";
+  "overflow-hidden rounded-[2px] border border-[var(--color-card-inset-border)]";
 
 const GRAPHIC_FRAME_CLASS: Record<CaseStudyGraphicId, string> = {
   "mds-ecosystem": `mds-ecosystem-frame case-study-strategy-media ${STRATEGY_MEDIA_BORDER}`,
@@ -195,7 +195,7 @@ function CaseStudyMedia({ block }: { block: Extract<CaseStudyBlock, { type: "med
   if (block.combo === "first-fourth") {
     return (
       <div
-        className={`relative w-full ${STRATEGY_MEDIA_BORDER} case-study-strategy-media`}
+        className={`case-study-media-frame relative w-full ${STRATEGY_MEDIA_BORDER} case-study-strategy-media`}
       >
         <FinalDecisionComboGraphic />
       </div>
@@ -291,7 +291,7 @@ function CaseStudyMedia({ block }: { block: Extract<CaseStudyBlock, { type: "med
       <CaseStudyParallaxImage
         src={block.src}
         alt={block.alt}
-        frameClass={`relative w-full ${STRATEGY_MEDIA_BORDER} bg-[var(--color-primitives-grey-10)] h-[400px]`}
+        frameClass={`case-study-media-frame relative w-full ${STRATEGY_MEDIA_BORDER} bg-[var(--color-primitives-grey-10)] h-[400px]`}
       />
     );
   }
@@ -299,7 +299,7 @@ function CaseStudyMedia({ block }: { block: Extract<CaseStudyBlock, { type: "med
   if (block.variant === "image" && block.src) {
     return (
       <div
-        className={`relative h-[400px] w-full ${STRATEGY_MEDIA_BORDER}`}
+        className={`case-study-media-frame relative h-[400px] w-full ${STRATEGY_MEDIA_BORDER}`}
       >
         <Image
           src={block.src}

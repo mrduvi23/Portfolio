@@ -1,6 +1,6 @@
 export const about = {
   headline:
-    "I'm a spanish product designer who loves to take on new challenges and is always eager to keep learning",
+    "I'm a Spanish product designer who loves to take on new challenges and is always eager to keep learning",
   bio: "Thanks to my experiences working at several technology consultancies, I've had the opportunity to work with major brands, helping them build design systems and experiences that inspire, engage, and leave a lasting impression.",
   employment: [
     {
@@ -11,7 +11,7 @@ export const about = {
     {
       period: "Nov 2023 - Dec 2025",
       company: "Redbility",
-      role: "Ux Consultant",
+      role: "UX Consultant",
     },
     {
       period: "Jan 2023 - Nov 2023",
