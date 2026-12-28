@@ -38,7 +38,7 @@
 .case-study-media-pair-captions {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
-  row-gap: 24px;
+  row-gap: var(--cs-gap-media-media);
   column-gap: 16px;
   width: 100%;
 }
@@ -51,7 +51,7 @@
 
 /* Section block gap is 20px; extend to 24px between consecutive pair rows */
 .case-study-media-pair-captions + .case-study-media-pair-captions {
-  margin-top: 4px;
+  margin-top: 0;
 }
 
 .case-study-two-columns-list {
@@ -64,7 +64,7 @@
 .case-study-media-pair-captions__item {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--cs-gap-body-media);
   min-width: 0;
 }
 

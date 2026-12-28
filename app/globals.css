@@ -89,6 +89,20 @@
    * so this uses the first neutral step below --neutral-0.
    */
   --color-nav-bg: var(--neutral-50);
+
+  /* Case-study vertical rhythm. Same values at every breakpoint. */
+  --cs-gap-index-title: 8px;
+  --cs-gap-title-media: 24px;
+  --cs-gap-media-meta: 24px;
+  --cs-gap-meta-label: 4px;
+  --cs-gap-meta-rule: 48px;
+  --cs-gap-rule-label: 48px;
+  --cs-gap-label-title: 8px;
+  --cs-gap-title-body: 24px;
+  --cs-gap-body-body: 16px;
+  --cs-gap-body-media: 24px;
+  --cs-gap-media-media: 16px;
+  --cs-gap-section: 128px;
   /** Inset 1px stroke on project card images: #000 at 5% opacity */
   --color-card-inset-border: color-mix(in srgb, #000000 5%, transparent);
   /** Case study media screenshots — Figma drop shadow (X 2, Y 4, blur 16, #000 4%) */
@@ -765,4 +779,95 @@ html[data-route-transition] .page-transition-content {
  */
 @utility mt-section-break {
   margin-top: calc(var(--spacing-section) - var(--spacing-tight));
+}
+
+.cs-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap-title-media);
+}
+
+.cs-hero-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap-index-title);
+}
+
+.cs-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cs-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap-meta-label);
+}
+
+.cs-rule {
+  margin-top: var(--cs-gap-meta-rule);
+}
+
+.cs-sections {
+  margin-top: var(--cs-gap-rule-label);
+}
+
+.cs-section-stack,
+.cs-section-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap-section);
+}
+
+.cs-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap-title-body);
+}
+
+.cs-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap-label-title);
+}
+
+.cs-blocks {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-blocks > * + * {
+  margin-top: var(--cs-gap-body-body);
+}
+
+.cs-blocks > [data-cs="body"] + [data-cs="media"],
+.cs-blocks > [data-cs="media"] + [data-cs="body"] {
+  margin-top: var(--cs-gap-body-media);
+}
+
+.cs-blocks > [data-cs="media"] + [data-cs="media"] {
+  margin-top: var(--cs-gap-media-media);
+}
+
+.cs-body-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-gap-body-body);
+}
+
+/* Keep the previous offset above Next project: old page gap was 40px. */
+.cs-page > :last-child:not(.cs-sections) {
+  margin-top: 40px;
+}
+
+@media (min-width: 764px) {
+  .cs-meta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

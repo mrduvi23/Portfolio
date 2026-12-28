@@ -84,7 +84,7 @@ function CaseStudySectionHeader({
         : "type-h2 text-pretty text-[var(--color-heading)]";
 
   return (
-    <header className="flex flex-col gap-3">
+    <header className="cs-section-heading">
       {eyebrow ? (
         <IridescentTextReveal
           text={eyebrow}
@@ -164,11 +164,9 @@ function CaseStudySectionBlocks({ blocks }: { blocks: CaseStudyBlock[] }) {
       next?.type === "twoColumns"
     ) {
       rendered.push(
-        <CaseStudyMediaPairWithCaptions
-          key={`media-pair-captions-${index}`}
-          media={block}
-          captions={next}
-        />,
+        <div key={`media-pair-captions-${index}`} data-cs="media">
+          <CaseStudyMediaPairWithCaptions media={block} captions={next} />
+        </div>,
       );
       index++;
       continue;
@@ -176,7 +174,7 @@ function CaseStudySectionBlocks({ blocks }: { blocks: CaseStudyBlock[] }) {
 
     if (block.type === "paragraph" && next?.type === "externalLink") {
       rendered.push(
-        <div key={`paragraph-link-${index}`} className="flex flex-col gap-tight">
+        <div key={`paragraph-link-${index}`} className="cs-body-stack" data-cs="body">
           <CaseStudyParagraph text={block.text} desktopSuffix={block.desktopSuffix} />
           <CaseStudyExternalLink href={next.href} label={next.label} />
         </div>,
@@ -185,10 +183,32 @@ function CaseStudySectionBlocks({ blocks }: { blocks: CaseStudyBlock[] }) {
       continue;
     }
 
-    rendered.push(<CaseStudyBlockView key={`${block.type}-${index}`} block={block} />);
+    rendered.push(
+      <div key={`${block.type}-${index}`} data-cs={caseStudyBlockKind(block)}>
+        <CaseStudyBlockView block={block} />
+      </div>,
+    );
   }
 
   return rendered;
+}
+
+function caseStudyBlockKind(block: CaseStudyBlock): "body" | "media" | "other" {
+  if (
+    block.type === "media" ||
+    block.type === "mediaText"
+  ) {
+    return "media";
+  }
+  if (
+    block.type === "paragraph" ||
+    block.type === "list" ||
+    block.type === "pullQuote" ||
+    block.type === "twoColumns"
+  ) {
+    return "body";
+  }
+  return "other";
 }
 
 function CaseStudyMedia({ block }: { block: Extract<CaseStudyBlock, { type: "media" }> }) {
@@ -416,7 +436,6 @@ function CaseStudyHeading({
   id,
   text,
   level,
-  spacingTop,
 }: {
   id?: string;
   text: string;
@@ -428,10 +447,8 @@ function CaseStudyHeading({
     level === "h4"
       ? "type-h4 text-pretty text-[var(--color-heading)]"
       : "type-h3 text-pretty text-[var(--color-heading)]";
-  const spacingClass = spacingTop === "section" ? "mt-section-break" : "";
-
   return (
-    <Tag id={id} className={`${className} ${spacingClass} ${id ? "scroll-mt-header" : ""}`.trim()}>
+    <Tag id={id} className={`${className} ${id ? "scroll-mt-header" : ""}`.trim()}>
       {text}
     </Tag>
   );
@@ -447,7 +464,7 @@ function CaseStudyParagraph({
   const paragraphs = text.split("\n\n");
 
   return (
-    <div className="flex flex-col gap-tight">
+    <div className="cs-body-stack">
       {paragraphs.map((paragraph, index) => {
         const isLast = index === paragraphs.length - 1;
         return (
@@ -703,14 +720,14 @@ function CaseStudySectionView({ section }: { section: CaseStudySection }) {
   return (
     <section
       id={section.navId}
-      className="flex scroll-mt-header flex-col gap-tight"
+      className="cs-section scroll-mt-header"
     >
       <CaseStudySectionHeader
         eyebrow={section.eyebrow}
         title={section.title}
         titleLevel={section.titleLevel}
       />
-      <div className="flex flex-col gap-tight">
+      <div className="cs-blocks">
         <CaseStudySectionBlocks blocks={section.blocks} />
       </div>
     </section>
@@ -759,13 +776,13 @@ function CaseStudyContentBlocks({
   ];
 
   return (
-    <div className="flex flex-col gap-section">
+    <div className="cs-section-stack">
       {blocks.map((block) => {
         if (block.kind === "group") {
           return (
             <div
               key={block.sections[0]?.title ?? block.sections[0]?.eyebrow}
-              className="flex flex-col gap-section"
+              className="cs-section-group"
             >
               {block.sections.map((section) => (
                 <CaseStudySectionView
@@ -805,10 +822,10 @@ function MetaValue({ value }: { value: string }) {
 
 export function CaseStudyView({ study }: { study: CaseStudyContent }) {
   return (
-    <div className="flex flex-col gap-10 min-[764px]:gap-10">
-      <PageGrid className="gap-y-4">
-        <div className={`${caseStudyContentSpan} flex flex-col gap-4`}>
-          <header className="flex flex-col gap-2">
+    <div className="cs-page">
+      <PageGrid>
+        <div className={`${caseStudyContentSpan} cs-hero`}>
+          <header className="cs-hero-heading">
             <p className="type-label-caps text-[var(--color-body)]">
               {study.index}
             </p>
@@ -834,9 +851,9 @@ export function CaseStudyView({ study }: { study: CaseStudyContent }) {
             />
           )}
 
-          <div className="grid grid-cols-2 gap-4 min-[764px]:grid-cols-4 min-[764px]:gap-4">
+          <div className="cs-meta">
             {study.meta.map((item) => (
-              <div key={item.label} className="flex flex-col gap-1">
+              <div key={item.label} className="cs-meta-item">
                 <p className="type-body text-[var(--color-body)]">{item.label}</p>
                 <MetaValue value={item.value} />
               </div>
@@ -845,13 +862,13 @@ export function CaseStudyView({ study }: { study: CaseStudyContent }) {
         </div>
       </PageGrid>
 
-      <PageGrid>
+      <PageGrid className="cs-rule">
         <hr
           className={`${caseStudyContentSpan} border-0 border-t border-[var(--color-border)]`}
         />
       </PageGrid>
 
-      <PageGrid>
+      <PageGrid className="cs-sections">
         <div className={`${caseStudyContentSpan} flex flex-col`}>
           <CaseStudyContentBlocks
             introSections={study.introSections}
