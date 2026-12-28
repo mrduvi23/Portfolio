@@ -143,7 +143,7 @@ export function ProjectCardParallaxFrame({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden transition-opacity duration-200 group-hover:opacity-90 ${isolate ? "isolate " : ""}${frameClass}`}
+      className={`media-frame relative w-full overflow-hidden transition-opacity duration-200 group-hover:opacity-90 ${isolate ? "isolate " : ""}${frameClass}`}
     >
       <div
         ref={imageLayerRef}

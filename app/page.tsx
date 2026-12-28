@@ -8,9 +8,7 @@ import {
   PageFooterShell,
   PageGrid,
   PageMain,
-  pageContentTopOffset,
-  span2of2_5of12,
-  span2of2_7of12,
+  span2of2_6of12,
 } from "@/components/PageLayout";
 import {
   ProjectCardParallaxFrame,
@@ -29,12 +27,8 @@ const photoSrc = {
 
 type Project = (typeof projects)[number];
 
-function imageFrameClasses(imageKind: Project["imageKind"]) {
-  const phone = "max-[763px]:h-[304px]";
-  if (imageKind === "big") {
-    return `${phone} min-[764px]:h-auto min-[764px]:w-full min-[764px]:aspect-[805/440]`;
-  }
-  return `${phone} min-[764px]:h-auto min-[764px]:w-full min-[764px]:aspect-[571/339]`;
+function imageFrameClasses() {
+  return "max-[763px]:h-[304px] min-[764px]:h-auto min-[764px]:w-full min-[764px]:aspect-[16/10]";
 }
 
 function ProjectCard(project: Project) {
@@ -43,12 +37,12 @@ function ProjectCard(project: Project) {
   const displayTitle = comingSoon
     ? title
     : (getCaseStudyBySlug(slug)?.title ?? title);
-  const frameClass = imageFrameClasses(project.imageKind);
+  const frameClass = imageFrameClasses();
   const href = `/work/${slug}`;
   const imageMotionClass = comingSoon
     ? "object-cover grayscale"
     : projectCardImageMotionClass;
-  const wrapperClass = "flex w-full min-w-0 flex-col gap-1";
+  const wrapperClass = "flex w-full min-w-0 flex-col gap-2";
 
   const inner = (
     <>
@@ -60,11 +54,7 @@ function ProjectCard(project: Project) {
             alt=""
             fill
             className={imageMotionClass}
-            sizes={
-              project.imageKind === "big"
-                ? "(max-width:763px) 100vw, (max-width:1440px) 60vw, 805px"
-                : "(max-width:763px) 100vw, (max-width:1440px) 45vw, 571px"
-            }
+            sizes="(max-width:763px) 100vw, (max-width:1440px) 50vw, 680px"
           />
         }
       />
@@ -106,24 +96,19 @@ function ProjectCard(project: Project) {
 export default function HomePage() {
   return (
     <>
-      <PageMain className={pageContentTopOffset}>
+      <PageMain className="pt-20 min-[764px]:pt-24">
         <HomeHero />
 
-        <PageGrid className="mt-tight gap-y-10">
-          {projects.map((p, index) => {
-            const colSpan = p.gridSpan === 7 ? span2of2_7of12 : span2of2_5of12;
-            const smallCardHitArea =
-              p.imageKind === "small" ? "min-[764px]:h-fit min-[764px]:self-start" : "";
-            return (
-              <HomeCardReveal
-                key={p.id}
-                index={index}
-                className={`${colSpan} ${smallCardHitArea}`.trim()}
-              >
-                <ProjectCard {...p} />
-              </HomeCardReveal>
-            );
-          })}
+        <PageGrid className="mt-8 gap-y-12 min-[764px]:mt-12">
+          {projects.map((p, index) => (
+            <HomeCardReveal
+              key={p.id}
+              index={index}
+              className={span2of2_6of12}
+            >
+              <ProjectCard {...p} />
+            </HomeCardReveal>
+          ))}
         </PageGrid>
       </PageMain>
       <PageFooterShell>

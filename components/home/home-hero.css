@@ -95,6 +95,7 @@
   flex: 1 1 0%;
   overflow-x: clip;
   overflow-y: visible;
+  padding-left: 12px;
   background-color: var(--color-primitives-white);
 }
 
@@ -111,13 +112,13 @@
 }
 
 .home-brand-marquee__blur--soft {
-  width: 48px;
+  width: 20px;
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
 }
 
 .home-brand-marquee__blur--strong {
-  width: 28px;
+  width: 10px;
   -webkit-backdrop-filter: blur(4.5px);
   backdrop-filter: blur(4.5px);
 }
@@ -167,10 +168,10 @@
 
 .home-brand-marquee__fade--left {
   left: 0;
+  width: 12px;
   background: linear-gradient(
     to right,
     var(--color-primitives-white) 0%,
-    var(--color-primitives-white) 18%,
     transparent 100%
   );
 }
@@ -199,6 +200,7 @@
   align-items: center;
   gap: 24px;
   padding-right: 24px;
+  padding-left: 4px;
 }
 
 .home-brand-marquee__logo {

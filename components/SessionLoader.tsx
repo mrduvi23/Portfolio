@@ -35,7 +35,7 @@ const LOADER_POSTER_SRC = "/loader/header-poster.webp";
 const VIDEO_READY_TIMEOUT_MS = 4500;
 
 const LOADER_WORD_CLASS =
-  "select-none whitespace-nowrap text-center font-medium uppercase text-[var(--color-heading)]";
+  "select-none whitespace-nowrap text-center font-[450] uppercase text-[var(--color-heading)]";
 
 type LoaderMode = "hidden" | "holding" | "running";
 type LoaderBackdrop = "video" | "poster";
@@ -409,6 +409,7 @@ export function SessionLoader() {
           className="absolute overflow-hidden shadow-[inset_0_0_0_1px_var(--color-card-inset-border)]"
           style={{
             inset: videoInsetValue,
+            borderRadius: "var(--radius-base)",
             transition: `inset ${VIDEO_SHRINK_MS}ms ${BEZIER}`,
           }}
         >

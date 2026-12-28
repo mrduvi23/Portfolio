@@ -31,7 +31,7 @@ export function AboutEmploymentHistory() {
           />
         </div>
         <div className="col-span-2 min-[764px]:col-span-7 min-[764px]:col-start-6">
-          <div className="grid grid-cols-[max-content_1fr] items-baseline gap-x-10 gap-y-10 min-[764px]:hidden">
+          <div className="grid grid-cols-[max-content_1fr] items-baseline gap-x-8 gap-y-12 min-[764px]:hidden">
             {about.employment.map((job, index) => (
               <Fragment key={`${job.period}-${job.company}-mobile`}>
                 <IridescentTextReveal
@@ -48,7 +48,7 @@ export function AboutEmploymentHistory() {
             <DownloadCvButton />
           </div>
 
-          <div className="hidden min-[764px]:flex min-[764px]:flex-col min-[764px]:gap-10">
+          <div className="hidden min-[764px]:flex min-[764px]:flex-col min-[764px]:gap-12">
             {about.employment.map((job, index) => (
               <div
                 key={`${job.period}-${job.company}`}

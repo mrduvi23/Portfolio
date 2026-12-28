@@ -16,19 +16,23 @@ export const span2of2_5of12 =
 export const span1of2_6of12 =
   "col-span-1 min-[764px]:col-span-6" as const;
 
-/** Case study body: full width on phone; 10 central cols (764–1023px); 8 central cols (≥1024px). */
+/** Full-width phone cards; equal 6/6 columns from 764px. */
+export const span2of2_6of12 =
+  "col-span-2 min-[764px]:col-span-6" as const;
+
+/** Case study body: full width on phone; 10 central cols (764–1024px); 8 central cols (≥1025px). */
 export const caseStudyContentSpan =
-  "col-span-2 min-[764px]:col-start-2 min-[764px]:col-span-10 min-[1024px]:col-start-3 min-[1024px]:col-span-8" as const;
+  "col-span-2 min-[764px]:col-start-2 min-[764px]:col-span-10 min-[1025px]:col-start-3 min-[1025px]:col-span-8" as const;
 
 /**
- * Nav bottom → first page content: 80px below 1024px, page rhythm (128px) from 1024px.
+ * Nav bottom → first page content: 96px below 1025px, page rhythm (128px) from 1025px.
  * This is the gap under the bar, not the bar itself. Bar clearance is
  * `.site-main` padding (`--site-header-height`).
  */
-export const pageContentTopOffset = "pt-20 min-[1024px]:pt-page";
+export const pageContentTopOffset = "pt-24 min-[1025px]:pt-page";
 
-/** Last page content → footer: section rhythm (80px) below 1280px, page rhythm (128px) from 1280px. */
-export const pageFooterGap = "pt-section min-[1280px]:pt-page";
+/** Last page content → footer: section rhythm (96px mobile, 128px from 764px). */
+export const pageFooterGap = "pt-section";
 
 export function PageFooterShell({
   children,

@@ -196,7 +196,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="flex flex-col gap-10" onSubmit={handleSubmit} noValidate>
+    <form className="flex flex-col gap-12" onSubmit={handleSubmit} noValidate>
       {FIELDS.map((field) => (
         <ContactField
           key={field.id}
