@@ -34,7 +34,6 @@ import { CaseStudyNdaBanner } from "@/components/case-study/CaseStudyNdaBanner";
 import { CaseStudyNextProject } from "@/components/case-study/CaseStudyNextProject";
 import { CaseStudyParallaxImage } from "@/components/case-study/CaseStudyParallaxImage";
 import { FinalDecisionComboGraphic } from "@/components/case-study/graphics/FinalDecisionComboGraphic";
-import { TextReveal } from "@/components/TextReveal";
 import "@/components/case-study/case-study-strategy.css";
 import "@/components/case-study/graphics/mds-ecosystem.css";
 import "@/components/case-study/graphics/base-design-system.css";
@@ -86,10 +85,7 @@ function CaseStudySectionHeader({
   return (
     <header className="cs-section-heading">
       {eyebrow ? (
-        <TextReveal
-          text={eyebrow}
-          className="type-section-label text-[var(--color-body)]"
-        />
+        <p className="type-section-label text-[var(--color-body)]">{eyebrow}</p>
       ) : null}
       {title ? <TitleTag className={titleClass}>{title}</TitleTag> : null}
     </header>
