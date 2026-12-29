@@ -30,11 +30,6 @@
   }
 }
 
-/* Line masks pull the heading box up by 0.2em. Cancel that so the subtitle gap measures 32px. */
-.home-hero-h1.line-mask-reveal:has(.line-mask) {
-  margin-bottom: 0;
-}
-
 .home-hero-h1-break {
   display: block;
 }

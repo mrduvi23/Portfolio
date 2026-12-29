@@ -37,7 +37,7 @@ function LogoCharSlide({ char, delayMs }: LogoCharSlideProps) {
   return (
     <span className="inline-block h-[20px] overflow-x-visible overflow-y-clip align-top">
       <span
-        className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} group-hover:-translate-y-[30px] group-focus-visible:-translate-y-[30px]`}
+        className={`flex flex-col gap-[8px] ${NAV_LINK_MOTION} group-hover:-translate-y-[28px] group-focus-visible:-translate-y-[28px]`}
         style={{ transitionDelay: `${delayMs}ms` }}
       >
         <span className="text-[var(--color-heading)]">{glyph}</span>
@@ -175,14 +175,14 @@ function NavAnimatedLink({
     >
       <span className="relative block h-[24px] overflow-hidden">
       <span
-        className={`flex flex-col gap-[10px] ${NAV_LINK_MOTION} ${
+        className={`flex flex-col gap-[8px] ${NAV_LINK_MOTION} ${
           active
             ? showArrow
-              ? "-translate-y-[34px]"
-              : "-translate-y-[30px]"
+              ? "-translate-y-[32px]"
+              : "-translate-y-[28px]"
             : showArrow
-              ? "group-hover:-translate-y-[34px] group-focus-visible:-translate-y-[34px]"
-              : "group-hover:-translate-y-[30px] group-focus-visible:-translate-y-[30px]"
+              ? "group-hover:-translate-y-[32px] group-focus-visible:-translate-y-[32px]"
+              : "group-hover:-translate-y-[28px] group-focus-visible:-translate-y-[28px]"
         }`}
       >
         <NavLinkLabel
@@ -374,7 +374,7 @@ export function SiteHeader() {
           className="site-header__menu min-[764px]:hidden"
         >
           <div className="page-shell py-4">
-            <div className="type-body site-header__nav-link flex flex-col gap-4 text-[var(--color-body)]">
+            <div className="type-body site-header__nav-link flex flex-col gap-3 text-[var(--color-body)]">
               {nav.map((item) => (
                 <TransitionLink
                   key={item.label}

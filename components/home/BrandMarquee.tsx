@@ -12,8 +12,8 @@ import { useHeroSupportFade } from "@/components/home/HomeHeroSupport";
 import "./home-hero.css";
 
 const BRANDS = [
-  { name: "Inditex", Logo: InditexLogo, width: 73.846, height: 15 },
-  { name: "CBRE", Logo: CbreLogo, width: 63.135, height: 15 },
+  { name: "Inditex", Logo: InditexLogo, width: 78.769, height: 16 },
+  { name: "CBRE", Logo: CbreLogo, width: 67.344, height: 16 },
   { name: "Acciona", Logo: AccionaLogo, width: 62.502, height: 27 },
   { name: "Aena", Logo: AenaLogo, width: 65.492, height: 28 },
   { name: "Grupo HLA", Logo: GrupoHlaLogo, width: 52.31, height: 24 },

@@ -2,14 +2,9 @@
   opacity: 0;
 }
 
-/* The split line boxes are 0.2em taller than the plain heading. Reserve that
-   from the first paint so the hero actions do not move when the lines split. */
-.home-hero-h1.line-mask-reveal:not(:has(.line-mask)) {
-  padding-bottom: 0.2em;
-}
-
-.line-mask-reveal:has(.line-mask) {
-  margin-bottom: -0.2em;
+.line-mask-reveal__visual:has(.line-mask) {
+  display: flex;
+  flex-direction: column;
 }
 
 .line-mask {
