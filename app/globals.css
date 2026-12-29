@@ -98,7 +98,7 @@
   --cs-gap-meta-rule: 48px;
   --cs-gap-rule-label: 48px;
   --cs-gap-label-title: 8px;
-  --cs-gap-title-body: 24px;
+  --cs-gap-title-body: 16px;
   --cs-gap-body-body: 24px;
   --cs-gap-body-media: 24px;
   --cs-gap-media-media: 16px;
@@ -845,6 +845,13 @@ html[data-route-transition] .page-transition-content {
   display: flex;
   flex-direction: column;
   gap: var(--cs-gap-label-title);
+}
+
+/* Case-study section titles only. Global heading line-heights stay unchanged. */
+.cs-section-heading .type-h2,
+.cs-section-heading .type-h3,
+.cs-section-heading .type-h4 {
+  line-height: 32px;
 }
 
 .cs-blocks {
