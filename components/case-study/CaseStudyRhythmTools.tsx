@@ -82,19 +82,6 @@ export function CaseStudyRhythmTools({
     setToggleVisible(guidesDefault || requested !== null);
   }, [guidesDefault]);
 
-  useEffect(() => {
-    if (!guidesOn) return;
-    const sync = () => {
-      document.documentElement.style.setProperty(
-        "--cs-guide-shift",
-        `${-(window.scrollY % 24)}px`,
-      );
-    };
-    sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    return () => window.removeEventListener("scroll", sync);
-  }, [guidesOn]);
-
   if (!toggleVisible && !guidesOn) return null;
 
   return (

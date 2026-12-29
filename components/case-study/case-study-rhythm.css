@@ -143,8 +143,11 @@
 
 .cs-rhythm-guides {
   pointer-events: none;
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100%;
   z-index: 2147482000;
   background-image:
     repeating-linear-gradient(
@@ -161,7 +164,7 @@
       transparent 1px,
       transparent 4px
     );
-  background-position: 0 var(--cs-guide-shift, 0px);
+  background-position: 0 0;
 }
 
 .cs-rhythm-guides-toggle {

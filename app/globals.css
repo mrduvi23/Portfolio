@@ -791,6 +791,7 @@ html[data-route-transition] .page-transition-content {
 }
 
 .cs-page {
+  position: relative;
   display: flex;
   flex-direction: column;
 }
