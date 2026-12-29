@@ -215,7 +215,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       <div
         ref={maskRef}
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-[3000] bg-[var(--color-primitives-black)] will-change-transform"
+        className="pointer-events-none fixed inset-0 z-[3000] bg-[var(--neutral-900)] will-change-transform"
       />
     </div>
   );
