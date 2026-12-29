@@ -37,7 +37,7 @@ const photoSrc = {
 type Project = (typeof projects)[number];
 
 function imageFrameClasses() {
-  return "max-[763px]:h-[304px] min-[764px]:h-auto min-[764px]:w-full min-[764px]:aspect-[16/10]";
+  return "home-project-media max-[763px]:h-[304px] min-[764px]:h-auto min-[764px]:w-full min-[764px]:aspect-[16/10]";
 }
 
 function ProjectCard(project: Project) {
@@ -55,6 +55,7 @@ function ProjectCard(project: Project) {
 
   const inner = (
     <>
+      <div className="rhythm-snap">
       <ProjectCardParallaxFrame
         frameClass={frameClass}
         photo={
@@ -67,6 +68,7 @@ function ProjectCard(project: Project) {
           />
         }
       />
+      </div>
       {comingSoon ? (
         <div className="flex items-center gap-2">
           <div className="flex min-w-0 flex-1 flex-col gap-0">

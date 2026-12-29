@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import "./case-study-rhythm.css";
 
-const MEDIA_SELECTOR = ".cs-rhythm-media > *";
+const MEDIA_SELECTOR =
+  ".cs-rhythm-media > *, .rhythm-snap > *";
 
 function snapHeight(height: number) {
   return Math.ceil((height - 0.01) / 4) * 4;
@@ -52,6 +53,7 @@ export function CaseStudyRhythmTools({
 }) {
   const [guidesOn, setGuidesOn] = useState(false);
   const [toggleVisible, setToggleVisible] = useState(false);
+  const [guideHeight, setGuideHeight] = useState(0);
 
   useLayoutEffect(() => {
     snapMediaBoxes();
@@ -75,6 +77,21 @@ export function CaseStudyRhythmTools({
     };
   }, []);
 
+  useLayoutEffect(() => {
+    if (!guidesOn) return;
+    const sync = () => {
+      setGuideHeight(document.documentElement.scrollHeight);
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(document.documentElement);
+    window.addEventListener("resize", sync);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", sync);
+    };
+  }, [guidesOn]);
+
   useEffect(() => {
     const requested = guidesRequested();
     const on = requested ?? guidesDefault;
@@ -86,7 +103,13 @@ export function CaseStudyRhythmTools({
 
   return (
     <>
-      {guidesOn ? <div className="cs-rhythm-guides" aria-hidden /> : null}
+      {guidesOn ? (
+        <div
+          className="cs-rhythm-guides"
+          style={{ height: guideHeight || "100%" }}
+          aria-hidden
+        />
+      ) : null}
       {toggleVisible ? (
         <button
           type="button"

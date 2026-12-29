@@ -141,13 +141,107 @@
   line-height: 24px;
 }
 
+.site-header__menu {
+  box-shadow: inset 0 1px 0 var(--color-border);
+}
+
+.site-footer-rule {
+  height: 0;
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+.cs-rule-line {
+  height: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+.case-study-next {
+  box-shadow: inset 0 1px 0 var(--color-border);
+}
+
+.home-hero-talk,
+.download-cv-button,
+.cta-hover-fill--secondary,
+.contact-submit {
+  border-width: 0;
+}
+
+.home-hero-talk,
+.contact-submit {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklch, var(--color-primitives-white) 6%, transparent);
+}
+
+.download-cv-button,
+.cta-hover-fill--secondary {
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.contact-field__input {
+  border-bottom-width: 0;
+  box-shadow: inset 0 -1px 0 var(--color-primitives-grey-90);
+}
+
+.contact-field__input:focus,
+.contact-field__input:not(:placeholder-shown):not(:focus) {
+  box-shadow: inset 0 -1px 0 var(--color-primitives-black);
+}
+
+.contact-field__input[data-invalid="true"],
+.contact-field__input[data-invalid="true"]:focus {
+  box-shadow: inset 0 -1px 0 var(--color-warning-90);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-field__input:hover {
+    box-shadow: inset 0 -1px 0 var(--color-primitives-black);
+  }
+}
+
+.rhythm-snap {
+  container-type: inline-size;
+  width: 100%;
+}
+
+@supports (height: round(up, 1px, 4px)) {
+  @media (min-width: 764px) {
+    .rhythm-snap > .home-project-media {
+      aspect-ratio: auto;
+      height: round(up, calc(100cqw * 10 / 16), 4px);
+    }
+
+    .rhythm-snap > .about-portrait-media {
+      aspect-ratio: auto;
+      height: round(up, calc(100cqw * 723 / 571), 4px);
+    }
+
+    .rhythm-snap > .inspiration-gallery-card {
+      aspect-ratio: auto;
+      height: round(up, calc(100cqw * 384 / 400), 4px);
+    }
+  }
+
+  @media (max-width: 763px) {
+    .rhythm-snap > .about-portrait-media {
+      aspect-ratio: auto;
+      height: round(up, calc(100cqw * 433 / 341), 4px);
+    }
+
+    .rhythm-snap > .inspiration-gallery-card {
+      aspect-ratio: auto;
+      height: round(up, calc(100cqw * 222 / 341), 4px);
+    }
+  }
+}
+
 .cs-rhythm-guides {
   pointer-events: none;
   position: absolute;
   top: 0;
-  right: 0;
   left: 0;
-  height: 100%;
+  width: 100%;
   z-index: 2147482000;
   background-image:
     repeating-linear-gradient(

@@ -31,12 +31,13 @@ export function AboutView() {
               />
               <InspirationGallery>
                 {about.inspiration.galleryItems.map((item) => (
-                  <InspirationGalleryCard
-                    key={item.label}
-                    label={item.label}
-                    videoSrc={item.videoSrc}
-                    href={item.href}
-                  />
+                  <div key={item.label} className="rhythm-snap">
+                    <InspirationGalleryCard
+                      label={item.label}
+                      videoSrc={item.videoSrc}
+                      href={item.href}
+                    />
+                  </div>
                 ))}
               </InspirationGallery>
             </div>

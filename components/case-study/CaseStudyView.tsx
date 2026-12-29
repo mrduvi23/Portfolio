@@ -34,7 +34,6 @@ import { CaseStudyNdaBanner } from "@/components/case-study/CaseStudyNdaBanner";
 import { CaseStudyNextProject } from "@/components/case-study/CaseStudyNextProject";
 import { CaseStudyParallaxImage } from "@/components/case-study/CaseStudyParallaxImage";
 import { CaseStudyRhythmMedia } from "@/components/case-study/CaseStudyRhythmMedia";
-import { CaseStudyRhythmTools } from "@/components/case-study/CaseStudyRhythmTools";
 import { FinalDecisionComboGraphic } from "@/components/case-study/graphics/FinalDecisionComboGraphic";
 import "@/components/case-study/case-study-strategy.css";
 import "@/components/case-study/graphics/mds-ecosystem.css";
@@ -728,7 +727,7 @@ function CaseStudyBlockView({ block }: { block: CaseStudyBlock }) {
       return <CaseStudyImpactQuotes items={block.items} />;
     case "divider":
       return (
-        <hr className="border-0 border-t border-[var(--color-border)]" />
+        <hr className="cs-rule-line" />
       );
     default:
       return null;
@@ -839,16 +838,9 @@ function MetaValue({ value }: { value: string }) {
   );
 }
 
-export function CaseStudyView({
-  study,
-  guidesDefault = false,
-}: {
-  study: CaseStudyContent;
-  guidesDefault?: boolean;
-}) {
+export function CaseStudyView({ study }: { study: CaseStudyContent }) {
   return (
     <div className="cs-page">
-      <CaseStudyRhythmTools guidesDefault={guidesDefault} />
       <PageGrid>
         <div className={`${caseStudyContentSpan} cs-hero`}>
           <header className="cs-hero-heading">
@@ -894,7 +886,7 @@ export function CaseStudyView({
 
       <PageGrid className="cs-rule">
         <hr
-          className={`${caseStudyContentSpan} border-0 border-t border-[var(--color-border)]`}
+          className={`${caseStudyContentSpan} cs-rule-line`}
         />
       </PageGrid>
 

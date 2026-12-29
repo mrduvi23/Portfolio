@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { CaseStudyIndexOutlet } from "@/components/case-study/CaseStudyIndexOutlet";
+import { CaseStudyRhythmTools } from "@/components/case-study/CaseStudyRhythmTools";
 import { CustomCursor } from "@/components/CustomCursor";
 import { LoaderGateScript } from "@/components/LoaderGateScript";
 import { MediaLoaderBoot } from "@/components/media/MediaLoaderBoot";
@@ -57,7 +58,7 @@ export default function RootLayout({
         <LoaderGateScript />
         <MediaLoaderBoot />
       </head>
-      <body className="flex min-h-svh flex-col font-sans">
+      <body className="relative flex min-h-svh flex-col font-sans">
         <a href="#main-content" className="skip-to-content type-label">
           Skip to content
         </a>
@@ -69,6 +70,12 @@ export default function RootLayout({
           <div className="site-main flex min-h-0 flex-1 flex-col">{children}</div>
         </PageTransition>
         <CustomCursor />
+        <CaseStudyRhythmTools
+          guidesDefault={
+            process.env.VERCEL_ENV === "preview" ||
+            process.env.NODE_ENV !== "production"
+          }
+        />
       </body>
     </html>
   );
