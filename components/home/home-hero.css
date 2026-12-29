@@ -94,13 +94,14 @@
   width: 100%;
 }
 
-/* Below 764px the two hero CTAs stack, each the full width of the hero column. */
+/* Below 764px the hero CTAs stack at the desktop width, left-aligned with the hero text. */
 @media (max-width: 763px) {
   .home-hero-actions {
     display: grid;
     grid-auto-flow: row;
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
+    grid-template-columns: 172px;
+    width: 172px;
+    justify-items: stretch;
   }
 }
 
