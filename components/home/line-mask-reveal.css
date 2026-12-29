@@ -16,8 +16,8 @@
 .line-mask-inner {
   display: inline-block;
   vertical-align: top;
-  transform: translateY(calc(100% + 0.35em));
-  opacity: 0;
+  transform: translateY(110%);
+  opacity: 0.001;
 }
 
 .line-mask-reveal[data-phase="revealing"] .line-mask-inner,
@@ -28,8 +28,8 @@
 
 .line-mask-reveal[data-phase="revealing"] .line-mask-inner {
   transition:
-    transform 1s cubic-bezier(0.16, 0.8, 0.25, 1) calc(var(--line-index, 0) * 0.09s),
-    opacity 1s ease calc(var(--line-index, 0) * 0.09s);
+    transform 1.2s cubic-bezier(0.1, 0.62, 0.48, 1) calc(var(--line-index, 0) * 0.075s),
+    opacity 1.2s cubic-bezier(0.1, 0.62, 0.48, 1) calc(var(--line-index, 0) * 0.075s);
 }
 
 .line-mask-reveal__sr {

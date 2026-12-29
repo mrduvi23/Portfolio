@@ -9,8 +9,8 @@ import {
 import "./line-mask-reveal.css";
 
 const LINE_TOP_TOLERANCE_PX = 2;
-const LINE_DURATION_MS = 1000;
-const LINE_STAGGER_MS = 90;
+const LINE_DURATION_MS = 1200;
+const LINE_STAGGER_MS = 75;
 
 type RevealPhase = "ssr" | "pending" | "revealing" | "settled" | "plain";
 

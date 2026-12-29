@@ -20,9 +20,9 @@
   transition:
     transform 0.75s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 0ms),
     opacity 0.75s ease-out var(--hero-rise-delay, 0ms),
-    background-color 500ms,
-    border-color 500ms,
-    color 500ms;
+    background-color 250ms,
+    border-color 250ms,
+    color 250ms;
 }
 
 .type-section-label.hero-rise[data-rise="in"] {
@@ -98,13 +98,9 @@
 .home-hero-talk:focus-visible {
   background-color: color-mix(
     in oklch,
-    var(--color-primitives-black-dark) 86%,
-    var(--color-primitives-white)
+    var(--color-primitives-black-dark) 78%,
+    black
   );
-}
-
-.home-hero-talk[data-cta-fill="ready"]:hover {
-  background-color: var(--color-primitives-black-dark);
 }
 
 .home-brand-marquee {

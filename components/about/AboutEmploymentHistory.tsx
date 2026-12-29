@@ -3,7 +3,7 @@
 import { Fragment, useRef } from "react";
 import { DownloadCvButton } from "@/components/DownloadCvButton";
 import { EntranceReady } from "@/components/EntranceReady";
-import { IridescentTextReveal } from "@/components/IridescentTextReveal";
+import { TextReveal } from "@/components/TextReveal";
 import { LineMaskReveal } from "@/components/home/LineMaskReveal";
 import { PageGrid } from "@/components/PageLayout";
 import { about } from "@/lib/about";
@@ -34,7 +34,7 @@ export function AboutEmploymentHistory() {
           <div className="grid grid-cols-[max-content_1fr] items-baseline gap-x-10 gap-y-10 min-[764px]:hidden">
             {about.employment.map((job, index) => (
               <Fragment key={`${job.period}-${job.company}-mobile`}>
-                <IridescentTextReveal
+                <TextReveal
                   text={job.period}
                   delayMs={index * DATE_STAGGER_MS}
                   className="type-caption shrink-0 tabular-nums"
@@ -54,7 +54,7 @@ export function AboutEmploymentHistory() {
                 key={`${job.period}-${job.company}`}
                 className="flex flex-row items-baseline gap-8 min-[1025px]:grid min-[1025px]:grid-cols-7 min-[1025px]:items-baseline min-[1025px]:gap-x-0"
               >
-                <IridescentTextReveal
+                <TextReveal
                   text={job.period}
                   delayMs={index * DATE_STAGGER_MS}
                   className="type-caption shrink-0 tabular-nums min-[764px]:min-w-[178px] min-[1025px]:col-span-2 min-[1025px]:min-w-0"

@@ -231,7 +231,6 @@ export function ContactForm() {
       <CtaHoverButton
         type="submit"
         variant="primary"
-        fillEnabled={status === "idle"}
         disabled={status === "sending"}
         className={[
           "contact-submit type-label",

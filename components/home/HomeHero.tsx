@@ -6,7 +6,7 @@ import { HomeBrandLabel } from "@/components/home/HomeBrandLabel";
 import { HomeHeroActions } from "@/components/home/HomeHeroActions";
 import { HomeHeroEntrance } from "@/components/home/HomeHeroEntrance";
 import { LineMaskReveal } from "@/components/home/LineMaskReveal";
-import { IridescentTextReveal } from "@/components/IridescentTextReveal";
+import { TextReveal } from "@/components/TextReveal";
 import { PageGrid } from "@/components/PageLayout";
 import { intro } from "@/lib/content";
 import "./home-hero.css";
@@ -28,7 +28,7 @@ export function HomeHero() {
               breakAfterWord={5}
               breakClassName="home-hero-h1-break"
             />
-            <IridescentTextReveal
+            <TextReveal
               text={intro.body}
               delayMs={180}
               className="type-label max-w-[568px] text-[var(--color-body)]"

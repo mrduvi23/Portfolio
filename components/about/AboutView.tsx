@@ -6,7 +6,7 @@ import {
   InspirationGalleryCard,
 } from "@/components/about/InspirationGallery";
 import { InspirationQuote } from "@/components/about/InspirationQuote";
-import { IridescentTextReveal } from "@/components/IridescentTextReveal";
+import { TextReveal } from "@/components/TextReveal";
 import { PageGrid } from "@/components/PageLayout";
 import { about } from "@/lib/about";
 
@@ -25,7 +25,7 @@ export function AboutView() {
           </PageGrid>
           <PageGrid>
             <div className="col-span-2 flex flex-col gap-4 min-[764px]:col-span-12">
-              <IridescentTextReveal
+              <TextReveal
                 text={about.inspiration.galleryLabel}
                 className="type-label text-[var(--color-primitives-white)]"
               />

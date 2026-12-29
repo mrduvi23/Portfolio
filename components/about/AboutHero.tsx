@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { AboutPortraitReveal } from "@/components/about/AboutPortraitReveal";
 import { EntranceReady } from "@/components/EntranceReady";
-import { IridescentTextReveal } from "@/components/IridescentTextReveal";
+import { TextReveal } from "@/components/TextReveal";
 import { LineMaskReveal } from "@/components/home/LineMaskReveal";
 import { LoadingImage as Image } from "@/components/media/MediaLoader";
 import { PageGrid } from "@/components/PageLayout";
@@ -43,7 +43,7 @@ export function AboutHero() {
             className="type-h1 w-full min-w-0 text-[var(--color-heading)] min-[764px]:col-span-6"
           />
 
-          <IridescentTextReveal
+          <TextReveal
             text={about.bio}
             delayMs={180}
             tightenMultilineStagger
