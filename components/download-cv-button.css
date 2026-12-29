@@ -10,9 +10,16 @@
   color: var(--color-heading);
 }
 
-.download-cv-button:hover,
 .download-cv-button:focus-visible {
   background-color: color-mix(in oklch, var(--neutral-200) 88%, transparent);
   border-color: var(--color-border);
   color: var(--color-heading);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .download-cv-button:hover {
+    background-color: color-mix(in oklch, var(--neutral-200) 88%, transparent);
+    border-color: var(--color-border);
+    color: var(--color-heading);
+  }
 }

@@ -3,11 +3,9 @@
 import {
   getInternalNavigationHref,
   isModifiedPointerEvent,
-  isSameRoute,
 } from "@/lib/navigation";
 import { navigateWithPageTransition } from "@/lib/page-transition";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import type { ComponentProps, MouseEvent } from "react";
 
 type TransitionLinkProps = ComponentProps<typeof Link>;
@@ -18,8 +16,6 @@ export function TransitionLink({
   onClick,
   ...props
 }: TransitionLinkProps) {
-  const pathname = usePathname();
-
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
     if (event.defaultPrevented) return;
@@ -27,7 +23,6 @@ export function TransitionLink({
 
     const targetHref = getInternalNavigationHref(event.currentTarget);
     if (!targetHref) return;
-    if (isSameRoute(targetHref, pathname)) return;
 
     event.preventDefault();
     void navigateWithPageTransition(targetHref);

@@ -1,6 +1,6 @@
 "use client";
 
-import { animate } from "animejs";
+import { animate, cubicBezier } from "animejs";
 import { getLenisInstance } from "@/lib/lenis-instance";
 import { notifyLayoutSettle } from "@/lib/layout-settle";
 import { isSameRoute } from "@/lib/navigation";
@@ -18,9 +18,11 @@ import {
   type ReactNode,
 } from "react";
 
-const EASE = "inOutExpo";
-const TRANSITION_MS = 500;
-const CONTENT_ENTER_DELAY_MS = 180;
+const EASE = cubicBezier(0.23, 1, 0.32, 1);
+const CURTAIN_MS = 280;
+const CONTENT_EXIT_MS = 280;
+const CONTENT_ENTER_MS = 240;
+const CONTENT_ENTER_DELAY_MS = 40;
 
 const MASK_Y_BELOW = "100%";
 const MASK_Y_COVER = "0%";
@@ -49,6 +51,8 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const isTransitioning = useRef(false);
   const exitBeforeNavRef = useRef(false);
   const transitionGenRef = useRef(0);
+  const queuedHrefRef = useRef<string | null>(null);
+  const navigateRef = useRef<(href: string) => Promise<void>>(async () => {});
 
   pendingChildren.current = children;
   pendingPathname.current = pathname;
@@ -69,13 +73,13 @@ export function PageTransition({ children }: { children: ReactNode }) {
     await Promise.all([
       tween(mask, {
         translateY: [MASK_Y_BELOW, MASK_Y_COVER],
-        duration: TRANSITION_MS,
+        duration: CURTAIN_MS,
         ease: EASE,
       }),
       tween(content, {
         translateY: ["0%", "-30%"],
         opacity: [1, 0],
-        duration: TRANSITION_MS,
+        duration: CONTENT_EXIT_MS,
         ease: EASE,
       }),
     ]);
@@ -96,14 +100,14 @@ export function PageTransition({ children }: { children: ReactNode }) {
     await Promise.all([
       tween(mask, {
         translateY: [MASK_Y_COVER, MASK_Y_ABOVE],
-        duration: TRANSITION_MS,
+        duration: CURTAIN_MS,
         delay: 0,
         ease: EASE,
       }),
       tween(content, {
         translateY: ["30%", "0%"],
         opacity: [0, 1],
-        duration: TRANSITION_MS,
+        duration: CONTENT_ENTER_MS,
         delay: CONTENT_ENTER_DELAY_MS,
         ease: EASE,
       }),
@@ -119,13 +123,21 @@ export function PageTransition({ children }: { children: ReactNode }) {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => notifyLayoutSettle());
     });
+    const queued = queuedHrefRef.current;
+    if (!queued) return;
+    queuedHrefRef.current = null;
+    if (!isSameRoute(queued, displayedPathname.current)) {
+      void navigateRef.current(queued);
+    }
   }, []);
 
   const navigate = useCallback(
     async (href: string) => {
-      if (isTransitioning.current) return;
-      if (isSameRoute(href, pathname)) {
-        router.push(href);
+      if (isTransitioning.current) {
+        queuedHrefRef.current = href;
+        return;
+      }
+      if (isSameRoute(href, displayedPathname.current)) {
         return;
       }
 
@@ -137,14 +149,25 @@ export function PageTransition({ children }: { children: ReactNode }) {
       try {
         await runExitPhase();
         if (gen !== transitionGenRef.current) return;
-        router.push(href);
+        const nextHref = queuedHrefRef.current ?? href;
+        queuedHrefRef.current = null;
+        if (isSameRoute(nextHref, displayedPathname.current)) {
+          await runEnterPhase();
+          if (gen === transitionGenRef.current) finishTransition();
+          return;
+        }
+        router.push(nextHref);
       } catch {
+        const nextHref = queuedHrefRef.current ?? href;
+        queuedHrefRef.current = null;
         if (gen === transitionGenRef.current) finishTransition();
-        router.push(href);
+        router.push(nextHref);
       }
     },
-    [pathname, router, runExitPhase, finishTransition],
+    [router, runExitPhase, runEnterPhase, finishTransition],
   );
+
+  navigateRef.current = navigate;
 
   useEffect(() => {
     registerPageTransition(navigate);

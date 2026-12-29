@@ -2,6 +2,9 @@
   position: relative;
   isolation: isolate;
   border-radius: var(--radius-base);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
   transition:
     background-color 0.25s ease,
     border-color 0.25s cubic-bezier(0.11, 0.61, 0.5, 0.99),
@@ -20,13 +23,22 @@
   color: var(--color-primitives-white);
 }
 
-.cta-hover-fill--primary:hover,
 .cta-hover-fill--primary:focus-visible {
   background-color: color-mix(
     in oklch,
     var(--color-primitives-black-dark) 78%,
     black
   );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-hover-fill--primary:hover {
+    background-color: color-mix(
+      in oklch,
+      var(--color-primitives-black-dark) 78%,
+      black
+    );
+  }
 }
 
 .cta-hover-fill--secondary {
@@ -42,11 +54,18 @@
   transition-duration: 0.15s;
 }
 
-.cta-hover-fill--secondary:hover,
 .cta-hover-fill--secondary:focus-visible {
   background-color: color-mix(in oklch, var(--neutral-200) 88%, transparent);
   border-color: var(--color-border);
   color: var(--color-heading);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-hover-fill--secondary:hover {
+    background-color: color-mix(in oklch, var(--neutral-200) 88%, transparent);
+    border-color: var(--color-border);
+    color: var(--color-heading);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

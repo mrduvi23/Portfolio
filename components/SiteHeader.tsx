@@ -355,7 +355,7 @@ export function SiteHeader() {
         <button
           ref={menuButtonRef}
           type="button"
-          className="flex h-10 w-10 shrink-0 items-center justify-center text-[var(--color-heading)] transition-transform duration-150 ease-out active:scale-[0.96] min-[764px]:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center text-[var(--color-heading)] transition-transform duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] min-[764px]:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}

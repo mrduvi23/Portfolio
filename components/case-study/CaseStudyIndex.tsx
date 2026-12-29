@@ -8,7 +8,7 @@ import {
 import type { CaseStudyNavItem } from "@/lib/case-studies/types";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 
-const SUBSECTION_COLLAPSE_MS = 420;
+const SUBSECTION_COLLAPSE_MS = 200;
 
 function GapTick({
   variant,

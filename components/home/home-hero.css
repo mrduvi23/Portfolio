@@ -82,13 +82,22 @@
   }
 }
 
-.home-hero-talk:hover,
 .home-hero-talk:focus-visible {
   background-color: color-mix(
     in oklch,
     var(--color-primitives-black-dark) 78%,
     black
   );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-hero-talk:hover {
+    background-color: color-mix(
+      in oklch,
+      var(--color-primitives-black-dark) 78%,
+      black
+    );
+  }
 }
 
 .home-brand-marquee {

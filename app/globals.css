@@ -1,6 +1,22 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant group-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:is(:where(.group):hover *) {
+      @slot;
+    }
+  }
+}
+
 /**
  * Breakpoint map used by layout:
  * - bp-xs:    0–763px
@@ -428,7 +444,8 @@ html[data-route-transition] .page-transition-content {
   z-index: 40;
   width: 100%;
   transform: translate3d(0, 0, 0);
-  transition: transform 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+  transition: transform 240ms cubic-bezier(0.77, 0, 0.175, 1);
+  padding-top: env(safe-area-inset-top, 0px);
   will-change: transform;
   /* Match production main's rendered navbar stroke, without retuning page borders. */
   --color-border: oklch(0.961 0 0);
@@ -509,7 +526,7 @@ html[data-route-transition] .page-transition-content {
 
 .site-header[data-scroll-state="hidden"] {
   transform: translate3d(0, -100%, 0);
-  transition-delay: 0.2s;
+  transition-delay: 80ms;
   pointer-events: none;
 }
 
@@ -532,11 +549,13 @@ html[data-route-transition] .page-transition-content {
 
 /* Clears the fixed bar. The page gap below the bar is separate. */
 .site-main {
-  padding-top: var(--site-header-height);
+  padding-top: calc(var(--site-header-height) + env(safe-area-inset-top, 0px));
 }
 
 .scroll-mt-header {
-  scroll-margin-top: var(--site-header-scroll-offset);
+  scroll-margin-top: calc(
+    var(--site-header-scroll-offset) + env(safe-area-inset-top, 0px)
+  );
 }
 
 .page-shell {

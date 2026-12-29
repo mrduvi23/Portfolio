@@ -137,9 +137,8 @@
 .case-study-index__group--closing .case-study-index__sub-item {
   opacity: 0;
   transform: translateY(-3px);
-  transition-delay: calc(
-    (var(--sub-count, 1) - 1 - var(--sub-index, 0)) * var(--sub-exit-stagger)
-  );
+  transition-duration: 0.2s;
+  transition-delay: 0ms;
 }
 
 .case-study-index__label {
@@ -157,10 +156,15 @@
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
-.case-study-index:hover .case-study-index__label,
 .case-study-index__label--visible,
 .case-study-index__label--active {
   opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-study-index:hover .case-study-index__label {
+    opacity: 1;
+  }
 }
 
 .case-study-index__label--active {
