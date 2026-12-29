@@ -33,6 +33,8 @@ import { CaseStudyDsBrandsAuditMedia } from "@/components/case-study/CaseStudyDs
 import { CaseStudyNdaBanner } from "@/components/case-study/CaseStudyNdaBanner";
 import { CaseStudyNextProject } from "@/components/case-study/CaseStudyNextProject";
 import { CaseStudyParallaxImage } from "@/components/case-study/CaseStudyParallaxImage";
+import { CaseStudyRhythmMedia } from "@/components/case-study/CaseStudyRhythmMedia";
+import { CaseStudyRhythmTools } from "@/components/case-study/CaseStudyRhythmTools";
 import { FinalDecisionComboGraphic } from "@/components/case-study/graphics/FinalDecisionComboGraphic";
 import "@/components/case-study/case-study-strategy.css";
 import "@/components/case-study/graphics/mds-ecosystem.css";
@@ -124,9 +126,13 @@ function CaseStudyMediaPairWithCaptions({
       {[0, 1].map((index) => (
         <div key={index} className="case-study-media-pair-captions__item">
           {navBarStacks?.[index] ? (
-            <CaseStudyUciNamingNavBarFrame images={navBarStacks[index]} />
+            <CaseStudyRhythmMedia>
+              <CaseStudyUciNamingNavBarFrame images={navBarStacks[index]} />
+            </CaseStudyRhythmMedia>
           ) : (
-            <div className="case-study-placeholder-frame case-study-placeholder-frame--half" aria-hidden />
+            <CaseStudyRhythmMedia>
+              <div className="case-study-placeholder-frame case-study-placeholder-frame--half" aria-hidden />
+            </CaseStudyRhythmMedia>
           )}
           {isList ? (
             <ul className="type-body list-disc space-y-0 pl-6 text-[var(--color-body)]">
@@ -137,7 +143,7 @@ function CaseStudyMediaPairWithCaptions({
               ))}
             </ul>
           ) : (
-            <p className="type-body text-pretty text-[var(--color-body)]">
+            <p className="cs-caption type-body text-pretty text-[var(--color-body)]">
               {(columns as string[])[index]}
             </p>
           )}
@@ -179,9 +185,16 @@ function CaseStudySectionBlocks({ blocks }: { blocks: CaseStudyBlock[] }) {
       continue;
     }
 
+    const kind = caseStudyBlockKind(block);
     rendered.push(
-      <div key={`${block.type}-${index}`} data-cs={caseStudyBlockKind(block)}>
-        <CaseStudyBlockView block={block} />
+      <div key={`${block.type}-${index}`} data-cs={kind}>
+        {block.type === "media" && block.layout !== "pair" ? (
+          <CaseStudyRhythmMedia>
+            <CaseStudyBlockView block={block} />
+          </CaseStudyRhythmMedia>
+        ) : (
+          <CaseStudyBlockView block={block} />
+        )}
       </div>,
     );
   }
@@ -338,8 +351,12 @@ function CaseStudyMedia({ block }: { block: Extract<CaseStudyBlock, { type: "med
   if (block.layout === "pair") {
     return (
       <div className="grid grid-cols-1 gap-4 min-[764px]:grid-cols-2">
-        <CaseStudyPlaceholderBox layout="half" />
-        <CaseStudyPlaceholderBox layout="half" />
+        <CaseStudyRhythmMedia>
+          <CaseStudyPlaceholderBox layout="half" />
+        </CaseStudyRhythmMedia>
+        <CaseStudyRhythmMedia>
+          <CaseStudyPlaceholderBox layout="half" />
+        </CaseStudyRhythmMedia>
       </div>
     );
   }
@@ -514,7 +531,7 @@ function CaseStudyMediaText({
 
   return (
     <div className="cs-media-text">
-      {media}
+      <CaseStudyRhythmMedia>{media}</CaseStudyRhythmMedia>
       <div className="flex flex-col gap-2">
         {block.heading ? (
           <p className="type-h5 text-[var(--color-heading)]">{block.heading}</p>
@@ -822,9 +839,16 @@ function MetaValue({ value }: { value: string }) {
   );
 }
 
-export function CaseStudyView({ study }: { study: CaseStudyContent }) {
+export function CaseStudyView({
+  study,
+  guidesDefault = false,
+}: {
+  study: CaseStudyContent;
+  guidesDefault?: boolean;
+}) {
   return (
     <div className="cs-page">
+      <CaseStudyRhythmTools guidesDefault={guidesDefault} />
       <PageGrid>
         <div className={`${caseStudyContentSpan} cs-hero`}>
           <header className="cs-hero-heading">
@@ -837,20 +861,24 @@ export function CaseStudyView({ study }: { study: CaseStudyContent }) {
           </header>
 
           {study.heroVideo ? (
-            <CaseStudyHeroVideo
-              src={study.heroVideo}
-              poster={study.heroImage}
-              alt={study.heroImageAlt}
-            />
+            <CaseStudyRhythmMedia>
+              <CaseStudyHeroVideo
+                src={study.heroVideo}
+                poster={study.heroImage}
+                alt={study.heroImageAlt}
+              />
+            </CaseStudyRhythmMedia>
           ) : (
-            <CaseStudyMedia
-              block={{
-                type: "media",
-                variant: "image",
-                src: study.heroImage,
-                alt: study.heroImageAlt,
-              }}
-            />
+            <CaseStudyRhythmMedia>
+              <CaseStudyMedia
+                block={{
+                  type: "media",
+                  variant: "image",
+                  src: study.heroImage,
+                  alt: study.heroImageAlt,
+                }}
+              />
+            </CaseStudyRhythmMedia>
           )}
 
           <div className="cs-meta">

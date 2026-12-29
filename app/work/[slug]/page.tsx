@@ -78,7 +78,13 @@ export default async function WorkCasePage({ params }: Props) {
     <>
       <PageMain className={pageContentTopOffset}>
         {study ? (
-          <CaseStudyView study={study} />
+          <CaseStudyView
+            study={study}
+            guidesDefault={
+              process.env.VERCEL_ENV === "preview" ||
+              process.env.NODE_ENV !== "production"
+            }
+          />
         ) : (
           <CaseStudyPlaceholder title={project.title} meta={project.meta} />
         )}
