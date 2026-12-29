@@ -1,7 +1,7 @@
 .download-cv-button {
   background-color: color-mix(
     in oklch,
-    var(--color-nav-bg) 76%,
+    var(--neutral-100) 76%,
     transparent
   );
   -webkit-backdrop-filter: blur(16px);
@@ -12,7 +12,7 @@
 
 .download-cv-button:hover,
 .download-cv-button:focus-visible {
-  background-color: color-mix(in oklch, var(--neutral-100) 88%, transparent);
+  background-color: color-mix(in oklch, var(--neutral-200) 88%, transparent);
   border-color: var(--color-border);
   color: var(--color-heading);
 }
