@@ -13,7 +13,9 @@ import "./cta-iridescent-ring.css";
 
 const FILL_ACTIVE_CLASS = "is-cta-fill-active";
 const FILL_SETTLED_CLASS = "is-cta-fill-settled";
+const RING_EXIT_CLASS = "is-cta-ring-exit";
 const FILL_SETTLE_MS = 720;
+const RING_EXIT_MS = 580;
 
 function canUseDirectionalFill() {
   return (
@@ -41,7 +43,7 @@ function useCtaDirectionalFill(
     if (!el) return;
 
     if (!enabled) {
-      el.classList.remove(FILL_ACTIVE_CLASS, FILL_SETTLED_CLASS);
+      el.classList.remove(FILL_ACTIVE_CLASS, FILL_SETTLED_CLASS, RING_EXIT_CLASS);
       el.removeAttribute("data-cta-fill");
       return;
     }
@@ -49,15 +51,22 @@ function useCtaDirectionalFill(
     const hoverMq = window.matchMedia("(hover: hover)");
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     let settleTimer = 0;
+    let ringExitTimer = 0;
 
     const clearSettle = () => {
       window.clearTimeout(settleTimer);
       el.classList.remove(FILL_SETTLED_CLASS);
     };
 
+    const clearRingExit = () => {
+      window.clearTimeout(ringExitTimer);
+      el.classList.remove(RING_EXIT_CLASS);
+    };
+
     const onEnter = (event: PointerEvent) => {
       if (!canUseDirectionalFill() || event.pointerType !== "mouse") return;
       clearSettle();
+      clearRingExit();
       setFillOrigin(el, event.clientX, event.clientY);
       el.classList.add(FILL_ACTIVE_CLASS);
       settleTimer = window.setTimeout(() => {
@@ -70,14 +79,20 @@ function useCtaDirectionalFill(
     const onLeave = (event: PointerEvent) => {
       if (!canUseDirectionalFill() || event.pointerType !== "mouse") return;
       clearSettle();
+      clearRingExit();
       setFillOrigin(el, event.clientX, event.clientY);
       el.classList.remove(FILL_ACTIVE_CLASS);
+      el.classList.add(RING_EXIT_CLASS);
+      ringExitTimer = window.setTimeout(() => {
+        el.classList.remove(RING_EXIT_CLASS);
+      }, RING_EXIT_MS);
     };
 
     const syncListeners = () => {
       el.removeEventListener("pointerenter", onEnter);
       el.removeEventListener("pointerleave", onLeave);
       clearSettle();
+      clearRingExit();
       el.classList.remove(FILL_ACTIVE_CLASS);
 
       if (!canUseDirectionalFill()) {
@@ -100,6 +115,7 @@ function useCtaDirectionalFill(
       el.removeEventListener("pointerenter", onEnter);
       el.removeEventListener("pointerleave", onLeave);
       clearSettle();
+      clearRingExit();
       el.classList.remove(FILL_ACTIVE_CLASS);
     };
   }, [ref, enabled]);

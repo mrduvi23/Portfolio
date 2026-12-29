@@ -5,13 +5,27 @@
   initial-value: 0.01%;
 }
 
+/* Let the 2px ring paint across the 1px border instead of clipping to the padding edge. */
+.cta-hover-fill {
+  overflow: clip;
+  overflow-clip-margin: 1px;
+  border-radius: var(--radius-base);
+}
+
+/* Wave clips to the same outer curve as the button. Inset stays 0 so the fill origin does not move. */
+.cta-hover-fill__layers {
+  border-radius: inherit;
+  overflow: hidden;
+}
+
 .cta-hover-fill::after {
   content: "";
   position: absolute;
   inset: -1px;
   z-index: 2;
   box-sizing: border-box;
-  border-radius: inherit;
+  /* Outer curve matches the button. Padding 2px leaves an inner radius of max(0, 2px - 2px). */
+  border-radius: var(--radius-base);
   padding: 2px;
   background: linear-gradient(
     135deg,
@@ -72,7 +86,12 @@
 .cta-hover-fill.contact-submit:focus-visible,
 .cta-hover-fill--secondary:hover,
 .cta-hover-fill--secondary:focus-visible,
-.cta-hover-fill--secondary.is-cta-fill-settled:hover {
+.cta-hover-fill--secondary.is-cta-fill-settled:hover,
+.cta-hover-fill.is-cta-ring-exit,
+.cta-hover-fill.home-hero-talk.is-cta-ring-exit,
+.cta-hover-fill.download-cv-button.is-cta-ring-exit,
+.cta-hover-fill.contact-submit.is-cta-ring-exit,
+.cta-hover-fill--secondary.is-cta-ring-exit {
   border-color: transparent;
   background-clip: padding-box;
   transition-delay: 0s, 0s, 0s;
