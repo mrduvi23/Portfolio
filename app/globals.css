@@ -48,21 +48,20 @@
   --color-blue-itx: oklch(0.555 0.247 274.302);
   --color-blue-itx-60: oklch(0.555 0.247 274.302 / 60%);
 
-  /**
-   * Iridescent CTA hover colors from the loader's original Blender sources,
-   * before the color-blend nodes. Sequence: ice cyan → periwinkle → orchid → peach.
-   * CtaHoverFill keeps these pastel values and its existing hover behavior.
-   */
-  --color-iridescent-blue: #afecfd;
-  --color-iridescent-lavender: #c1c9fb;
-  --color-iridescent-rose: #f5c3fb;
-  --color-iridescent-peach: #fedcbf;
-
   /** Electric iridescent wipe for body text reveal. */
   --irid-cyan: oklch(0.76 0.16 210);
   --irid-indigo: oklch(0.62 0.24 268);
   --irid-orchid: oklch(0.68 0.26 325);
   --irid-coral: oklch(0.75 0.19 45);
+
+  /**
+   * CTA hover wave and ring. Same electric hues as the body-text wipe:
+   * cyan, periwinkle, pink, peach.
+   */
+  --color-iridescent-blue: var(--irid-cyan);
+  --color-iridescent-lavender: var(--irid-indigo);
+  --color-iridescent-rose: var(--irid-orchid);
+  --color-iridescent-peach: var(--irid-coral);
 
   /** Warning / orange scale — hue 55 */
   --color-warning-10: oklch(0.991 0.009 55);

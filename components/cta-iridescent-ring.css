@@ -45,20 +45,54 @@
   transition: none;
 }
 
+/* Keep the resting border from painting over the ring while it hides. */
+.cta-hover-fill,
+.cta-hover-fill.home-hero-talk,
+.cta-hover-fill.download-cv-button,
+.cta-hover-fill.contact-submit {
+  transition-property: color, background-color, border-color;
+  transition-duration: 0.5s, 0.5s, 0s;
+  transition-delay: 0s, 0s, 0.58s;
+}
+
+/* Keep the light label white until the dark fill has finished leaving. */
+.cta-hover-fill.cta-hover-fill--secondary,
+.cta-hover-fill.download-cv-button {
+  transition-delay: 0.58s, 0s, 0.58s;
+}
+
 .cta-hover-fill:hover,
 .cta-hover-fill:focus-visible,
 .cta-hover-fill.home-hero-talk:hover,
 .cta-hover-fill.home-hero-talk:focus-visible,
 .cta-hover-fill.download-cv-button:hover,
 .cta-hover-fill.download-cv-button:focus-visible,
+.cta-hover-fill.download-cv-button.is-cta-fill-settled:hover,
 .cta-hover-fill.contact-submit:hover,
-.cta-hover-fill.contact-submit:focus-visible {
+.cta-hover-fill.contact-submit:focus-visible,
+.cta-hover-fill--secondary:hover,
+.cta-hover-fill--secondary:focus-visible,
+.cta-hover-fill--secondary.is-cta-fill-settled:hover {
   border-color: transparent;
   background-clip: padding-box;
+  transition-delay: 0s, 0s, 0s;
 }
 
 .cta-hover-fill:focus-visible {
   outline: none;
+}
+
+/*
+ * White labels cross the electric wave, and the secondary label also
+ * crosses the still-light rest surface. A dark halo keeps the glyphs readable.
+ */
+.cta-hover-fill:hover .cta-hover-fill__label,
+.cta-hover-fill:focus-visible .cta-hover-fill__label {
+  text-shadow:
+    -1px 0 1px rgb(0 0 0 / 0.9),
+    1px 0 1px rgb(0 0 0 / 0.9),
+    0 -1px 1px rgb(0 0 0 / 0.9),
+    0 1px 1px rgb(0 0 0 / 0.9);
 }
 
 .cta-hover-fill:disabled::after,

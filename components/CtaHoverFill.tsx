@@ -9,6 +9,7 @@ import {
   type RefObject,
 } from "react";
 import "./cta-hover-fill.css";
+import "./cta-iridescent-ring.css";
 
 const FILL_ACTIVE_CLASS = "is-cta-fill-active";
 const FILL_SETTLED_CLASS = "is-cta-fill-settled";

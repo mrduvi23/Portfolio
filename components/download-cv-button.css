@@ -7,7 +7,7 @@
 .download-cv-button:hover,
 .download-cv-button:focus-visible {
   background-color: var(--color-primitives-black-dark);
-  border-color: var(--color-primitives-black-dark);
+  border-color: transparent;
   color: var(--color-primitives-white);
 }
 
