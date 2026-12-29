@@ -1,40 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useHomeHeroEntranceReady } from "@/components/home/HomeHeroEntrance";
-import { prefersReducedMotion } from "@/lib/hero-entrance";
+import { useHeroSupportFade } from "@/components/home/HomeHeroSupport";
 
 export function HomeBrandLabel() {
-  const entranceReady = useHomeHeroEntranceReady();
-  const [phase, setPhase] = useState<"ssr" | "pending" | "in" | "settled">(
-    "ssr",
-  );
-
-  useEffect(() => {
-    if (prefersReducedMotion()) {
-      setPhase("settled");
-      return;
-    }
-    setPhase("pending");
-  }, []);
-
-  useEffect(() => {
-    if (entranceReady !== true || phase !== "pending" || prefersReducedMotion())
-      return;
-    setPhase("in");
-  }, [entranceReady, phase]);
-
-  useEffect(() => {
-    if (phase !== "in") return;
-    const timeoutId = window.setTimeout(() => setPhase("settled"), 400 + 750 + 40);
-    return () => window.clearTimeout(timeoutId);
-  }, [phase]);
+  const fade = useHeroSupportFade();
 
   return (
     <p
-      className="type-label hero-rise shrink-0 text-[var(--color-body)]"
-      data-rise={phase === "ssr" ? undefined : phase}
-      style={{ ["--hero-rise-delay" as string]: "400ms" }}
+      className="hero-support type-label shrink-0 text-[var(--color-body)]"
+      data-fade={fade === "ssr" ? undefined : fade}
     >
       Top brands{" "}
       <br className="hidden min-[764px]:inline" />

@@ -5,49 +5,26 @@
   color: var(--color-primitives-white);
 }
 
-.hero-rise[data-rise="pending"] {
+.hero-support[data-fade="pending"] {
   opacity: 0;
-  transform: translateY(14px);
+  pointer-events: none;
 }
 
-.hero-rise[data-rise="in"] {
+.hero-support[data-fade="in"] {
   opacity: 1;
-  transform: none;
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.home-hero-talk.hero-rise[data-rise="in"],
-.download-cv-button.hero-rise[data-rise="in"] {
-  transition:
-    transform 0.75s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 0ms),
-    opacity 0.75s ease-out var(--hero-rise-delay, 0ms),
-    background-color 250ms,
-    border-color 250ms,
-    color 250ms;
-}
-
-.type-section-label.hero-rise[data-rise="in"] {
-  transition:
-    transform 0.75s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 0ms),
-    opacity 0.75s ease-out var(--hero-rise-delay, 0ms);
-}
-
-.home-brand-marquee.hero-rise[data-rise="in"] {
-  transition:
-    transform 0.8s cubic-bezier(0.16, 0.8, 0.25, 1) var(--hero-rise-delay, 480ms),
-    opacity 0.8s ease-out var(--hero-rise-delay, 480ms);
-}
-
-.hero-rise[data-rise="settled"] {
+.hero-support[data-fade="settled"] {
   opacity: 1;
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-rise[data-rise="pending"],
-  .hero-rise[data-rise="in"],
-  .hero-rise[data-rise="settled"] {
+  .hero-support[data-fade="pending"],
+  .hero-support[data-fade="in"],
+  .hero-support[data-fade="settled"] {
     opacity: 1;
-    transform: none;
+    pointer-events: auto;
     transition: none;
   }
 }

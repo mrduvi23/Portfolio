@@ -28,8 +28,10 @@
 
 .line-mask-reveal[data-phase="revealing"] .line-mask-inner {
   transition:
-    transform 1.2s cubic-bezier(0.1, 0.62, 0.48, 1) calc(var(--line-index, 0) * 0.075s),
-    opacity 1.2s cubic-bezier(0.1, 0.62, 0.48, 1) calc(var(--line-index, 0) * 0.075s);
+    transform var(--line-duration, 0.6s) cubic-bezier(0.1, 0.62, 0.48, 1)
+      var(--line-delay, 0ms),
+    opacity var(--line-duration, 0.6s) cubic-bezier(0.1, 0.62, 0.48, 1)
+      var(--line-delay, 0ms);
 }
 
 .line-mask-reveal__sr {

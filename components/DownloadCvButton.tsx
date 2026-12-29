@@ -9,11 +9,11 @@ export const CTA_BUTTON_TYPE =
 
 export function DownloadCvButton({
   className,
-  "data-rise": dataRise,
+  "data-fade": dataFade,
   style,
 }: {
   className?: string;
-  "data-rise"?: string;
+  "data-fade"?: string;
   style?: CSSProperties;
 }) {
   return (
@@ -24,7 +24,7 @@ export function DownloadCvButton({
       className={["download-cv-button site-hit-link relative w-fit", CTA_BUTTON_TYPE, className]
         .filter(Boolean)
         .join(" ")}
-      data-rise={dataRise}
+      data-fade={dataFade}
       style={style}
     >
       Download resume

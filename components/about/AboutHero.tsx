@@ -46,7 +46,6 @@ export function AboutHero() {
           <TextReveal
             text={about.bio}
             delayMs={180}
-            tightenMultilineStagger
             className="type-body min-w-0 w-[80%] self-end text-pretty min-[764px]:w-auto min-[764px]:self-auto min-[764px]:col-span-4 min-[764px]:col-start-2"
           />
         </div>

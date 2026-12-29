@@ -3,7 +3,7 @@
   isolation: isolate;
   border-radius: var(--radius-base);
   transition:
-    background-color 0.25s cubic-bezier(0.11, 0.61, 0.5, 0.99),
+    background-color 0.25s ease,
     border-color 0.25s cubic-bezier(0.11, 0.61, 0.5, 0.99),
     color 0.25s cubic-bezier(0.11, 0.61, 0.5, 0.99);
 }

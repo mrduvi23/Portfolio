@@ -6,11 +6,10 @@ import {
   prefersReducedMotion,
   waitForHeroEntrance,
 } from "@/lib/hero-entrance";
+import { lineRevealDelayMs } from "@/lib/line-reveal";
 import "./text-reveal.css";
 
-const LINE_DURATION_MS = 1200;
-const LINE_STAGGER_MS = 75;
-const MULTILINE_STAGGER_MS = 75;
+const LINE_DURATION_MS = 600;
 const LINE_TOP_TOLERANCE_PX = 2;
 
 type RevealPhase = "ssr" | "pending" | "revealing" | "settled" | "plain";
@@ -19,8 +18,6 @@ type TextRevealProps = {
   text: string;
   className?: string;
   delayMs?: number;
-  lineStaggerMs?: number;
-  tightenMultilineStagger?: boolean;
 };
 
 function splitWords(text: string) {
@@ -50,8 +47,6 @@ export function TextReveal({
   text,
   className,
   delayMs = 0,
-  lineStaggerMs,
-  tightenMultilineStagger = false,
 }: TextRevealProps) {
   const rootRef = useRef<HTMLParagraphElement>(null);
   const visualRef = useRef<HTMLSpanElement>(null);
@@ -181,13 +176,8 @@ export function TextReveal({
 
   useEffect(() => {
     if (phase !== "revealing" || !lineTexts) return;
-    const staggerMs =
-      lineStaggerMs ??
-      (tightenMultilineStagger && lineTexts.length > 2
-        ? MULTILINE_STAGGER_MS
-        : LINE_STAGGER_MS);
     const totalMs =
-      LINE_DURATION_MS + Math.max(0, lineTexts.length - 1) * staggerMs;
+      LINE_DURATION_MS + lineRevealDelayMs(Math.max(0, lineTexts.length - 1));
     const timeoutId = window.setTimeout(() => {
       const root = rootRef.current;
       if (root) completedWidthRef.current = root.getBoundingClientRect().width;
@@ -195,15 +185,10 @@ export function TextReveal({
       setPhase("settled");
     }, totalMs + 40);
     return () => window.clearTimeout(timeoutId);
-  }, [lineStaggerMs, lineTexts, phase, tightenMultilineStagger]);
+  }, [lineTexts, phase]);
 
   const showPlain = phase === "ssr" || phase === "plain";
   const rootClassName = ["text-reveal", className].filter(Boolean).join(" ");
-  const staggerMs =
-    lineStaggerMs ??
-    (tightenMultilineStagger && (lineTexts?.length ?? 0) > 2
-      ? MULTILINE_STAGGER_MS
-      : LINE_STAGGER_MS);
 
   return (
     <p
@@ -228,8 +213,7 @@ export function TextReveal({
                     <span
                       className="text-reveal__inner"
                       style={{
-                        ["--line-index" as string]: index,
-                        ["--line-stagger" as string]: `${staggerMs}ms`,
+                        ["--line-delay" as string]: `${lineRevealDelayMs(index)}ms`,
                       }}
                     >
                       {line}
