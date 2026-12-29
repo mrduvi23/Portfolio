@@ -27,7 +27,7 @@ export function DownloadCvButton({
       data-rise={dataRise}
       style={style}
     >
-      Download CV
+      Download resume
       <DownloadIcon className="shrink-0" />
     </CtaHoverAnchor>
   );
