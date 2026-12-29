@@ -10,6 +10,7 @@
   overflow: clip;
   overflow-clip-margin: 1px;
   border-radius: var(--radius-base);
+  --cta-label-shadow: 0 0 4px rgb(0 0 0 / 0.45);
 }
 
 /* Wave clips to the same outer curve as the button. Inset stays 0 so the fill origin does not move. */
@@ -107,11 +108,7 @@
  */
 .cta-hover-fill:hover .cta-hover-fill__label,
 .cta-hover-fill:focus-visible .cta-hover-fill__label {
-  text-shadow:
-    -1px 0 1px rgb(0 0 0 / 0.9),
-    1px 0 1px rgb(0 0 0 / 0.9),
-    0 -1px 1px rgb(0 0 0 / 0.9),
-    0 1px 1px rgb(0 0 0 / 0.9);
+  text-shadow: var(--cta-label-shadow);
 }
 
 .cta-hover-fill:disabled::after,
