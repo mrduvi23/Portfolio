@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useLayoutEffect } from "react";
 import "./case-study-rhythm.css";
 
-const MEDIA_SELECTOR =
-  ".cs-rhythm-media > *, .rhythm-snap > *";
+const MEDIA_SELECTOR = ".cs-rhythm-media > *, .rhythm-snap > *";
 
 function snapHeight(height: number) {
   return Math.ceil((height - 0.01) / 4) * 4;
@@ -39,22 +38,7 @@ function alignCaptionBaselines() {
   });
 }
 
-function guidesRequested() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("guides") === "1") return true;
-  if (params.get("guides") === "0") return false;
-  return null;
-}
-
-export function CaseStudyRhythmTools({
-  guidesDefault,
-}: {
-  guidesDefault: boolean;
-}) {
-  const [guidesOn, setGuidesOn] = useState(false);
-  const [toggleVisible, setToggleVisible] = useState(false);
-  const [guideHeight, setGuideHeight] = useState(0);
-
+export function CaseStudyRhythmTools() {
   useLayoutEffect(() => {
     snapMediaBoxes();
     alignCaptionBaselines();
@@ -77,49 +61,5 @@ export function CaseStudyRhythmTools({
     };
   }, []);
 
-  useLayoutEffect(() => {
-    if (!guidesOn) return;
-    const sync = () => {
-      setGuideHeight(document.documentElement.scrollHeight);
-    };
-    sync();
-    const observer = new ResizeObserver(sync);
-    observer.observe(document.documentElement);
-    window.addEventListener("resize", sync);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", sync);
-    };
-  }, [guidesOn]);
-
-  useEffect(() => {
-    const requested = guidesRequested();
-    const on = requested ?? guidesDefault;
-    setGuidesOn(on);
-    setToggleVisible(guidesDefault || requested !== null);
-  }, [guidesDefault]);
-
-  if (!toggleVisible && !guidesOn) return null;
-
-  return (
-    <>
-      {guidesOn ? (
-        <div
-          className="cs-rhythm-guides"
-          style={{ height: guideHeight || "100%" }}
-          aria-hidden
-        />
-      ) : null}
-      {toggleVisible ? (
-        <button
-          type="button"
-          className="cs-rhythm-guides-toggle"
-          aria-pressed={guidesOn}
-          onClick={() => setGuidesOn((value) => !value)}
-        >
-          {guidesOn ? "Hide rhythm guides" : "Show rhythm guides"}
-        </button>
-      ) : null}
-    </>
-  );
+  return null;
 }
