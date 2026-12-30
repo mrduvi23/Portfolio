@@ -6,11 +6,11 @@ import {
   prefersReducedMotion,
   waitForHeroEntrance,
 } from "@/lib/hero-entrance";
+import { lineRevealDelayMs } from "@/lib/line-reveal";
 import "./line-mask-reveal.css";
 
 const LINE_TOP_TOLERANCE_PX = 2;
-const LINE_DURATION_MS = 1000;
-const LINE_STAGGER_MS = 90;
+const DEFAULT_LINE_DURATION_MS = 600;
 
 type RevealPhase = "ssr" | "pending" | "revealing" | "settled" | "plain";
 
@@ -18,6 +18,12 @@ type LineMaskRevealProps = {
   text: string;
   className?: string;
   as?: "h1" | "h2";
+  /** Insert a line break after this word index. Visibility is controlled by `breakClassName`. */
+  breakAfterWord?: number;
+  breakClassName?: string;
+  /** Home hero H1 stays at 1200ms. Other line reveals use 600ms. */
+  durationMs?: number;
+  onRevealStart?: (lastLineDelayMs: number) => void;
 };
 
 function splitWords(text: string) {
@@ -47,6 +53,10 @@ export function LineMaskReveal({
   text,
   className,
   as = "h1",
+  breakAfterWord,
+  breakClassName,
+  durationMs = DEFAULT_LINE_DURATION_MS,
+  onRevealStart,
 }: LineMaskRevealProps) {
   const Tag = as;
   const rootRef = useRef<HTMLHeadingElement>(null);
@@ -113,6 +123,7 @@ export function LineMaskReveal({
       const wordEls = visualWords();
       if (wordEls.length === 0) {
         setPhase("plain");
+        onRevealStart?.(0);
         return;
       }
 
@@ -148,19 +159,20 @@ export function LineMaskReveal({
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
     };
-  }, [text]);
+  }, [onRevealStart, text]);
 
   useEffect(() => {
     if (ready !== true || !lineTexts || prefersReducedMotion()) return;
     if (phase !== "pending") return;
 
     setPhase("revealing");
-  }, [ready, lineTexts, phase]);
+    onRevealStart?.(lineRevealDelayMs(Math.max(0, lineTexts.length - 1)));
+  }, [ready, lineTexts, phase, onRevealStart]);
 
   useEffect(() => {
     if (phase !== "revealing" || !lineTexts) return;
     const totalMs =
-      LINE_DURATION_MS + Math.max(0, lineTexts.length - 1) * LINE_STAGGER_MS;
+      durationMs + lineRevealDelayMs(Math.max(0, lineTexts.length - 1));
     const timeoutId = window.setTimeout(() => {
       const root = rootRef.current;
       if (root) completedWidthRef.current = root.getBoundingClientRect().width;
@@ -169,7 +181,7 @@ export function LineMaskReveal({
     }, totalMs + 40);
 
     return () => window.clearTimeout(timeoutId);
-  }, [lineTexts, phase]);
+  }, [durationMs, lineTexts, phase]);
 
   const showPlain = phase === "ssr" || phase === "plain";
   const rootClassName = ["line-mask-reveal", className].filter(Boolean).join(" ");
@@ -180,9 +192,18 @@ export function LineMaskReveal({
       className={rootClassName}
       data-phase={phase === "ssr" ? undefined : phase}
       aria-label={showPlain ? undefined : text}
+      style={{ ["--line-duration" as string]: `${durationMs}ms` }}
     >
       {showPlain ? (
-        text
+        breakAfterWord == null ? (
+          text
+        ) : (
+          <>
+            {words.slice(0, breakAfterWord + 1).join(" ")}{" "}
+            <br className={breakClassName} />
+            {words.slice(breakAfterWord + 1).join(" ")}
+          </>
+        )
       ) : (
         <>
           <span className="line-mask-reveal__sr">{text}</span>
@@ -196,19 +217,22 @@ export function LineMaskReveal({
                   <span key={`${line}-${index}`} className="line-mask">
                     <span
                       className="line-mask-inner"
-                      style={{ ["--line-index" as string]: index }}
+                      style={{
+                        ["--line-delay" as string]: `${lineRevealDelayMs(index)}ms`,
+                      }}
                     >
                       {line}
                     </span>
                   </span>
                 ))
               : words.map((word, index) => (
-                  <span
-                    key={`${word}-${index}`}
-                    className="line-mask-reveal__word"
-                    data-word=""
-                  >
-                    {index < words.length - 1 ? `${word} ` : word}
+                  <span key={`${word}-${index}`}>
+                    <span className="line-mask-reveal__word" data-word="">
+                      {index < words.length - 1 ? `${word} ` : word}
+                    </span>
+                    {breakAfterWord === index ? (
+                      <br className={breakClassName} />
+                    ) : null}
                   </span>
                 ))}
           </span>

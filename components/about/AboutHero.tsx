@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { AboutPortraitReveal } from "@/components/about/AboutPortraitReveal";
 import { EntranceReady } from "@/components/EntranceReady";
-import { IridescentTextReveal } from "@/components/IridescentTextReveal";
+import { TextReveal } from "@/components/TextReveal";
 import { LineMaskReveal } from "@/components/home/LineMaskReveal";
 import { LoadingImage as Image } from "@/components/media/MediaLoader";
 import { PageGrid } from "@/components/PageLayout";
@@ -20,7 +20,8 @@ export function AboutHero() {
           ref={anchorRef}
           className="col-span-2 w-full min-[764px]:col-span-5 min-[764px]:col-start-1"
         >
-          <AboutPortraitReveal className="relative aspect-[341/433] w-full overflow-hidden rounded-[2px] min-[764px]:aspect-[571/723]">
+          <div className="rhythm-snap">
+          <AboutPortraitReveal className="about-portrait-media relative aspect-[341/433] w-full overflow-hidden rounded-[2px] min-[764px]:aspect-[571/723]">
             <Image
               src={assets.aboutPortrait}
               alt="David Arreba"
@@ -30,6 +31,7 @@ export function AboutHero() {
               priority
             />
           </AboutPortraitReveal>
+          </div>
         </div>
 
         <div
@@ -43,10 +45,9 @@ export function AboutHero() {
             className="type-h1 w-full min-w-0 text-[var(--color-heading)] min-[764px]:col-span-6"
           />
 
-          <IridescentTextReveal
+          <TextReveal
             text={about.bio}
             delayMs={180}
-            tightenMultilineStagger
             className="type-body min-w-0 w-[80%] self-end text-pretty min-[764px]:w-auto min-[764px]:self-auto min-[764px]:col-span-4 min-[764px]:col-start-2"
           />
         </div>

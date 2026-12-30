@@ -17,7 +17,7 @@ export function CaseStudyNextProject({ slug }: { slug: string }) {
   return (
     <PageGrid>
       <section
-        className={`${caseStudyContentSpan} case-study-next mt-section flex flex-col gap-8 border-t border-[var(--color-border)] pt-section min-[764px]:flex-row min-[764px]:items-end min-[764px]:justify-between`}
+        className={`${caseStudyContentSpan} case-study-next mt-section flex flex-col gap-8 pt-section min-[764px]:flex-row min-[764px]:items-end min-[764px]:justify-between`}
       >
         <div className="flex min-w-0 flex-col gap-2">
           <p className="type-section-label text-[var(--color-body)]">

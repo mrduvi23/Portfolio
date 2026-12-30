@@ -25,10 +25,16 @@
   transition: opacity 0.2s ease;
 }
 
-.case-study-hero-video:hover .case-study-hero-video__controls,
 .case-study-hero-video:focus-within .case-study-hero-video__controls {
   opacity: 1;
   pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-study-hero-video:hover .case-study-hero-video__controls {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 .case-study-hero-video__control {
@@ -45,8 +51,11 @@
   color: var(--color-primitives-white);
   cursor: pointer;
   transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.case-study-hero-video__control:hover {
-  background: color-mix(in oklch, var(--color-primitives-grey-90) 60%, transparent);
+@media (hover: hover) and (pointer: fine) {
+  .case-study-hero-video__control:hover {
+    background: color-mix(in oklch, var(--color-primitives-grey-90) 60%, transparent);
+  }
 }

@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { CaseStudyIndexOutlet } from "@/components/case-study/CaseStudyIndexOutlet";
+import { CaseStudyRhythmTools } from "@/components/case-study/CaseStudyRhythmTools";
 import { CustomCursor } from "@/components/CustomCursor";
 import { LoaderGateScript } from "@/components/LoaderGateScript";
 import { MediaLoaderBoot } from "@/components/media/MediaLoaderBoot";
@@ -8,8 +9,15 @@ import { SessionLoader } from "@/components/SessionLoader";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/content";
-import { satoshi } from "@/lib/fonts";
+import { plusJakartaSans } from "@/lib/fonts";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#fdfdfd",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.darreba.space"),
@@ -45,12 +53,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${satoshi.variable} antialiased`}>
+    <html lang="en" className={`${plusJakartaSans.variable} antialiased`}>
       <head>
         <LoaderGateScript />
         <MediaLoaderBoot />
       </head>
-      <body className="flex min-h-screen flex-col font-sans">
+      <body className="flex min-h-svh flex-col font-sans">
         <a href="#main-content" className="skip-to-content type-label">
           Skip to content
         </a>
@@ -62,6 +70,7 @@ export default function RootLayout({
           <div className="site-main flex min-h-0 flex-1 flex-col">{children}</div>
         </PageTransition>
         <CustomCursor />
+        <CaseStudyRhythmTools />
       </body>
     </html>
   );

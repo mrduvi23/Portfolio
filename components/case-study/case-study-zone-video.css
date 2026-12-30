@@ -68,11 +68,17 @@
   }
 }
 
-.case-study-zone-video:hover .case-study-zone-video__controls,
 .case-study-zone-video:focus-within .case-study-zone-video__controls,
 .case-study-zone-video.is-controls-visible .case-study-zone-video__controls {
   opacity: 1;
   pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-study-zone-video:hover .case-study-zone-video__controls {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 .case-study-zone-video__control {
@@ -88,17 +94,20 @@
   background: color-mix(in oklch, var(--color-primitives-grey-90) 40%, transparent);
   color: var(--color-primitives-white);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition-property: background-color, transform;
   transition-duration: 0.2s;
   transition-timing-function: ease;
 }
 
-.case-study-zone-video__control:hover {
-  background: color-mix(in oklch, var(--color-primitives-grey-90) 60%, transparent);
-}
-
 .case-study-zone-video__control:active {
   transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-study-zone-video__control:hover {
+    background: color-mix(in oklch, var(--color-primitives-grey-90) 60%, transparent);
+  }
 }
 
 .case-study-zone-video-pair {

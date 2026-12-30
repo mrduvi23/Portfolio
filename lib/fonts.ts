@@ -1,20 +1,14 @@
-import localFont from "next/font/local";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 /**
- * Satoshi variable (Fontshare / Indian Type Foundry).
- * The roman variable file covers weights 300–900, including 450.
- * Italic is declared in globals.css and is not preloaded, because Home
- * and About never paint italic text.
+ * Plus Jakarta Sans variable (Google Fonts).
+ * Weight is omitted so the full variable axis loads and 450 / 550 / 600
+ * interpolate instead of snapping to a static cut.
  * Italics are used by .type-quote and the kickoff-board <em>s.
  */
-export const satoshi = localFont({
-  src: [
-    {
-      path: "../public/fonts/Satoshi-Variable.woff2",
-      weight: "300 900",
-      style: "normal",
-    },
-  ],
-  variable: "--font-satoshi",
+export const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-plus-jakarta-sans",
   display: "swap",
 });

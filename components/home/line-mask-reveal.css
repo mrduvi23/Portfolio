@@ -2,8 +2,9 @@
   opacity: 0;
 }
 
-.line-mask-reveal:has(.line-mask) {
-  margin-bottom: -0.2em;
+.line-mask-reveal__visual:has(.line-mask) {
+  display: flex;
+  flex-direction: column;
 }
 
 .line-mask {
@@ -16,8 +17,8 @@
 .line-mask-inner {
   display: inline-block;
   vertical-align: top;
-  transform: translateY(calc(100% + 0.35em));
-  opacity: 0;
+  transform: translateY(110%);
+  opacity: 0.001;
 }
 
 .line-mask-reveal[data-phase="revealing"] .line-mask-inner,
@@ -28,8 +29,10 @@
 
 .line-mask-reveal[data-phase="revealing"] .line-mask-inner {
   transition:
-    transform 1s cubic-bezier(0.16, 0.8, 0.25, 1) calc(var(--line-index, 0) * 0.09s),
-    opacity 1s ease calc(var(--line-index, 0) * 0.09s);
+    transform var(--line-duration, 0.6s) cubic-bezier(0.1, 0.62, 0.48, 1)
+      var(--line-delay, 0ms),
+    opacity var(--line-duration, 0.6s) cubic-bezier(0.1, 0.62, 0.48, 1)
+      var(--line-delay, 0ms);
 }
 
 .line-mask-reveal__sr {

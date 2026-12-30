@@ -147,12 +147,15 @@ function ContactField({
           />
         )}
       </div>
-      {error ? (
-        <p className="contact-field__error type-body" role="alert">
-          <WarningIcon className="shrink-0" />
-          <span>{error}</span>
-        </p>
-      ) : null}
+      <p
+        className="contact-field__error type-body"
+        data-empty={error ? undefined : "true"}
+        role={error ? "alert" : undefined}
+        aria-hidden={error ? undefined : true}
+      >
+        <WarningIcon className="shrink-0" />
+        <span>{error ?? "\u00a0"}</span>
+      </p>
     </div>
   );
 }
@@ -231,7 +234,6 @@ export function ContactForm() {
       <CtaHoverButton
         type="submit"
         variant="primary"
-        fillEnabled={status === "idle"}
         disabled={status === "sending"}
         className={[
           "contact-submit type-label",

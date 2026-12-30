@@ -6,27 +6,19 @@ import {
   prefersReducedMotion,
   waitForHeroEntrance,
 } from "@/lib/hero-entrance";
-import "./iridescent-text-reveal.css";
+import { lineRevealDelayMs } from "@/lib/line-reveal";
+import "./text-reveal.css";
 
-const LINE_DURATION_MS = 1100;
-const LINE_STAGGER_MS = 120;
-const MULTILINE_STAGGER_MS = 85;
-const BAND_RATIO = 0.35;
+const LINE_DURATION_MS = 600;
 const LINE_TOP_TOLERANCE_PX = 2;
 
-type RevealPhase = "ssr" | "pending" | "revealing" | "plain";
+type RevealPhase = "ssr" | "pending" | "revealing" | "settled" | "plain";
 
-type IridescentTextRevealProps = {
+type TextRevealProps = {
   text: string;
   className?: string;
   delayMs?: number;
-  lineStaggerMs?: number;
-  tightenMultilineStagger?: boolean;
 };
-
-function easeInOutCubic(t: number) {
-  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-}
 
 function splitWords(text: string) {
   return text.trim().split(/\s+/).filter(Boolean);
@@ -51,49 +43,15 @@ function groupLineStrings(words: string[], wordEls: HTMLElement[]) {
   return lines.map((line) => line.join(" "));
 }
 
-function lineGradient(baseColor: string, easedProgress: number) {
-  const e = easedProgress * (1 + BAND_RATIO);
-  const lead = e * 100;
-  const trail = (e - BAND_RATIO) * 100;
-  const band = lead - trail;
-  const peach = trail + band * 0.2;
-  const rose = trail + band * 0.4;
-  const lavender = trail + band * 0.6;
-  const blue = trail + band * 0.8;
-
-  return `linear-gradient(90deg, ${baseColor} 0%, ${baseColor} ${trail}%, var(--color-iridescent-peach) ${peach}%, var(--color-iridescent-rose) ${rose}%, var(--color-iridescent-lavender) ${lavender}%, var(--color-iridescent-blue) ${blue}%, transparent ${lead}%)`;
-}
-
-function paintLine(line: HTMLElement, baseColor: string, easedProgress: number) {
-  line.style.backgroundImage = lineGradient(baseColor, easedProgress);
-  line.style.backgroundRepeat = "no-repeat";
-  line.style.backgroundSize = "100% 100%";
-  line.style.setProperty("-webkit-background-clip", "text");
-  line.style.backgroundClip = "text";
-  line.style.color = "transparent";
-  line.style.setProperty("-webkit-text-fill-color", "transparent");
-}
-
-function settleLine(line: HTMLElement) {
-  line.style.backgroundImage = "none";
-  line.style.backgroundRepeat = "";
-  line.style.backgroundSize = "";
-  line.style.removeProperty("-webkit-background-clip");
-  line.style.backgroundClip = "";
-  line.style.color = "inherit";
-  line.style.setProperty("-webkit-text-fill-color", "currentColor");
-}
-
-export function IridescentTextReveal({
+export function TextReveal({
   text,
   className,
   delayMs = 0,
-  lineStaggerMs,
-  tightenMultilineStagger = false,
-}: IridescentTextRevealProps) {
+}: TextRevealProps) {
   const rootRef = useRef<HTMLParagraphElement>(null);
   const visualRef = useRef<HTMLSpanElement>(null);
   const completedWidthRef = useRef<number | null>(null);
+  const finishedRef = useRef(false);
   const entranceReady = useEntranceReady();
   const entranceReadyRef = useRef<boolean | null>(entranceReady);
   entranceReadyRef.current = entranceReady;
@@ -104,16 +62,10 @@ export function IridescentTextReveal({
   wordsRef.current = words;
 
   useLayoutEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-
-    root.style.setProperty("--iridescent-base", getComputedStyle(root).color);
-
     if (prefersReducedMotion()) {
       setPhase("plain");
       return;
     }
-
     setPhase("pending");
   }, [text]);
 
@@ -128,17 +80,11 @@ export function IridescentTextReveal({
     const abort = new AbortController();
     let frameId = 0;
     let cancelled = false;
-    let finished = false;
+    finishedRef.current = false;
 
     const visualWords = () =>
       Array.from(
         visualRef.current?.querySelectorAll<HTMLElement>("[data-word]") ?? [],
-      );
-
-    const wipeLines = () =>
-      Array.from(
-        visualRef.current?.querySelectorAll<HTMLElement>("[data-wipe-line]") ??
-          [],
       );
 
     const waitForFrame = () =>
@@ -199,58 +145,10 @@ export function IridescentTextReveal({
       }
 
       setLineTexts(groupLineStrings(wordsRef.current, wordEls));
-
-      while (!cancelled && wipeLines().length === 0) {
-        await waitForFrame();
-      }
-      if (cancelled) return;
-
-      const lines = wipeLines();
-      const staggerMs =
-        lineStaggerMs ??
-        (tightenMultilineStagger && lines.length > 2
-          ? MULTILINE_STAGGER_MS
-          : LINE_STAGGER_MS);
-      const baseColor =
-        root.style.getPropertyValue("--iridescent-base").trim() ||
-        getComputedStyle(root).color;
-
-      lines.forEach((line) => paintLine(line, baseColor, 0));
-      setPhase("revealing");
-
-      const startedAt = performance.now();
-      const totalMs =
-        LINE_DURATION_MS + Math.max(0, lines.length - 1) * staggerMs;
-
-      const tick = (now: number) => {
-        if (cancelled) return;
-        const elapsed = now - startedAt;
-
-        lines.forEach((line, lineIndex) => {
-          const local = (elapsed - lineIndex * staggerMs) / LINE_DURATION_MS;
-          const clamped = Math.min(1, Math.max(0, local));
-          paintLine(line, baseColor, easeInOutCubic(clamped));
-
-          if (clamped >= 1) {
-            settleLine(line);
-          }
-        });
-
-        if (elapsed >= totalMs) {
-          lines.forEach(settleLine);
-          finished = true;
-          completedWidthRef.current = root.getBoundingClientRect().width;
-          return;
-        }
-
-        frameId = requestAnimationFrame(tick);
-      };
-
-      frameId = requestAnimationFrame(tick);
     };
 
     const resizeObserver = new ResizeObserver(() => {
-      if (cancelled || !finished) return;
+      if (cancelled || !finishedRef.current) return;
       const width = root.getBoundingClientRect().width;
       const previous = completedWidthRef.current;
       if (previous !== null && Math.abs(width - previous) > 0.5) {
@@ -268,12 +166,29 @@ export function IridescentTextReveal({
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
     };
-  }, [delayMs, lineStaggerMs, text, tightenMultilineStagger]);
+  }, [delayMs, text]);
+
+  useEffect(() => {
+    if (!lineTexts || prefersReducedMotion()) return;
+    if (phase !== "pending") return;
+    setPhase("revealing");
+  }, [lineTexts, phase]);
+
+  useEffect(() => {
+    if (phase !== "revealing" || !lineTexts) return;
+    const totalMs =
+      LINE_DURATION_MS + lineRevealDelayMs(Math.max(0, lineTexts.length - 1));
+    const timeoutId = window.setTimeout(() => {
+      const root = rootRef.current;
+      if (root) completedWidthRef.current = root.getBoundingClientRect().width;
+      finishedRef.current = true;
+      setPhase("settled");
+    }, totalMs + 40);
+    return () => window.clearTimeout(timeoutId);
+  }, [lineTexts, phase]);
 
   const showPlain = phase === "ssr" || phase === "plain";
-  const rootClassName = ["iridescent-text-reveal", className]
-    .filter(Boolean)
-    .join(" ");
+  const rootClassName = ["text-reveal", className].filter(Boolean).join(" ");
 
   return (
     <p
@@ -286,26 +201,29 @@ export function IridescentTextReveal({
         text
       ) : (
         <>
-          <span className="iridescent-text-reveal__sr">{text}</span>
+          <span className="text-reveal__sr">{text}</span>
           <span
             ref={visualRef}
-            className="iridescent-text-reveal__visual"
+            className="text-reveal__visual"
             aria-hidden="true"
           >
             {lineTexts
               ? lineTexts.map((line, index) => (
-                  <span
-                    key={`${line}-${index}`}
-                    className="wipe-line"
-                    data-wipe-line=""
-                  >
-                    {line}
+                  <span key={`${line}-${index}`} className="text-reveal__line">
+                    <span
+                      className="text-reveal__inner"
+                      style={{
+                        ["--line-delay" as string]: `${lineRevealDelayMs(index)}ms`,
+                      }}
+                    >
+                      {line}
+                    </span>
                   </span>
                 ))
               : words.map((word, index) => (
                   <span
                     key={`${word}-${index}`}
-                    className="iridescent-text-reveal__word"
+                    className="text-reveal__word"
                     data-word=""
                   >
                     {index < words.length - 1 ? `${word} ` : word}

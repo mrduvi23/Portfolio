@@ -9,9 +9,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 export const projectCardInsetStrokeClass =
   "pointer-events-none absolute inset-0 z-[3] rounded-[2px] shadow-[inset_0_0_0_1px_var(--color-card-inset-border)]";
 
-/** Zoom in slow on hover/focus (ease-out); zoom out fast (300ms) when leaving. */
+/** Zoom in on hover/focus; zoom out over 300ms when leaving. */
 export const projectCardImageMotionClass =
-  "object-cover transition-transform duration-300 ease-out group-hover:duration-[1.5s] group-hover:scale-[1.1] group-focus-visible:duration-[1.5s] group-focus-visible:scale-[1.1]";
+  "object-cover transition-transform duration-300 ease-out group-hover:duration-[200ms] group-hover:ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] group-focus-visible:duration-[200ms] group-focus-visible:ease-[cubic-bezier(0.23,1,0.32,1)] group-focus-visible:scale-[1.03]";
 
 const DEFAULT_INTENSITY = 20;
 const INTENSITY_MIN = 5;

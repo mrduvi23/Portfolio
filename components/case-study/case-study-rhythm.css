@@ -1,0 +1,237 @@
+/* Case-study reading rhythm. Media slots snap up to the next 4px. */
+.cs-rhythm-media {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+.cs-rhythm-media > * {
+  width: 100%;
+}
+
+@supports (height: round(up, 1px, 4px)) {
+  .cs-rhythm-media > .case-study-placeholder-frame:not(.case-study-zone-survey) {
+    aspect-ratio: auto;
+    height: round(up, calc(100cqw * 378 / 923), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-placeholder-frame.case-study-placeholder-frame--half,
+  .cs-rhythm-media > .case-study-uci-metrics,
+  .cs-rhythm-media > .case-study-uci-usage-patterns,
+  .cs-rhythm-media > .case-study-uci-endesa-buscador,
+  .cs-rhythm-media > .case-study-uci-podcast,
+  .cs-rhythm-media > .case-study-uci-content-strategy,
+  .cs-rhythm-media > .case-study-uci-cross-selling,
+  .cs-rhythm-media > .case-study-uci-design-system {
+    aspect-ratio: auto;
+    height: round(up, calc(100cqw * 376 / 453), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-placeholder-frame.case-study-placeholder-frame--access-navbars {
+    aspect-ratio: auto;
+    height: round(up, calc(100cqw * 400 / 453), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-placeholder-frame.case-study-media-pair-captions__frame {
+    aspect-ratio: auto;
+    height: round(up, calc(100cqw * 378 / 453), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-placeholder-frame.case-study-zone-old-design {
+    aspect-ratio: auto;
+    height: round(up, calc(100cqw * 491.201 / 922), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-placeholder-frame.case-study-zone-moodboard {
+    aspect-ratio: auto;
+    height: round(up, calc(100cqw * 396 / 922), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-placeholder-frame.case-study-zone-video--square {
+    aspect-ratio: auto;
+    height: round(up, 100cqw, 4px);
+  }
+
+  .cs-rhythm-media > .case-study-placeholder-frame.case-study-zone-video--walkthrough {
+    aspect-ratio: auto;
+    height: round(up, calc(100cqw * 802 / 1280), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-uci-sketch {
+    aspect-ratio: auto;
+    height: round(up, calc(100cqw * 498 / 922), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-placeholder-frame.case-study-uci-navigation {
+    aspect-ratio: auto;
+    height: round(up, calc(100cqw * 438 / 922), 4px);
+  }
+
+  .cs-rhythm-media > .uci-kickoff-board {
+    aspect-ratio: auto;
+    height: round(up, calc(100cqw * 610 / 922), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-uci-architecture {
+    height: round(up, calc(100cqw * 878 / 1844), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-uci-architecture .case-study-uci-architecture__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .cs-rhythm-media > .case-study-media-frame,
+  .cs-rhythm-media > .case-study-hero-video {
+    height: round(up, 400px, 4px);
+  }
+
+  .cs-rhythm-media > .ds-brands-audit-media {
+    height: round(up, var(--audit-frame-h, 378px), 4px);
+  }
+
+  .cs-rhythm-media > .case-study-uci-starting-point {
+    height: round(
+      up,
+      clamp(240px, calc(240px + (100vw - 320px) * 156 / 444), 396px),
+      4px
+    );
+  }
+
+  .cs-rhythm-media > .case-study-uci-article-patterns {
+    height: round(
+      up,
+      clamp(
+        200px,
+        calc(200px + (100vw - 320px) * 236 / var(--ap-span, 444)),
+        436px
+      ),
+      4px
+    );
+  }
+
+  .cs-rhythm-media > .case-study-uci-metrics {
+    height: round(
+      up,
+      min(376px, calc(376px * 100cqw / 453px)),
+      4px
+    );
+  }
+}
+
+@media (min-width: 764px) {
+  @supports (height: round(up, 1px, 4px)) {
+    .cs-rhythm-media > .case-study-uci-starting-point {
+      height: round(up, 396px, 4px);
+    }
+  }
+}
+
+/*
+ * Caption strut. Pair captions keep the body line (24px). A 14/20 caption
+ * keeps its glyphs and reserves a 24px line box so the next block stays
+ * on the 4px lattice. The visible gap above the caption stays the media gap.
+ */
+.cs-caption {
+  margin: 0;
+}
+
+.cs-page .type-caption.cs-caption {
+  line-height: 24px;
+}
+
+.site-header__menu {
+  box-shadow: inset 0 1px 0 var(--color-border);
+}
+
+.site-footer-rule {
+  height: 0;
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+.cs-rule-line {
+  height: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+.case-study-next {
+  box-shadow: inset 0 1px 0 var(--color-border);
+}
+
+.home-hero-talk,
+.download-cv-button,
+.cta-hover-fill--secondary,
+.contact-submit {
+  border-width: 0;
+}
+
+.home-hero-talk,
+.contact-submit {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklch, var(--color-primitives-white) 6%, transparent);
+}
+
+.download-cv-button,
+.cta-hover-fill--secondary {
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.contact-field__input {
+  border-bottom-width: 0;
+  box-shadow: inset 0 -1px 0 var(--color-primitives-grey-90);
+}
+
+.contact-field__input:focus,
+.contact-field__input:not(:placeholder-shown):not(:focus) {
+  box-shadow: inset 0 -1px 0 var(--color-primitives-black);
+}
+
+.contact-field__input[data-invalid="true"],
+.contact-field__input[data-invalid="true"]:focus {
+  box-shadow: inset 0 -1px 0 var(--color-warning-90);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-field__input:hover {
+    box-shadow: inset 0 -1px 0 var(--color-primitives-black);
+  }
+}
+
+.rhythm-snap {
+  container-type: inline-size;
+  width: 100%;
+}
+
+@supports (height: round(up, 1px, 4px)) {
+  @media (min-width: 764px) {
+    .rhythm-snap > .home-project-media {
+      aspect-ratio: auto;
+      height: round(up, calc(100cqw * 10 / 16), 4px);
+    }
+
+    .rhythm-snap > .about-portrait-media {
+      aspect-ratio: auto;
+      height: round(up, calc(100cqw * 723 / 571), 4px);
+    }
+
+    .rhythm-snap > .inspiration-gallery-card {
+      aspect-ratio: auto;
+      height: round(up, calc(100cqw * 384 / 400), 4px);
+    }
+  }
+
+  @media (max-width: 763px) {
+    .rhythm-snap > .about-portrait-media {
+      aspect-ratio: auto;
+      height: round(up, calc(100cqw * 433 / 341), 4px);
+    }
+
+    .rhythm-snap > .inspiration-gallery-card {
+      aspect-ratio: auto;
+      height: round(up, calc(100cqw * 222 / 341), 4px);
+    }
+  }
+}

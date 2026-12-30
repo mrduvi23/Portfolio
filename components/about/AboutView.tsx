@@ -6,7 +6,7 @@ import {
   InspirationGalleryCard,
 } from "@/components/about/InspirationGallery";
 import { InspirationQuote } from "@/components/about/InspirationQuote";
-import { IridescentTextReveal } from "@/components/IridescentTextReveal";
+import { TextReveal } from "@/components/TextReveal";
 import { PageGrid } from "@/components/PageLayout";
 import { about } from "@/lib/about";
 
@@ -18,25 +18,26 @@ export function AboutView() {
         <AboutEmploymentHistory />
       </div>
 
-      <section className="about-inspiration relative left-1/2 flex w-screen max-w-[100vw] -translate-x-1/2 flex-col bg-[oklch(0.252_0_0)] pt-page pb-page">
+      <section className="about-inspiration relative left-1/2 flex w-screen max-w-[100vw] -translate-x-1/2 flex-col bg-[var(--neutral-900)] pt-page pb-page">
         <div className="mx-auto flex w-full max-w-[var(--page-max)] flex-col gap-page px-[var(--page-pad-x-sm)] min-[764px]:px-[var(--page-pad-x)]">
           <PageGrid>
             <InspirationQuote>{about.inspiration.quote}</InspirationQuote>
           </PageGrid>
           <PageGrid>
             <div className="col-span-2 flex flex-col gap-4 min-[764px]:col-span-12">
-              <IridescentTextReveal
+              <TextReveal
                 text={about.inspiration.galleryLabel}
                 className="type-label text-[var(--color-primitives-white)]"
               />
               <InspirationGallery>
                 {about.inspiration.galleryItems.map((item) => (
-                  <InspirationGalleryCard
-                    key={item.label}
-                    label={item.label}
-                    videoSrc={item.videoSrc}
-                    href={item.href}
-                  />
+                  <div key={item.label} className="rhythm-snap">
+                    <InspirationGalleryCard
+                      label={item.label}
+                      videoSrc={item.videoSrc}
+                      href={item.href}
+                    />
+                  </div>
                 ))}
               </InspirationGallery>
             </div>

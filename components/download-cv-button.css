@@ -1,16 +1,26 @@
 .download-cv-button {
-  background-color: transparent;
-  border: 1px solid var(--color-primitives-grey-50);
+  background-color: color-mix(
+    in oklch,
+    var(--neutral-100) 76%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--color-border);
   color: var(--color-heading);
 }
 
-.download-cv-button:hover,
 .download-cv-button:focus-visible {
-  background-color: var(--color-primitives-black-dark);
-  border-color: var(--color-primitives-black-dark);
-  color: var(--color-primitives-white);
+  background-color: color-mix(in oklch, var(--neutral-200) 88%, transparent);
+  border-color: var(--color-border);
+  color: var(--color-heading);
 }
 
-.download-cv-button[data-cta-fill="ready"]:hover {
-  background-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .download-cv-button:hover {
+    background-color: color-mix(in oklch, var(--neutral-200) 88%, transparent);
+    border-color: var(--color-border);
+    color: var(--color-heading);
+  }
 }

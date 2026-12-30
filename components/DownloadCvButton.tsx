@@ -5,15 +5,15 @@ import { about } from "@/lib/about";
 import "./download-cv-button.css";
 
 export const CTA_BUTTON_TYPE =
-  "inline-flex items-center gap-1 rounded-[2px] py-[4px] pl-[12px] pr-[8px] text-[16px] font-medium leading-[1.5] tracking-[-0.015em] transition-colors duration-500";
+  "inline-flex items-center gap-1 rounded-[2px] py-[8px] pl-[12px] pr-[8px] text-[0.875rem] font-[550] leading-[1.25rem] tracking-[-0.015em] transition-colors duration-[250ms]";
 
 export function DownloadCvButton({
   className,
-  "data-rise": dataRise,
+  "data-fade": dataFade,
   style,
 }: {
   className?: string;
-  "data-rise"?: string;
+  "data-fade"?: string;
   style?: CSSProperties;
 }) {
   return (
@@ -24,10 +24,10 @@ export function DownloadCvButton({
       className={["download-cv-button site-hit-link relative w-fit", CTA_BUTTON_TYPE, className]
         .filter(Boolean)
         .join(" ")}
-      data-rise={dataRise}
+      data-fade={dataFade}
       style={style}
     >
-      Download CV
+      Download resume
       <DownloadIcon className="shrink-0" />
     </CtaHoverAnchor>
   );
